@@ -57,6 +57,14 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-settlement-front
 
 从候选包的独立解压目录启动自带服务，两端用空白 Chrome 会话新开、移动、保存、刷新继续及导出通过。未发现外部请求、失败响应、页面警告及 WebGL 错误。两端的单次就绪时间为 2.74 和 2.47 秒。基于同包证据将 `fb9762ba` 设为本地交付基线。真机、设备听感和完整 3A 品质待续。[独立启动记录](settlement-front-2026-12-03/independent-launch.json)
 
+## 海岸树木首次升档复验
+
+在同台 Mac 的无头 Chrome 原生导入同一通关旧档，按键走门廊至渔作院再返回。两次桌面取样都在距 `resource-1549` 约 11.996 米时记录到首次近景帧。前包在这一帧上传 27.14 MB 几何缓冲，上传调用耗时 43.4 ms，占该帧 63.1 ms 绘制耗时的大部分。
+
+候选在开场与导入准备阶段分帧预热临近的共享树木几何，每次最多一套近景及一套中景。已经预热的模型可供其他树实例复用。候选将实测中的 14.40 MB 和 12.74 MB 分别提前到开场及读档准备。相同入口升档帧的绘制耗时为 5.8 ms，未上传新几何。模拟窄屏候选同一处为 4.3 ms。定点测试分别采样一次，另保留桌面初段约 21.5 ms 的贴图上传帧。树木层级距离、占位与存档格式沿用现有实现。[逐帧摘要](coastal-upload-2026-12-03/report.json)
+
+候选包 `dist/tidelands-m5-2026-12-03-coastal-upload.zip` 的 SHA-256 为 `bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364`。两端旧档动线、保存刷新、原生导出、损坏档拒绝及画面无错误通过。独立解包启动后，空白桌面与模拟窄屏分别在 2.74 和 2.51 秒入口可用，刷新继续与原生导出一致。读数均来自 Mac 本机回环。480 项游戏测试与 7 项打包测试通过。[独立启动](coastal-upload-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-coastal-upload-verification.json)
+
 ## 基线包证据
 
 以下基线证据来自 `tidelands-m5-2026-11-23-settlement-verges.zip`（SHA-256 `3a650b356e43db543e5a76d6dd8cf1b636da3af86289bb430dc813eeb403cd4c`），对应源版本 `3c6671c`。新版的定向复验见文末。

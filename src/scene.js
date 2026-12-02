@@ -1,5 +1,6 @@
 import {createFishingYard} from './fishing-yard.js';
 import {FISHING_YARD,fishingYardActive} from './fishing-yard-layout.js';
+import {COASTAL_NEAR_DISTANCE,COASTAL_MID_DISTANCE} from './coastal-level-budget.js';
 import * as THREE from '../vendor/three.module.min.js';
 import {terrain,WATER_LEVEL,LANDMARKS,randomGenerator,dayCycle,weatherAt} from './world.js';
 import {isDepleted,enemyAttackPose,closestEnemyWindup} from './game.js';
@@ -80,6 +81,27 @@ function landmarkModel(o,stoneSurface){
   return g;
 }
 
+function warmTreeRepresentation(view,tree,level){
+  const camera=view.camera.clone(),{x,y,z}=tree.frame,model=tree[level];
+  camera.position.set(x+6,y+5,z+12);camera.lookAt(x,y+5,z);
+  const hidden=view.scene.children.filter(o=>o.visible&&!o.isLight&&o!==tree.root);
+  const variants=[tree.near,tree.mid,tree.far].filter(Boolean);
+  const visibility=variants.map(o=>o.visible),rootVisible=tree.root.visible,culled=[];
+  model.traverse(mesh=>{if(mesh.isMesh&&mesh.frustumCulled)culled.push(mesh);});
+  try{
+    for(const object of hidden)object.visible=false;
+    for(const mesh of culled)mesh.frustumCulled=false;
+    tree.root.visible=true;
+    for(const variant of variants)variant.visible=variant===model;
+    view.finish.warmScene(view.scene,camera);
+  }finally{
+    for(const object of hidden)object.visible=true;
+    for(const mesh of culled)mesh.frustumCulled=true;
+    tree.root.visible=rootVisible;
+    variants.forEach((variant,i)=>{variant.visible=visibility[i];});
+  }
+}
+
 export class WorldView{
   constructor(canvas,world){
     this.world=world;this.canvas=canvas;this.yaw=.15;this.pitch=.29;this.distance=14;this.resources=new Map();this.creatures=new Map();this.buildings=new Map();this.architectureSurfaceCache=new Map();
@@ -114,21 +136,23 @@ export class WorldView{
     const tree=this.inland?.trees[0];
     if(!tree||!this.finish?.enabled)return;
     // Upload the one shared near model using its real lights and HDR format.
-    const camera=this.camera.clone(),{x,y,z}=tree.frame;
-    camera.position.set(x+6,y+5,z+12);camera.lookAt(x,y+5,z);
-    const hidden=this.scene.children.filter(o=>o.visible&&!o.isLight&&o!==tree.root);
-    const culled=[];
-    tree.near.traverse(mesh=>{if(mesh.isMesh&&mesh.frustumCulled)culled.push(mesh);});
-    const {visible:rootVisible}=tree.root,{visible:nearVisible}=tree.near,{visible:farVisible}=tree.far;
-    try{
-      for(const object of hidden)object.visible=false;
-      for(const mesh of culled)mesh.frustumCulled=false;
-      tree.root.visible=tree.near.visible=true;tree.far.visible=false;
-      this.finish.warmScene(this.scene,camera);
-    }finally{
-      for(const object of hidden)object.visible=true;
-      for(const mesh of culled)mesh.frustumCulled=true;
-      tree.root.visible=rootVisible;tree.near.visible=nearVisible;tree.far.visible=farVisible;
+    warmTreeRepresentation(this,tree,'near');
+  }
+  async warmCoastalTrees(state,signal,nextFrame=()=>new Promise(requestAnimationFrame)){
+    if(!this.finish?.enabled||!this.coastal||signal.aborted)return;
+    const nearby=this.coastal.trees.filter(t=>!isDepleted(state,t.node)).map(tree=>({tree,
+      distance:Math.hypot(tree.node.x-state.player.x,tree.node.z-state.player.z)
+    })).sort((a,b)=>a.distance-b.distance||a.tree.node.id.localeCompare(b.tree.node.id));
+    // Limit each load to one shared geometry per level. The current mid range is drawn normally.
+    const near=nearby.find(({distance})=>distance<COASTAL_NEAR_DISTANCE+12)?.tree;
+    const mid=nearby.find(({distance})=>distance>=COASTAL_MID_DISTANCE&&distance<COASTAL_MID_DISTANCE+6)?.tree;
+    const warmed=this.warmedCoastalTrees??={near:new WeakSet(),mid:new WeakSet()};
+    for(const [tree,level] of [[near,'near'],[mid,'mid']]){
+      if(!tree||warmed[level].has(tree.model))continue;
+      await nextFrame();
+      if(signal.aborted)return;
+      warmTreeRepresentation(this,tree,level);
+      warmed[level].add(tree.model);
     }
   }
   createTerrain(){
@@ -317,9 +341,10 @@ export class WorldView{
     this.waterUniforms.fogRange.value.set(weather.fogNear,weather.fogFar);
   }
   async prepareImport(state,near,signal){
-    if(!this.finish?.canCompileWorld||signal.aborted)return;
+    if(!this.finish?.enabled||signal.aborted)return;
     this.prepareFrame(state,near,null,false,0,closestEnemyWindup(state));
-    await this.finish.compileWorld(this.scene,this.camera,signal);
+    if(this.finish.canCompileWorld)await this.finish.compileWorld(this.scene,this.camera,signal);
+    await this.warmCoastalTrees(state,signal);
   }
   prepareFrame(state,near,placement,moving,dt,windup){
     this.coastal?.update(state);

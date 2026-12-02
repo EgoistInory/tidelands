@@ -1,0 +1,156 @@
+{
+  "archive": "tidelands-m5-2026-12-03-coastal-upload.zip",
+  "sha256": "bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364",
+  "changedRuntimeFiles": [
+    "src/coastal-level-budget.js",
+    "src/main.js",
+    "src/scene.js"
+  ],
+  "trackedTree": "resource-1549",
+  "nearDistanceMeters": 12,
+  "scope": "Original keyboard inputs and same historical save. Production draws with a bounded read-only CPU timer around the WebGL calls; desktop and simulated narrow on Mac Chrome.",
+  "gameTests": 480,
+  "packagingTests": 7,
+  "rows": [
+    {
+      "variant": "baseline",
+      "archiveSha256": "fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d",
+      "inputSaveSha256": "15dfbd8d10179e8b46d1775a58767fbc5b22e8b9941b28cb02978e88a3cdfbb6",
+      "viewportWidth": 1920,
+      "sampledDrawFrames": 317,
+      "firstNearLodFrame": {
+        "player": [
+          -34.62654271000469,
+          84.14408039080445
+        ],
+        "drawMs": 63.09999990463257,
+        "bufferUploadBytes": 27137004,
+        "bufferUploadMs": 43.39999997615814,
+        "textureUploadMs": 13.099999904632568,
+        "treeDistanceMeters": 11.995837903197453
+      },
+      "maximumSampledDraw": {
+        "player": [
+          -34.62654271000469,
+          84.14408039080445
+        ],
+        "drawMs": 63.09999990463257,
+        "bufferUploadBytes": 27137004,
+        "bufferUploadMs": 43.39999997615814,
+        "textureUploadMs": 13.099999904632568
+      },
+      "prepareUploads": [],
+      "loadTiming": {
+        "fileChangeToFirstDrawMs": 200.70000004768372
+      },
+      "reloadExact": true,
+      "exportChecked": true,
+      "badSaveRejected": true,
+      "graphicsError": 0,
+      "raw": "dist/coastal-upload-2026-12-03/baseline/report.json",
+      "rawSha256": "449138c7effb6bc46470d71f3fc97570a2fdf3e66e4ef823f7539f6125f988c2"
+    },
+    {
+      "variant": "warmed",
+      "archiveSha256": "bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364",
+      "inputSaveSha256": "15dfbd8d10179e8b46d1775a58767fbc5b22e8b9941b28cb02978e88a3cdfbb6",
+      "viewportWidth": 1920,
+      "sampledDrawFrames": 318,
+      "firstNearLodFrame": {
+        "player": [
+          -34.627234849759134,
+          84.14418499749718
+        ],
+        "drawMs": 5.799999952316284,
+        "bufferUploadBytes": 0,
+        "bufferUploadMs": 0,
+        "textureUploadMs": 0,
+        "treeDistanceMeters": 11.996488835726366
+      },
+      "maximumSampledDraw": {
+        "player": [
+          -45.470988384376,
+          85.78305805252194
+        ],
+        "drawMs": 21.5,
+        "bufferUploadBytes": 0,
+        "bufferUploadMs": 0,
+        "textureUploadMs": 14.399999976158142
+      },
+      "prepareUploads": [
+        {
+          "beforeImport": true,
+          "bytes": 14401408,
+          "bufferUploadMs": 2.5999999046325684,
+          "renderMs": 618.7999999523163
+        },
+        {
+          "beforeImport": false,
+          "bytes": 12735596,
+          "bufferUploadMs": 2.399999976158142,
+          "renderMs": 6.700000047683716
+        }
+      ],
+      "loadTiming": {
+        "fileChangeToFirstDrawMs": 213.5
+      },
+      "reloadExact": true,
+      "exportChecked": true,
+      "badSaveRejected": true,
+      "graphicsError": 0,
+      "raw": "dist/coastal-upload-2026-12-03/warmed/report.json",
+      "rawSha256": "42149d9232bdae6a22ce9c76ba8bb333bc723f6f95f960c2fd60222f41ee8600"
+    },
+    {
+      "variant": "warmed",
+      "archiveSha256": "bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364",
+      "inputSaveSha256": "15dfbd8d10179e8b46d1775a58767fbc5b22e8b9941b28cb02978e88a3cdfbb6",
+      "viewportWidth": 390,
+      "sampledDrawFrames": 342,
+      "firstNearLodFrame": {
+        "player": [
+          -34.6272348497591,
+          84.14418499749718
+        ],
+        "drawMs": 4.299999952316284,
+        "bufferUploadBytes": 0,
+        "bufferUploadMs": 0,
+        "textureUploadMs": 0,
+        "treeDistanceMeters": 11.996488835726336
+      },
+      "maximumSampledDraw": {
+        "player": [
+          -45.470296244621444,
+          85.78295344582921
+        ],
+        "drawMs": 5.300000071525574,
+        "bufferUploadBytes": 18048,
+        "bufferUploadMs": 0,
+        "textureUploadMs": 0
+      },
+      "prepareUploads": [
+        {
+          "beforeImport": true,
+          "bytes": 14401408,
+          "bufferUploadMs": 0.6000000238418579,
+          "renderMs": 29.399999976158142
+        },
+        {
+          "beforeImport": false,
+          "bytes": 12735596,
+          "bufferUploadMs": 1.8000000715255737,
+          "renderMs": 8.5
+        }
+      ],
+      "loadTiming": {
+        "fileChangeToFirstDrawMs": 182.89999997615814
+      },
+      "reloadExact": true,
+      "exportChecked": true,
+      "badSaveRejected": true,
+      "graphicsError": 0,
+      "raw": "dist/coastal-upload-2026-12-03/warmed/report.json",
+      "rawSha256": "42149d9232bdae6a22ce9c76ba8bb333bc723f6f95f960c2fd60222f41ee8600"
+    }
+  ]
+}

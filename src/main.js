@@ -243,6 +243,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     $('load-status').textContent='正在点亮群岛…';await new Promise(requestAnimationFrame);
     if(preparation.signal.aborted||renderLost)return;
     view.warmInlandTree();
+    await view.warmCoastalTrees(state,preparation.signal);
     if(preparation.signal.aborted||renderLost)return;
     // Finish the initial scene/shader draw while the start screen is still visible.
     view.draw(state,near,null,false,1/60);prepared=true;
