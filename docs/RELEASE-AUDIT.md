@@ -4,15 +4,21 @@
 
 ## 运行与复现
 
-冻结包是 `dist/tidelands-m5-2026-11-27-contact-readability.zip`，SHA-256 为 `eda207610f872495a6b4b76a6d9ccedacfb73173cb4cb41738ca72eb030a943b`。解压进入 `tidelands-local`，运行 `python3 serve.py` 并打开终端显示的本地地址。需要 Python 3 及支持 WebGL 2 的浏览器。
+当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-11-27-settlement-steps.zip`，SHA-256 为 `62b2fcb42ce23ac51a34d07c7eb1829929b22bd4f862a68519742b81249df1ac`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
 
-若需重建冻结包，在提交 `6d9c5c0` 的独立工作树运行下列命令。已独立校验 221 个运行文件及交付清单。源代码和关键验收记录存入 Git，运行包及完整原始输出存入本地 `dist/`。
+若需重建同版本，在独立工作树运行下列命令。当前 `main` 的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
-python3 tools/package_local.py --name tidelands-m5-2026-11-27-contact-readability \
-  --stage 'M5 material-aware encounter feedback'
-python3 tools/verify_local.py --name tidelands-m5-2026-11-27-contact-readability
+python3 -B tools/package_local.py --name tidelands-m5-2026-11-27-settlement-steps \
+  --stage 'M5 settlement footstep surfaces'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-11-27-settlement-steps
 ```
+
+2026-12-02 重新校验 ZIP SHA-256、CRC、文件清单和全部 221 个文件的源码 SHA-256。在新解压目录使用包自带的服务启动。独立 Chrome 会话开始新旅程，原生按键步行 9.05 米，保存后刷新并正常继续。浏览器未发出外部请求，无控制台错误或 WebGL 错误。[独立启动记录](release-audit-2026-11-27/steps-independent-launch.json)
+
+同一份包的从新档到灯塔、结局后探索和窄屏操作见[脚步候选](#聚落脚步候选)。实体设备触控、扬声器实际听感和完整品质判定仍待验。独立夜间同镜头检查确认林地大块浅叶来自内陆树冠。关闭月光或 HDR 后期时浅叶仍在，当前记录为整体林地明暗层次待办。未更改游戏。包为 170.95 MB，其中内陆与海岸树木相关资源共 155.19 MB，约占 90.8%。局部补光和单一模型细节留待与整段画面一起评估。
+
+文中早期冻结包指 `tidelands-m5-2026-11-27-contact-readability.zip`，SHA-256 为 `eda207610f872495a6b4b76a6d9ccedacfb73173cb4cb41738ca72eb030a943b`，来源提交 `6d9c5c0`。
 
 ## 基线包证据
 
