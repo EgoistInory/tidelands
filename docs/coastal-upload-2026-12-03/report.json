@@ -152,5 +152,39 @@
       "raw": "dist/coastal-upload-2026-12-03/warmed/report.json",
       "rawSha256": "42149d9232bdae6a22ce9c76ba8bb333bc723f6f95f960c2fd60222f41ee8600"
     }
-  ]
+  ],
+  "freshCampaign": {
+    "raw": "dist/coastal-upload-2026-12-03/fresh/raw.json",
+    "rawSha256": "52d1d806d56df6f32bcabf26170523a4a01844808319baba21b2d51fe0ea019b",
+    "archiveSha256": "bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364",
+    "complete": true,
+    "fromEmptyProfile": true,
+    "attempt": 1,
+    "resourceCost": {
+      "wood": 12,
+      "stone": 8,
+      "crystal": 3
+    },
+    "kills": 12,
+    "respawns": 0,
+    "postEndingMeters": 17.696545869745957,
+    "persistentReloadExact": true,
+    "nativeExportExact": true,
+    "logs": []
+  },
+  "simulatedTouch": {
+    "raw": "dist/coastal-upload-2026-12-03/touch/report.json",
+    "archiveSha256": "bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364",
+    "inputFinalSaveSha256": "750682010c53d21ba1204754e1da314c7f7a4d6c5117d62f5b4b8bdc85f33754",
+    "view": [
+      390,
+      844
+    ],
+    "motionMeters": 2.558963621643878,
+    "cameraDegrees": 17.188733853924695,
+    "graphicsError": 0,
+    "nativeExportChecked": true,
+    "persistentReloadExact": true,
+    "badSaveRejected": true
+  }
 }

@@ -65,6 +65,8 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-settlement-front
 
 候选包 `dist/tidelands-m5-2026-12-03-coastal-upload.zip` 的 SHA-256 为 `bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364`。两端旧档动线、保存刷新、原生导出、损坏档拒绝及画面无错误通过。独立解包启动后，空白桌面与模拟窄屏分别在 2.74 和 2.51 秒入口可用，刷新继续与原生导出一致。读数均来自 Mac 本机回环。480 项游戏测试与 7 项打包测试通过。[独立启动](coastal-upload-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-coastal-upload-verification.json)
 
+同包从空白档一次完成六步主线，点灯实际扣除 12 木材、8 石料和 3 晶石。累计击败 12 只生物，结局后继续探索 17.70 米，零死亡回跳或浏览器错误，刷新与原生导出一致。使用本轮通关档的窄屏模拟双指实际移动 2.56 米、转镜 17.19°，攻击、地图标记及存档恢复均通过。原始记录在 `dist/coastal-upload-2026-12-03/`。当前本地交付仍为 `fb9762ba`，候选待完成同包四岛长时实走。[主线与模拟触控证据](coastal-upload-2026-12-03/report.json)
+
 ## 基线包证据
 
 以下基线证据来自 `tidelands-m5-2026-11-23-settlement-verges.zip`（SHA-256 `3a650b356e43db543e5a76d6dd8cf1b636da3af86289bb430dc813eeb403cd4c`），对应源版本 `3c6671c`。新版的定向复验见文末。
