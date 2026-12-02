@@ -507,5 +507,140 @@
     ],
     "finalSaveSha256": "c96c0e3c845af9dfc86ebbe6839f5b2df8ea71e8a38f411fd9f6c006155ee203",
     "exportSha256": "0212cf54aed97e3d8cbd6ac9691abdcdbc078261d59918e7bf739b537a89d26e"
+  },
+  "candidateForest": {
+    "dateVerified": "2026-12-02",
+    "captureDate": "2026-11-28",
+    "archiveSha256": "62b2fcb42ce23ac51a34d07c7eb1829929b22bd4f862a68519742b81249df1ac",
+    "source": "dist/release-audit-2026-11-28-steps-contact/report.json",
+    "sourceSha256": "73a025ae6145624891d9cc9d27c44cc49e2ed802b8075552b1001f08a450f7b5",
+    "importedSaveSha256": "75b55881bd698d11c0ba83a6d3c7340ca18d9ea1f21b96d20c27aa2997e380b2",
+    "rows": [
+      {
+        "width": 1280,
+        "restored": true,
+        "gameExportSha256": "7042bc806db70548aacbfdfd2023f612c7d5176076c8106de9bf6c22f6524b85",
+        "recording": {
+          "width": 1280,
+          "height": 800,
+          "seconds": 11.1,
+          "channels": 2,
+          "peak": 0.030126426368951797,
+          "clipped": 0,
+          "bytes": 1629710,
+          "sha256": "a9a5f8461ba9bc1a25fbdd20969183dbb2de05e68b899f03c8aaaea82d314b3a",
+          "contacts": [
+            {
+              "kind": "gather",
+              "target": "resource-170",
+              "soundToDrawMs": 5.600000008940697,
+              "pan": 0.6805968434496736,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 5.300000011920929,
+              "pan": 0.22602692081720221,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 5.4000000059604645,
+              "pan": 0.28849524509245034,
+              "particles": 6
+            }
+          ],
+          "capturedSeconds": 11.152000000000001
+        },
+        "recordingErrors": [],
+        "contactAudioClockSeconds": [
+          [
+            "gather",
+            2.16
+          ],
+          [
+            "hit",
+            7.343999999999999
+          ],
+          [
+            "hit",
+            8.128
+          ]
+        ]
+      },
+      {
+        "width": 390,
+        "restored": true,
+        "gameExportSha256": "9f7addcdc18fa2f5b5b9c09ad66feba9bac0686ccc853edc06828f73a289798e",
+        "recording": {
+          "width": 390,
+          "height": 844,
+          "seconds": 11.1,
+          "channels": 2,
+          "peak": 0.03196015954017639,
+          "clipped": 0,
+          "bytes": 1591028,
+          "sha256": "eb923649dc9599c771b6040452627771eadeb29ada0f83d4da5b51d012f75542",
+          "contacts": [
+            {
+              "kind": "gather",
+              "target": "resource-170",
+              "soundToDrawMs": 6.0999999940395355,
+              "pan": 0.46574830616572876,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 5.300000011920929,
+              "pan": -0.2515393139211802,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 5.200000002980232,
+              "pan": -0.186680853162233,
+              "particles": 6
+            }
+          ],
+          "capturedSeconds": 11.162666666666667
+        },
+        "recordingErrors": [],
+        "contactAudioClockSeconds": [
+          [
+            "gather",
+            1.936
+          ],
+          [
+            "hit",
+            7.370666666666667
+          ],
+          [
+            "hit",
+            8.154666666666666
+          ]
+        ]
+      }
+    ],
+    "excerpt": "steps-forest-contact.webm",
+    "excerptSha256": "f0604187058cf556f9c13b5bf4cf98f8a1c691880a6d942676e8b7d5a791df7b",
+    "excerptDimensions": [
+      720,
+      450
+    ],
+    "excerptSeconds": 11.126,
+    "reviewedFramesSeconds": [
+      1.8,
+      2.2,
+      2.6,
+      7.2,
+      7.55,
+      8.3
+    ],
+    "hardwareListeningVerified": false,
+    "physicalTouchVerified": false
   }
 }

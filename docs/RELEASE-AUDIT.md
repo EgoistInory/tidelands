@@ -186,3 +186,7 @@ python3 tools/verify_local.py --name tidelands-m5-2026-11-27-highland-shoulders
 2026-11-28，`62b2fcb4` 从空白档一次完成六步主线。点亮灯塔扣除 12 木材、8 石料、3 晶石，累计击败 12 只生物。结局后探索 18.14 米，刷新和游戏内完整再导出通过，零死亡回跳和页面告警。过程记录位于 `dist/settlement-steps-fresh-2026-11-28/`。[脚步候选主线证据](release-audit-2026-11-27/settlement-steps-audio.json)
 
 同一 `62b2fcb4` 另从通关旧档串行实走四岛，桌面 601.174 秒、模拟窄屏 601.744 秒，分别移动 3141 和 3246 米。均采得 3 木、2 贝，击败数 20→25，回原营火恢复至 100 生命。刷新与原生再导出完整，无死亡回跳、页面异常和 WebGL 上下文丢失。完整四遍绘制 GPU P95 分别为 17.657 和 13.048 ms，绘制最大 60.9 和 24.1 ms，JS 堆峰值 112.5 和 107.4 MB。两端均在同一台 Mac 的 Chrome 上测量，设备播放与真机仍待。过程位于 `dist/release-audit-2026-11-28-steps-{desktop,narrow}/`。[桌面长跑](release-audit-2026-11-27/steps-four-island-desktop.json) [模拟窄屏长跑](release-audit-2026-11-27/steps-four-island-narrow.json)
+
+### 脚步候选原声
+
+12 月 2 日复核 11 月 28 日的两端原始录制。用 `62b2fcb4` 四岛长跑留存的同一林地旧档进入，桌面与模拟窄屏均实际采集浆果、击败潮蟹，在遭遇地保存并刷新、完整导出。两端双声道录制均为 11.10 秒，浏览器解码无削波、录制无丢块。六次声音开始到相应粒子绘制调用返回为 5.2–6.1 ms。摘录保留原音轨，抽看六帧可见弯身采集和命中反馈，暗处小幅采集动作仍较难辨。渔作院的响度记录保留，实体手机与实际听感仍待。过程位于 `dist/release-audit-2026-11-28-steps-contact/`。[同包短片](release-audit-2026-11-27/steps-forest-contact.webm) [两端校验记录](release-audit-2026-11-27/settlement-steps-audio.json)
