@@ -57,10 +57,14 @@ export function createAuthoredCharacter(avatar,library,role='traveler',hair=null
 }
 export function animateAuthoredCharacter(root,state,dt,ground=()=>0){
   const rig=root.userData;if(dt<=0&&rig.lastPosition&&rig.lastTime===state.time&&rig.lastPosition.x===state.x&&rig.lastPosition.z===state.z)return;
-  if(!rig.lastPosition){root.rotation.y=state.yaw;rig.idleStep=null;rig.baseClip=null;rig.transitionFrom=null;rig.clock=createAuthoredPoseClock(rig.scale);for(const leg of rig.legs){leg.target=null;leg.contact=null;}}
+  if(!rig.lastPosition){root.rotation.y=state.yaw;rig.baseClip=null;rig.transitionFrom=null;rig.clock=createAuthoredPoseClock(rig.scale);}
   const floorHeight=ground(state.x,state.z),swimming=!!state.swimming&&WATER_LEVEL-floorHeight>=1.8;
   rig.swimming=swimming;
   const plan=rig.clock.update({...state,swimming},dt);rig.lastPosition={x:state.x,z:state.z};rig.lastTime=state.time;rig.plan=plan;
+  if(plan.resetContacts){
+    rig.idleStep=null;
+    for(const leg of rig.legs){leg.target=null;leg.contact=null;leg.releasedUntilAir=false;leg.swingFrom=null;}
+  }
   root.position.set(state.x,swimming?Math.max(floorHeight,-.45):floorHeight,state.z);
   root.rotation.y+=Math.atan2(Math.sin(state.yaw-root.rotation.y),Math.cos(state.yaw-root.rotation.y))*(dt>0?1-Math.exp(-dt*16):1);
   const base=rig.clips.get(plan.baseClip),baseTime=plan.speed>.0001?plan.phase*base.duration:((state.time%base.duration)+base.duration)%base.duration;
@@ -93,7 +97,7 @@ export function animateAuthoredCharacter(root,state,dt,ground=()=>0){
     root.updateMatrixWorld(true);let clearance=0;for(const leg of rig.legs){const point=soleWorld(leg);clearance=Math.max(clearance,ground(point.x,point.z)-point.y);}if(clearance>0)rig.body.position.y+=clearance;
     rig.worldFeet=[];for(const leg of rig.legs){leg.target=null;leg.contact=null;}root.updateMatrixWorld(true);return;
   }
-  if(plan.resetContacts||plan.speed>.0001||plantedAction)rig.idleStep=null;
+  if(plan.speed>.0001||plantedAction)rig.idleStep=null;
   if(!plantedAction&&plan.baseClip==='Idle_Loop'&&!rig.transitionFrom&&!rig.idleStep){
     const gaps=rig.legs.map(leg=>{const raw=soleWorld(leg);return leg.target?Math.hypot(raw.x-leg.target.x,raw.z-leg.target.z):0;});const side=gaps[0]>gaps[1]?0:1;
     if(gaps[side]>.25)rig.idleStep={side,from:rig.legs[side].target.clone(),at:state.time};
@@ -107,7 +111,6 @@ export function animateAuthoredCharacter(root,state,dt,ground=()=>0){
       const step=rig.idleStep,t=THREE.MathUtils.clamp((state.time-step.at)/.25,0,1),ease=t*t*(3-2*t);raw.x=THREE.MathUtils.lerp(step.from.x,raw.x,ease);raw.z=THREE.MathUtils.lerp(step.from.z,raw.z,ease);raw.y=ground(raw.x,raw.z)+.12*Math.sin(t*Math.PI);
       contact=t===1;if(contact&&leg.contact===false)rig.footfallCount++;leg.target=raw.clone();leg.contact=contact;targets.push(raw);orientations.push(q);if(t===1)rig.idleStep=null;continue;
     }
-    if(plan.resetContacts){leg.target=null;leg.releasedUntilAir=false;leg.swingFrom=null;}
     if(lift>.05*rig.scale||plan.baseClip==='Idle_Loop'&&!rig.transitionFrom)leg.releasedUntilAir=false;
     if(contact&&leg.target&&leg.contact&&plan.speed>0){const h=leg.hip.getWorldPosition(new THREE.Vector3()),k=leg.knee.getWorldPosition(new THREE.Vector3()),a=leg.foot.getWorldPosition(new THREE.Vector3()),reach=h.distanceTo(k)+k.distanceTo(a);
       if(Math.hypot(h.x-leg.target.x,h.z-leg.target.z)>reach*.55)leg.releasedUntilAir=true;

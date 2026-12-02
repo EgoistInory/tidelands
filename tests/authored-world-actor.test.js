@@ -3,6 +3,7 @@ import * as THREE from '../vendor/three.module.min.js';
 import {createAuthoredCharacter,animateAuthoredCharacter,authorSolePoints} from '../src/authored-character.js';
 import {loadAuthorFixture} from './helpers/author-fixture.js';
 import {LANDMARKS,terrain} from '../src/world.js';
+import {WorldView} from '../src/scene.js';
 
 test('actual author rig follows game location, carries selected tools and stays finite across movement and water',()=>{
  const {body,library}=loadAuthorFixture('male'),actor=createAuthoredCharacter(body,library,'traveler');
@@ -47,6 +48,37 @@ test('restored facing initializes before planting and stationary turns recover e
  const {body,library}=loadAuthorFixture(),actor=createAuthoredCharacter(body,library),s={x:0,z:0,yaw:Math.PI,time:0,selected:'hand',attackAt:-100};animateAuthoredCharacter(actor,s,1/60,()=>0);assert.ok(Math.abs(actor.rotation.y-Math.PI)<1e-8);
  for(let i=1;i<=120;i++){s.time=i/60;s.yaw=Math.PI+i/120*Math.PI;animateAuthoredCharacter(actor,s,1/60,()=>0);for(const [j,p]of authorSolePoints(actor).entries())if(actor.userData.legs[j].contact)assert.ok(p.distanceTo(actor.userData.worldFeet[j])<.003);}
  assert.ok(actor.userData.footfallCount>0);assert.ok(actor.userData.worldFeet.every(p=>Math.abs(p.y)<.13));
+});
+
+test('a discontinuous move discards old foot targets before planning an idle step',()=>{
+ const {body,library}=loadAuthorFixture(),actor=createAuthoredCharacter(body,library);
+ const old={x:-70,z:102,yaw:0,time:120,selected:'hand'};
+ const restored={x:-46,z:86,yaw:-1.42,time:1910.735,selected:'hand'};
+ animateAuthoredCharacter(actor,old,1/60);
+ animateAuthoredCharacter(actor,restored,0);
+ assert.equal(actor.userData.plan.resetContacts,true);
+ assert.equal(actor.userData.idleStep,null);
+ for(const sole of authorSolePoints(actor)){
+  assert.ok(Math.hypot(sole.x-restored.x,sole.z-restored.z)<1);
+  assert.ok(Math.abs(sole.y)<.13);
+ }
+});
+
+test('replacing the save reinitializes player facing even with the same position and time',()=>{
+ const {body,library}=loadAuthorFixture(),actor=createAuthoredCharacter(body,library);
+ const view={player:actor,batches:[],buildings:new Map(),creatures:new Map()};
+ const old={player:{x:0,z:0,yaw:0},time:10,buildings:[],enemies:[]};
+ const animate=state=>animateAuthoredCharacter(actor,{...state.player,time:state.time},0);
+ WorldView.prototype.sync.call(view,old);
+ animate(old);
+ const lastPosition=actor.userData.lastPosition;
+ WorldView.prototype.sync.call(view,old);
+ assert.equal(actor.userData.lastPosition,lastPosition);
+ const restored={...old,player:{...old.player,yaw:Math.PI}};
+ WorldView.prototype.sync.call(view,restored);
+ animate(restored);
+ assert.ok(Math.abs(actor.rotation.y-Math.PI)<1e-8);
+ assert.equal(actor.userData.idleStep,null);
 });
 
 test('an idle turn on the explorer slope can reach each planned step',()=>{

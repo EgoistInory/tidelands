@@ -266,7 +266,14 @@ export class WorldView{
   }
   sync(state){
     const switched=this.syncedState!==state;
-    if(switched){this.cameraRoute={reset:true};this.cameraFade?.reset();this.gatherAt=this.hurtAt=-100;this.gatherKind=this.gatherTool=this.gatherTarget=null;this.impacts?.clear();}
+    if(switched){
+      this.cameraRoute={reset:true};
+      this.cameraFade?.reset();
+      this.gatherAt=this.hurtAt=-100;
+      this.gatherKind=this.gatherTool=this.gatherTarget=null;
+      this.impacts?.clear();
+      if(this.player)this.player.userData.lastPosition=null;
+    }
     const dummy=new THREE.Object3D();
     for(const {batch,entries,part,hidden}of this.batches){let changed=false;entries.forEach((o,i)=>{const depleted=isDepleted(state,o);if(depleted===hidden.has(i))return;depleted?hidden.add(i):hidden.delete(i);resourceTransform(dummy,o,depleted);batch.setMatrixAt(i,dummy.matrix.clone().multiply(part));changed=true;});if(changed)batch.instanceMatrix.needsUpdate=true;}
     const definitions=new Map(state.buildings.map(b=>[b.id,b]));
