@@ -30,6 +30,18 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-02-load-pose
 
 文中早期冻结包指 `tidelands-m5-2026-11-27-contact-readability.zip`，SHA-256 为 `eda207610f872495a6b4b76a6d9ccedacfb73173cb4cb41738ca72eb030a943b`，来源提交 `6d9c5c0`。
 
+## 聚落入口候选
+
+守灯人小屋此前在下坡一角露出墙底，踏步与地面之间缺少衔接。候选包用地形取样定石砌墙脚的底标高，台阶接到门槛，门窗收进墙面的凹槽。墙脚、台阶、窗台与烟囱复用一张程序石材贴图，静态部分合批为七个网格。白昼沿门廊走向船架时能见到石砌底座和门窗深度，夜间仍可区分墙脚与踏步。[桌面白昼对比](settlement-front-2026-12-03/desktop.jpg) · [模拟窄屏白昼对比](settlement-front-2026-12-03/narrow.jpg)
+
+本地候选包为 `dist/tidelands-m5-2026-12-03-settlement-front.zip`，SHA-256 `fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d`。相对 `ee490334` 岸线声场候选包只改 `src/cottage-surfaces.js` 和 `src/scene.js`。实景左侧为冻结包 `b1e7ea25`，右侧为候选包。白昼对照仅调整同一历史存档副本的时钟，夜间使用未经修改的原档。
+
+在桌面和模拟窄屏用按键走完门廊、草坡、船架并回到门廊 1.6 米内。新包两端昼夜都通过保存、刷新、原生导出和坏档拒绝，页面和 WebGL 无错误。479 项游戏测试及 7 项打包测试通过。窄屏仍是 Mac Chrome 模拟，完整 3A 与实体设备验收待续。[路线记录](settlement-front-2026-12-03/report.json) · [打包校验](tidelands-m5-2026-12-03-settlement-front-verification.json)
+
+同包从空白档一次完成六步主线，点灯实际扣除 12 木材、8 石料和 3 晶石。累计击败 12 只生物，零死亡回跳或浏览器错误。结局后继续走 17.08 米，刷新继续和原生导出均一致。原始记录位于 `dist/settlement-front-2026-12-03-fresh/`。[从零主线摘要](settlement-front-2026-12-03/report.json)
+
+导入本轮通关档，390×844 模拟双指同时移动 1.98 米、转镜 17.19°。攻击、地图标记、存档刷新导出与坏档拒绝通过。冻结交付仍使用 `b1e7ea25`，候选包尚待同包四岛长时性能与实体设备验收。
+
 ## 基线包证据
 
 以下基线证据来自 `tidelands-m5-2026-11-23-settlement-verges.zip`（SHA-256 `3a650b356e43db543e5a76d6dd8cf1b636da3af86289bb430dc813eeb403cd4c`），对应源版本 `3c6671c`。新版的定向复验见文末。

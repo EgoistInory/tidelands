@@ -1,0 +1,193 @@
+{
+  "candidateArchive": "tidelands-m5-2026-12-03-settlement-front.zip",
+  "candidateArchiveSha256": "fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d",
+  "candidateBytes": 170953305,
+  "changedRuntimeFilesFromShoreAudioCandidate": [
+    "src/cottage-surfaces.js",
+    "src/scene.js"
+  ],
+  "sharedMaterialMeshes": 7,
+  "gameTests": 479,
+  "packagingTests": 7,
+  "scope": "Imported-save keyboard route on Mac Chrome in both viewports. Daylight clock adjusted on a copy. Historical night input untouched.",
+  "runs": [
+    {
+      "variant": "baseline",
+      "archiveSha256": "b1e7ea2512fd246f6ecdc266f755bc28c15caaa20c574f2cc69dee792406cc8c",
+      "input": "dist/settlement-front-day-2026-12-03.json",
+      "inputSha256": "7caa94246f9b07f8bb5e2f796c8d123821df06556cf76011a31e1477e2ca2ea3",
+      "logs": [],
+      "rows": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "yardPosition": {
+            "x": -35.9524599893379,
+            "z": 78.75027867311873,
+            "hp": 100,
+            "stamina": 100,
+            "yaw": -2.991592653589793
+          },
+          "returnDistance": 1.7096538853393297,
+          "graphicsError": 0,
+          "badSaveRejected": true,
+          "persistentReloadExact": true,
+          "nativeExportChecked": true,
+          "exportSha256": "c75504ab9bc45a2cdda89d767b47f1fbb8f5c52cb7e0788867a3a0b837671f10"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "yardPosition": {
+            "x": -36.084719899587505,
+            "z": 78.76902766362143,
+            "hp": 100,
+            "stamina": 100,
+            "yaw": -2.991592653589793
+          },
+          "returnDistance": 1.679744991566522,
+          "graphicsError": 0,
+          "badSaveRejected": true,
+          "persistentReloadExact": true,
+          "nativeExportChecked": true,
+          "exportSha256": "50cc7c6bb5a4b5ae755ddb302619e9b156f21b34ae7cd1f401eab10e48491035"
+        }
+      ],
+      "raw": "dist/settlement-front-2026-12-03-baseline/report.json"
+    },
+    {
+      "variant": "candidate",
+      "archiveSha256": "fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d",
+      "input": "dist/settlement-front-day-2026-12-03.json",
+      "inputSha256": "7caa94246f9b07f8bb5e2f796c8d123821df06556cf76011a31e1477e2ca2ea3",
+      "logs": [],
+      "rows": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "yardPosition": {
+            "x": -36.16626995636594,
+            "z": 78.7859094482457,
+            "hp": 100,
+            "stamina": 100,
+            "yaw": -2.991592653589793
+          },
+          "returnDistance": 1.5565136198413945,
+          "graphicsError": 0,
+          "badSaveRejected": true,
+          "persistentReloadExact": true,
+          "nativeExportChecked": true,
+          "exportSha256": "dc43c9f496c82d35dc90c2a10f520099d0e8fa8f306ed282f6267a6afd956c9f"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "yardPosition": {
+            "x": -36.08541203934199,
+            "z": 78.7684401305595,
+            "hp": 100,
+            "stamina": 100,
+            "yaw": -2.991592653589793
+          },
+          "returnDistance": 1.5470367940827943,
+          "graphicsError": 0,
+          "badSaveRejected": true,
+          "persistentReloadExact": true,
+          "nativeExportChecked": true,
+          "exportSha256": "8e61bf3fdd1da5be2bbeae31c8cbefe62da8182574bdc5df00a95243a7dd99cd"
+        }
+      ],
+      "raw": "dist/settlement-front-2026-12-03-candidate/report.json"
+    },
+    {
+      "variant": "candidate-night",
+      "archiveSha256": "fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d",
+      "input": "docs/yard-delivery-2026-11-15/desktop-final-save.json",
+      "inputSha256": "15dfbd8d10179e8b46d1775a58767fbc5b22e8b9941b28cb02978e88a3cdfbb6",
+      "logs": [],
+      "rows": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "yardPosition": {
+            "x": -36.06725058190125,
+            "z": 78.76902766362134,
+            "hp": 100,
+            "stamina": 100,
+            "yaw": -2.991592653589793
+          },
+          "returnDistance": 1.5708481377386347,
+          "graphicsError": 0,
+          "badSaveRejected": true,
+          "persistentReloadExact": true,
+          "nativeExportChecked": true,
+          "exportSha256": "a594dc762e7c2036352a04b9d1e396e57f6a4e4e049cc2b11bf21ac4c18b6001"
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "yardPosition": {
+            "x": -36.0846152928947,
+            "z": 78.76971980337595,
+            "hp": 100,
+            "stamina": 100,
+            "yaw": -2.991592653589793
+          },
+          "returnDistance": 1.565487130526916,
+          "graphicsError": 0,
+          "badSaveRejected": true,
+          "persistentReloadExact": true,
+          "nativeExportChecked": true,
+          "exportSha256": "8715a3cbe304cb0c4f4f2c55ede09793f80e8df966ea318dc332659894323d34"
+        }
+      ],
+      "raw": "dist/settlement-front-2026-12-03-candidate-night/report.json"
+    }
+  ],
+  "freshCampaign": {
+    "raw": "dist/settlement-front-2026-12-03-fresh/raw.json",
+    "rawSha256": "c94f5dacfd92fb057837a18762426cb254eab8822c84e8100b6c205f72d54721",
+    "archiveSha256": "fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d",
+    "attempt": 1,
+    "complete": true,
+    "fromEmptyProfile": true,
+    "resourceCost": {
+      "wood": 12,
+      "stone": 8,
+      "crystal": 3
+    },
+    "kills": 12,
+    "respawns": 0,
+    "postEndingMeters": 17.0758461424314,
+    "persistentReloadExact": true,
+    "nativeExportExact": true,
+    "logs": []
+  },
+  "simulatedTouch": {
+    "raw": "dist/settlement-front-2026-12-03-touch/report.json",
+    "archiveSha256": "fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d",
+    "inputFinalSaveSha256": "8835bb7b8bf78c049d31314a0f44277a923adb250d25554cc06499dbeb9e2385",
+    "view": [
+      390,
+      844
+    ],
+    "motionMeters": 1.982973966970786,
+    "cameraDegrees": 17.188733853924695,
+    "graphicsError": 0,
+    "nativeExportChecked": true,
+    "persistentReloadExact": true,
+    "badSaveRejected": true
+  }
+}

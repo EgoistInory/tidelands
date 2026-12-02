@@ -13,7 +13,7 @@ const animateActor=(model,...args)=>model.userData.authored?animateAuthoredChara
 import {createTextileMaterial} from './textile.js';
 import {createCreature,animateCreature,resetCreature} from './creature.js';
 import {mergeStaticParts} from './merge-parts.js';
-import {cottageSurfaces,cottageRoof} from './cottage-surfaces.js';
+import {createCottage} from './cottage-surfaces.js';
 import {updateFoliage} from './foliage.js';
 import {createBerryBush} from './berry.js';
 import {createTree,TREE_FORMS} from './tree.js';
@@ -38,7 +38,6 @@ const nightSkyBounce=new THREE.Color(0xd4e1f5),daySkyBounce=new THREE.Color(0xe2
 const materials=new Map();
 function material(color){if(!materials.has(color))materials.set(color,new THREE.MeshStandardMaterial({color,roughness:1,flatShading:true}));return materials.get(color);}
 function mesh(geometry,color,x=0,y=0,z=0){const o=new THREE.Mesh(geometry,material(color));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o;}
-function box(w,h,d,color,x=0,y=0,z=0){return mesh(new THREE.BoxGeometry(w,h,d),color,x,y,z);}
 function cone(r,h,color,x=0,y=0,z=0,n=7){return mesh(new THREE.ConeGeometry(r,h,n),color,x,y,z);}
 function sphere(r,color,x=0,y=0,z=0){return mesh(new THREE.IcosahedronGeometry(r,0),color,x,y,z);}
 
@@ -76,24 +75,8 @@ function landmarkModel(o,stoneSurface){
   if(o.type==='npc')return person(o.color);
   if(o.type==='lighthouse'){
     return createLighthouse();
-  }else if(o.type==='cottage'){
-    const walls=box(8,5,6,palette.cream,0,2.5,0);walls.material=cottageSurfaces().plaster;g.add(walls,cottageRoof());
-    // Raised stone footing, timber corners and recessed-looking framed openings.
-    g.add(box(8.3,.45,6.3,0x77796b,0,.22,0));
-    for(const x of [-3.92,3.92])for(const z of [-2.96,2.96])g.add(box(.18,4.65,.18,0x69543e,x,2.7,z));
-    g.add(box(1.45,2.9,.12,0x4a4234,0,1.85,3.06));
-    for(let i=0;i<6;i++){const plank=box(.21,2.7,.08,0x806345,(i-2.5)*.23,1.8,3.15);plank.material=cottageSurfaces().wood;g.add(plank);}
-    for(const x of [-.8,.8])g.add(box(.16,3.05,.2,0x69543e,x,1.9,3.12));
-    g.add(box(1.76,.18,.2,0x69543e,0,3.43,3.12),box(1.9,.22,.7,0x999783,0,.22,3.36),sphere(.07,0xb9a46c,.48,1.7,3.24));
-    for(const x of [-2.4,2.4]){
-      g.add(box(1.25,1.4,.12,0x344c4c,x,2.7,3.07));
-      for(const dx of [-.7,0,.7])g.add(box(.1,1.62,.16,0x756047,x+dx,2.7,3.17));
-      for(const y of [1.9,2.7,3.5])g.add(box(1.5,.1,.18,0x756047,x,y,3.17));
-      g.add(box(1.75,.16,.48,0x92816a,x,1.87,3.2));
-    }
-    for(const z of [-3.08,3.08])g.add(box(8.45,.2,.22,0x69543e,0,4.9,z));
-    g.add(box(.85,2.7,.85,0x79776c,2.3,7.1,-.9),box(1.05,.18,1.05,0x53554f,2.3,8.48,-.9));
-  }else if(o.type==='ruin'){return createRuin(o,terrain,stoneSurface);}
+  }else if(o.type==='cottage'){return createCottage(o);}
+  else if(o.type==='ruin'){return createRuin(o,terrain,stoneSurface);}
   return g;
 }
 

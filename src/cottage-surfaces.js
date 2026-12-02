@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three.module.min.js';
-import {randomGenerator} from './world.js';
+import {randomGenerator,terrain} from './world.js';
+import {mergeStaticParts} from './merge-parts.js';
 
 let surfaces;
 export function cottageSurfaces(){
@@ -21,6 +22,13 @@ export function cottageSurfaces(){
         const rings=Math.sin(x*.19+Math.sin(y*.018+x*.026)*1.8)*6;
         const grainLines=Math.pow(Math.max(0,Math.sin(x*.57+Math.sin(y*.036)*.7)),8)*13;
         rgb=[136+rings-grainLines,108+rings*.8-grainLines,77+rings*.5-grainLines];
+      }else if(kind==='masonry'){
+        const row=Math.floor(y/64),course=y%64;
+        const shifted=(x+(row%2)*32)%256,block=Math.floor(shifted/64),joint=shifted%64;
+        const tone=Math.sin(block*39+row*47)*17;
+        const face=Math.sin(x*.12+y*.17)*4+Math.cos(x*.21-y*.13)*5;
+        const value=joint<3||course<4?67:131+tone+face;
+        rgb=[value*1.04,value,value*.90];
       }else{
         const cloud=Math.sin(x*.044+Math.cos(y*.039))*Math.cos(y*.026)*7;
         rgb=[220+cloud,210+cloud,185+cloud];
@@ -34,11 +42,12 @@ export function cottageSurfaces(){
     map.generateMipmaps=true;map.needsUpdate=true;
     return map;
   };
-  const roofMap=texture('roof'),plasterMap=texture('plaster'),woodMap=texture('wood');
+  const roofMap=texture('roof'),plasterMap=texture('plaster'),woodMap=texture('wood'),stoneMap=texture('masonry');
   surfaces={
     roof:new THREE.MeshStandardMaterial({map:roofMap,bumpMap:roofMap,bumpScale:.07,roughness:.87}),
     plaster:new THREE.MeshStandardMaterial({map:plasterMap,bumpMap:plasterMap,bumpScale:.035,roughness:.98}),
-    wood:new THREE.MeshStandardMaterial({map:woodMap,bumpMap:woodMap,bumpScale:.025,roughness:.9})
+    wood:new THREE.MeshStandardMaterial({map:woodMap,bumpMap:woodMap,bumpScale:.025,roughness:.9}),
+    masonry:new THREE.MeshStandardMaterial({map:stoneMap,bumpMap:stoneMap,bumpScale:.035,roughness:.96})
   };
   return surfaces;
 }
@@ -55,4 +64,61 @@ export function cottageRoof(){
   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.computeVertexNormals();
   const roof=new THREE.Mesh(geometry,cottageSurfaces().roof);roof.castShadow=roof.receiveShadow=true;
   return roof;
+}
+
+export function createCottage(anchor){
+  const group=new THREE.Group(),{wood,plaster,masonry}=cottageSurfaces();
+  const timber=wood.clone();timber.color.set(0xc6c2ae);
+  const glass=new THREE.MeshStandardMaterial({color:0x31474a,roughness:.38});
+  const brass=new THREE.MeshStandardMaterial({color:0xb9a46c,roughness:.55});
+  function box(width,height,depth,x,y,z,material){
+    const geometry=new THREE.BoxGeometry(width,height,depth);
+    if(material===plaster||material===masonry){
+      const {position,normal,uv}=geometry.attributes;
+      const scale=material===masonry?2.3:4;
+      for(let i=0;i<position.count;i++){
+        const u=normal.getX(i)?position.getZ(i)+z:position.getX(i)+x;
+        const v=normal.getY(i)?position.getZ(i)+z:position.getY(i)+y;
+        uv.setXY(i,u/scale,v/scale);
+      }
+    }
+    const part=new THREE.Mesh(geometry,material);
+    part.position.set(x,y,z);part.castShadow=part.receiveShadow=true;group.add(part);
+  }
+  const base=terrain(anchor.x,anchor.z),sill=.52;
+  const localGround=(x,z)=>terrain(anchor.x+x,anchor.z+z)-base;
+  let bottom=0;
+  for(const x of [-4.15,0,4.15])for(const z of [-3.15,0,3.15])bottom=Math.min(bottom,localGround(x,z)-.15);
+  box(8.3,sill-bottom,6.3,0,(sill+bottom)/2,0,masonry);
+  for(const [front,top] of [[3.33,.27],[3.52,.02],[3.71,-.23]]){
+    const foot=Math.min(localGround(-.95,front),localGround(.95,front),localGround(0,front),top)-.12;
+    box(1.9,top-foot,front-3.1,0,(top+foot)/2,(3.1+front)/2,masonry);
+  }
+
+  // Keep the original silhouette. The outer wall bridges real door and window recesses.
+  box(8,5-sill,5.6,0,(5+sill)/2,-.2,plaster);
+  for(const [left,right] of [[-4,-3.16],[-1.64,-.83],[.83,1.64],[3.16,4]]){
+    box(right-left,5-sill,.4,(left+right)/2,(5+sill)/2,2.8,plaster);
+  }
+  box(1.66,1.66,.4,0,4.17,2.8,plaster);
+  for(const x of [-2.4,2.4]){
+    box(1.52,1.85-sill,.4,x,(1.85+sill)/2,2.8,plaster);
+    box(1.52,1.43,.4,x,4.285,2.8,plaster);
+    box(1.45,1.60,.06,x,2.71,2.65,glass);
+    for(const dx of [-.70,0,.70])box(.10,1.66,.17,x+dx,2.71,2.86,timber);
+    for(const y of [1.89,2.71,3.53])box(1.5,.10,.17,x,y,2.86,timber);
+    box(1.75,.15,.5,x,1.83,2.99,masonry);
+  }
+  for(let i=0;i<6;i++)box(.24,2.7,.08,(i-2.5)*.245,1.90,2.73,wood);
+  for(const x of [-.79,.79])box(.15,2.86,.26,x,1.94,2.89,timber);
+  box(1.73,.18,.26,0,3.34,2.89,timber);
+  box(.08,.09,.07,.48,1.78,2.80,brass);
+  for(const x of [-3.93,3.93])for(const z of [-2.94,2.94])box(.22,4.4,.22,x,2.72,z,timber);
+  for(const z of [-3.08,3.08])box(8.45,.25,.24,0,4.88,z,timber);
+  for(const x of [-4.04,4.04])box(.22,.25,6.28,x,4.88,0,timber);
+  box(.85,2.7,.85,2.3,7.1,-.9,masonry);
+  box(1.05,.18,1.05,2.3,8.48,-.9,masonry);
+  group.add(cottageRoof());
+  mergeStaticParts(group);
+  return group;
 }
