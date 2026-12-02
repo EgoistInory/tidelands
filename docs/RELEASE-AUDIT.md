@@ -204,3 +204,5 @@ python3 tools/verify_local.py --name tidelands-m5-2026-11-27-highland-shoulders
 候选文件为 `dist/tidelands-m5-2026-12-02-canopy-light.zip`，SHA-256 为 `a660efa80f9f5b2c1272ff3d139369b1e51ed185fe210eb7d866b4bb113eb2c3`。与 `62b2fcb4` 相比，221 个运行文件仅 `src/inland.js` 有差异，压缩包增加 427 字节。475 项游戏测试和 7 项打包测试通过，两端从林地旧档采集、击败潮蟹、保存并刷新后完整导出。录制 11.04 和 11.10 秒原声，均无削波及页面或 WebGL 错误。原始执行记录在本地 `dist/release-audit-2026-12-02-canopy/`。[林地证据](canopy-light-2026-12-02/report.json) · [打包校验](tidelands-m5-2026-12-02-canopy-light-verification.json)
 
 同包在 Mac Chrome 模拟窄屏输入两个独立触点，同时移动 4.53 米和转镜 17.19°。攻击按钮、地图标记设置与清除、刷新继续及拒绝损坏档通过。独立解压并使用包内服务器启动，新档步行 8.70 米后保存刷新通过，未发出外部请求。[独立启动与触控记录](canopy-light-2026-12-02/report.json)
+
+同一份 `a660efa8` 在桌面 Chrome 从空白档一次实走完成六步主线，点亮灯塔扣除 12 木材、8 石料和 3 晶石。击败 12 只生物，结局后探索 17.08 米，零死亡回跳及页面告警。刷新恢复及从游戏中重新导出的完整存档与保存状态一致。原生输入和阶段存档保存在本地 `dist/release-audit-2026-12-02-canopy/fresh-campaign/`。四岛长时计时仍采用上文 `62b2fcb4` 的历史证据，当前候选及实体手机待补测。[同包主线摘要](canopy-light-2026-12-02/report.json)

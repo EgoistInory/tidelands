@@ -195,5 +195,32 @@
     "verifiedFiles": 221,
     "sourceMatchesAllFiles": true,
     "independentServe": true
+  },
+  "freshCampaign": {
+    "attempt": 1,
+    "phaseQuest": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6
+    ],
+    "kills": 12,
+    "respawns": 0,
+    "materialDeltaBetweenSnapshots": {
+      "wood": 12,
+      "stone": 8,
+      "crystal": 3
+    },
+    "afterEndingMeters": 17.078,
+    "reloadExact": true,
+    "exportExact": true,
+    "pageWarningsAndErrors": [],
+    "evidence": "dist/release-audit-2026-12-02-canopy/fresh-campaign/raw.json"
   }
 }
