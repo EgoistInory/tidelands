@@ -1,0 +1,85 @@
+{
+  "scope": "LOD decisions replayed from recorded positions; draw counts from the actual frame; profiler did not split upload and draw cost",
+  "results": [
+    {
+      "folder": "dist/release-audit-2026-12-02-load-pose/four-islands-1920",
+      "archiveSha256": "b1e7ea2512fd246f6ecdc266f755bc28c15caaa20c574f2cc69dee792406cc8c",
+      "frame": 240,
+      "precedingPosition": {
+        "x": -34.672916073559854,
+        "z": 84.15108903921747
+      },
+      "position": {
+        "x": -34.55732873454913,
+        "z": 84.1336197215313
+      },
+      "intervalMs": 64,
+      "drawCpuMs": 62.5,
+      "rendererCpuMs": 59.7,
+      "reportedDrawDelta": 3,
+      "reportedTriangleDelta": 301549,
+      "transitions": [
+        {
+          "id": "resource-1549",
+          "model": "island_tree_01",
+          "from": "mid",
+          "to": "near",
+          "fromDistance": 12.039462555965649,
+          "toDistance": 11.930772707904634,
+          "fromTriangles": 145066,
+          "toTriangles": 257576
+        },
+        {
+          "id": "resource-1821",
+          "model": "island_tree_03",
+          "from": "far",
+          "to": "mid",
+          "fromDistance": 24.85333557656066,
+          "toDistance": 24.79695414999022,
+          "fromTriangles": null,
+          "toTriangles": 189041
+        }
+      ]
+    },
+    {
+      "folder": "dist/settlement-front-2026-12-03-four-islands-1920",
+      "archiveSha256": "fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d",
+      "frame": 246,
+      "precedingPosition": {
+        "x": -34.789195552325026,
+        "z": 84.16866296359636
+      },
+      "position": {
+        "x": -34.55871301405814,
+        "z": 84.13382893491676
+      },
+      "intervalMs": 79.7,
+      "drawCpuMs": 78.4,
+      "rendererCpuMs": 75.8,
+      "reportedDrawDelta": 3,
+      "reportedTriangleDelta": 301547,
+      "transitions": [
+        {
+          "id": "resource-1549",
+          "model": "island_tree_01",
+          "from": "mid",
+          "to": "near",
+          "fromDistance": 12.148957065988611,
+          "toDistance": 11.932073464386736,
+          "fromTriangles": 145066,
+          "toTriangles": 257576
+        },
+        {
+          "id": "resource-1821",
+          "model": "island_tree_03",
+          "from": "far",
+          "to": "mid",
+          "fromDistance": 24.910479386100533,
+          "toDistance": 24.79762687468882,
+          "fromTriangles": null,
+          "toTriangles": 189041
+        }
+      ]
+    }
+  ]
+}
