@@ -4,17 +4,17 @@
 
 ## 运行与复现
 
-当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-02-canopy-light.zip`，SHA-256 为 `a660efa80f9f5b2c1272ff3d139369b1e51ed185fe210eb7d866b4bb113eb2c3`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
+当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-02-load-pose.zip`，SHA-256 为 `b1e7ea2512fd246f6ecdc266f755bc28c15caaa20c574f2cc69dee792406cc8c`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
 
-若需重建同版本，在 `296fc27` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
+若需重建同版本，在 `cc590b4` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
-python3 -B tools/package_local.py --name tidelands-m5-2026-12-02-canopy-light \
-  --stage 'M5 inland night canopy lighting'
-python3 -B tools/verify_local.py --name tidelands-m5-2026-12-02-canopy-light
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-02-load-pose \
+  --stage 'M5 restored player pose'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-02-load-pose
 ```
 
-当前包已同包通过独立离线启动、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#夜间林冠候选)
+当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#导入姿态候选)
 
 前一交付包 `62b2fcb4` 的独立启动重新校验了 SHA-256、CRC 和全部 221 个运行文件。新档原生步行 9.05 米，保存刷新后正常继续，无外部请求或页面及 WebGL 错误。其同包主线和长跑证据留在[脚步候选](#聚落脚步候选)。该包为 170.95 MB，其中内陆与海岸树木资源共 155.19 MB，约占 90.8%。[前一包独立启动记录](release-audit-2026-11-27/steps-independent-launch.json)
 
@@ -232,3 +232,18 @@ python3 tools/verify_local.py --name tidelands-m5-2026-11-27-highland-shoulders
 切换存档对象时重新初始化玩家的朝向和姿态过渡。遇到步态接触重置，先清掉旧脚部支撑点与摆步状态，再计算原地落脚。`src/scene.js` 和 `src/authored-character.js` 有改动。两项回归在原实现重现失败。修正后 477 项游戏测试和 7 项打包测试通过。
 
 新候选 `dist/tidelands-m5-2026-12-02-load-pose.zip` 的 SHA-256 为 `b1e7ea2512fd246f6ecdc266f755bc28c15caaa20c574f2cc69dee792406cc8c`。在 Mac Chrome 的 1280×800 和 390×844 视口原生导入同一份旧档。导入和随后的约 0.60 秒内，两端已解算的脚底最高离地不足 1 毫米。两端都没有使用旧支撑点规划收脚，控制台与 WebGL 无错误。模拟窄屏另用双指同时移动 3.37 米、转镜 17.19°，攻击、地图标记、拒绝损坏存档、刷新继续和导出通过。原始记录保存在本地 `dist/release-audit-2026-12-02-load-pose/`。[导入画面](load-pose-2026-12-02/import-review.jpg) · [姿态和触控证据](load-pose-2026-12-02/report.json) · [打包校验](tidelands-m5-2026-12-02-load-pose-verification.json)
+
+同一份包从空白档一次完成六步主线，点亮灯塔扣除 12 木、8 石、3 晶石。击败 12 只生物，结局后继续探索 17.16 米，刷新和原生导出恢复一致，零死亡回跳及页面告警。[从零主线摘要](load-pose-2026-12-02/report.json)
+
+从相同通关旧档串行实走四岛，两端均采得 3 木和 2 贝，击败数由 20 增至 25，回原营火恢复至 100 生命。无死亡回跳、页面错误或 WebGL 上下文丢失，刷新和原生导出保持完整。两趟在同一台 Mac 的 Chrome 上运行。
+
+| 读数 | 桌面 1920×1080 | 模拟窄屏 390×844，DPR 1.5 |
+| --- | ---: | ---: |
+| 持续游玩 | 602.668 秒 | 601.778 秒 |
+| 实走距离 | 3237 米 | 3261 米 |
+| 完整四次绘制 GPU P95 | 18.164 ms | 13.147 ms |
+| 显示帧间隔 P95 / 最大值 | 19.1 / 70.5 ms | 18.4 / 84.2 ms |
+| 单帧绘制主线程最大耗时 | 62.5 ms | 22.8 ms |
+| JS 堆样本峰值 | 116.0 MB | 130.3 MB |
+
+原始轨迹、性能和阶段存档保存在 `dist/release-audit-2026-12-02-load-pose/four-islands-{1920,390}/`。继续审查整段画面与动作表现、设备实际听感和真机触控。[桌面四岛记录](load-pose-2026-12-02/four-islands-desktop.json) · [模拟窄屏四岛记录](load-pose-2026-12-02/four-islands-narrow.json)
