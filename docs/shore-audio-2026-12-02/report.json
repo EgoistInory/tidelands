@@ -1,0 +1,134 @@
+{
+  "archiveSha256": "ee49033490c0aaae7a38c4755a42d7e8bda852347d233c85ff0186b1224510b3",
+  "priorArchiveSha256": "b1e7ea2512fd246f6ecdc266f755bc28c15caaa20c574f2cc69dee792406cc8c",
+  "bytesDelta": 541,
+  "runtimeChanges": [
+    "src/audio.js"
+  ],
+  "inputSaveSha256": "8b495b8f75911aa483ef6e61e35e214264ad0055326deda595eaee10f7c10ff6",
+  "offlineStereo": [
+    {
+      "id": "prior",
+      "height": 1.567704885737596,
+      "windows": [
+        {
+          "start": 1.5,
+          "end": 2.5,
+          "left": 0.0004496299169750082,
+          "right": 0.0004496299169750082,
+          "channelBalanceDb": 0,
+          "energy": 4.043341244779055e-07
+        },
+        {
+          "start": 4.5,
+          "end": 5.5,
+          "left": 0.0008136015094607089,
+          "right": 0.0008136015094607089,
+          "channelBalanceDb": 0,
+          "energy": 1.3238948323934881e-06
+        }
+      ],
+      "peak": 0.0032755632419139147,
+      "clipped": 0
+    },
+    {
+      "id": "candidate",
+      "height": 1.567704885737596,
+      "windows": [
+        {
+          "start": 1.5,
+          "end": 2.5,
+          "left": 0.000549187048724591,
+          "right": 0.00032051063509033463,
+          "channelBalanceDb": -4.677556843048082,
+          "energy": 4.0433348169283594e-07
+        },
+        {
+          "start": 4.5,
+          "end": 5.5,
+          "left": 0.0005806381315900515,
+          "right": 0.000993403384515771,
+          "channelBalanceDb": 4.664401638745193,
+          "energy": 1.3239909242237745e-06
+        }
+      ],
+      "peak": 0.00399960670620203,
+      "clipped": 0
+    }
+  ],
+  "nativeDesktop": {
+    "complete": false,
+    "turn": {
+      "width": 1280,
+      "before": {
+        "x": 83.62117210102149,
+        "z": 138.41707282410255,
+        "time": 2368.3499000007523,
+        "height": 1.567704885737596,
+        "yaw": 0.15000000000000008,
+        "pan": -0.32543349266052246,
+        "shore": {
+          "x": 78.12315738056493,
+          "z": 132.919058103646
+        },
+        "recordingSeconds": 1.456
+      },
+      "after": {
+        "x": 83.62117210102149,
+        "z": 138.41707282410255,
+        "time": 2370.5498000007583,
+        "height": 1.567704885737596,
+        "yaw": -2.0351936079979023,
+        "pan": -0.3083153963088989,
+        "shore": {
+          "x": 78.12315738056493,
+          "z": 132.919058103646
+        },
+        "recordingSeconds": 3.6586666666666665
+      },
+      "target": "world"
+    },
+    "recordingSeconds": 3.66,
+    "stereoChannels": 2,
+    "peak": 0.015301210805773735,
+    "clipped": 0,
+    "recordingSha256": "819213b403cdce7bf73d9e17269d8d1d8f7cb8bdcbd89f6d5f7945659ae8eae2",
+    "failure": "The observed camera rotated from yaw 0.15 to -2.0352. Both actual orientations left the detected shoreline on the left.",
+    "firstAttempt": "dist/release-audit-2026-12-02-shore-audio/shore-report.json",
+    "secondAttempt": "dist/release-audit-2026-12-02-shore-audio/r2/shore-report.json"
+  },
+  "scope": "OfflineAudioContext isolated surf PCM and an incomplete normal-save observer run. No physical device or audition result.",
+  "freshCampaign": {
+    "phaseQuest": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6
+    ],
+    "kills": 12,
+    "respawns": 0,
+    "materialDeltaBetweenSnapshots": {
+      "wood": 12,
+      "stone": 8,
+      "crystal": 3
+    },
+    "afterEndingMeters": 16.995,
+    "reloadExact": true,
+    "exportExact": true,
+    "pageWarningsAndErrors": [],
+    "evidence": "dist/release-audit-2026-12-02-shore-audio/fresh-campaign/raw.json"
+  },
+  "simulatedTouch": {
+    "width": 390,
+    "movedMeters": 1.743,
+    "cameraDegrees": 17.189,
+    "invalidSaveRejected": true,
+    "glError": 0
+  }
+}

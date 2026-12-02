@@ -161,6 +161,34 @@ test('coastal surf fades through the shore elevation band without consuming effe
   await a.dispose();
 });
 
+test('the same surf bed follows a nearby shoreline when the camera turns',async()=>{
+  const ctx=context();
+  ctx.createStereoPanner=()=>({...ctx.createGain(),pan:ctx.createGain().gain});
+  const audio=new GameAudio({contextFactory:()=>ctx});
+  audio.setActive(true);
+  await audio.unlock();
+  try{
+    const coast={x:84,z:138},height=terrain(coast.x,coast.z);
+    const surf=audio.surfSource;
+    assert.equal(audio.surf.target,audio.surfPan);
+    assert.equal(audio.surfPan.target,audio.master);
+    const pans=[0,Math.PI/2,Math.PI,Math.PI*1.5].map(cameraYaw=>{
+      audio.update(coast,5,height,0,{cameraYaw,swimming:false});
+      return audio.surfPan.pan.value;
+    });
+    assert.ok(Math.max(...pans.map(Math.abs))>.15);
+    assert.ok(Math.abs(pans[0]+pans[2])<1e-8&&Math.abs(pans[1]+pans[3])<1e-8);
+    audio.update({x:350,z:350},5,terrain(350,350),0,{swimming:true,cameraYaw:0});
+    assert.equal(audio.surfPan.pan.value,0);
+    assert.equal(audio.surfSource,surf);
+    assert.equal(audio.surfSource.buffer,audio.noise);
+    assert.equal(audio.sources.size,0);
+    const panner=audio.surfPan;
+    await audio.dispose();
+    assert.equal(panner.disconnected,true);
+  }finally{await audio.dispose();}
+});
+
 test('Amber Shoal carries more surf at its wash line and follows the terrain bands for grounded steps',async()=>{
   const audio=new GameAudio({contextFactory:context}), contacts=[];
   audio.setActive(true);

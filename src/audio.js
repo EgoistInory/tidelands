@@ -5,6 +5,7 @@ import {highlandAscent} from './highland-ascent.js';
 import {shoalHabitat} from './shoal-habitat.js';
 import {settlementWearAt} from './settlement-ground.js';
 const habitatDensity=[.6,1,.24,.48];
+const shoreDirections=Array.from({length:8},(_,i)=>[Math.cos(i*Math.PI/4),Math.sin(i*Math.PI/4)]);
 const contactProfiles={
   wade:{frequency:1450,length:.125,peak:.29},
   'wet-sand':{frequency:380,length:.12,peak:.18},
@@ -21,6 +22,20 @@ export function worldSoundCue(player,source,cameraYaw=0){
   return {pan:Math.max(-.85,Math.min(.85,pan)),volume};
 }
 export {worldSoundCue as enemySoundCue};
+function nearbyShore(x,z,height){
+  const onLand=height>=WATER_LEVEL;
+  for(const radius of [4,8,16,24]){
+    let source=null,closest=Infinity;
+    for(const [dx,dz] of shoreDirections){
+      const sample=terrain(x+dx*radius,z+dz*radius);
+      if((sample>=WATER_LEVEL)===onLand)continue;
+      const distance=radius*(WATER_LEVEL-height)/(sample-height);
+      if(distance<closest){closest=distance;source={x:x+dx*distance,z:z+dz*distance};}
+    }
+    if(source)return source;
+  }
+  return null;
+}
 function ecologyBuffer(ctx,kind){
   const bird=kind==='birds',seconds=bird?23:19,random=randomGenerator(bird?9971:8831);
   const buffer=ctx.createBuffer(1,ctx.sampleRate*seconds,ctx.sampleRate),samples=buffer.getChannelData(0);
@@ -71,8 +86,10 @@ export class GameAudio{
       // A second, offset noise layer washes in and recedes near the shore.
       this.surfSource=ctx.createBufferSource();this.surfSource.buffer=this.noise;this.surfSource.loop=true;
       this.surfFilter=ctx.createBiquadFilter();this.surfFilter.type='bandpass';this.surfFilter.frequency.value=560;this.surfFilter.Q.value=.55;
-      this.surf=ctx.createGain();this.surf.gain.value=0;
-      this.surfSource.connect(this.surfFilter);this.surfFilter.connect(this.surf);this.surf.connect(this.master);this.surfSource.start(0,1.173);
+      this.surf=ctx.createGain();this.surf.gain.value=0;this.surfPan=ctx.createStereoPanner?.()??null;
+      this.surfSource.connect(this.surfFilter);this.surfFilter.connect(this.surf);
+      if(this.surfPan){this.surf.connect(this.surfPan);this.surfPan.connect(this.master);}else this.surf.connect(this.master);
+      this.surfSource.start(0,1.173);
       for(const kind of ['birds','insects']){
         const source=ctx.createBufferSource();this[kind+'Source']=source;source.buffer=ecologyBuffer(ctx,kind);source.loop=true;
         const gain=ctx.createGain();this[kind]=gain;gain.gain.value=0;source.connect(gain);gain.connect(this.master);source.start();
@@ -155,7 +172,26 @@ export class GameAudio{
       this.filter.frequency.setTargetAtTime((420+430*shore)*(1-.25*shelter),now,.3);
       // Carry the existing surf bed across the visible wash line as the tide recedes.
       const surfExposure=shore+(1-shore)*(shoal?.wash??0)*.7;
-      this.surf.gain.setTargetAtTime(surfExposure*(.035+.10*wave*wave)*windStrength,now,.45);this.surfFilter.frequency.setTargetAtTime(460+220*wave,now,.4);
+      // Equal-power mono panning splits the centered signal across both output channels.
+      this.surf.gain.setTargetAtTime(surfExposure*(.035+.10*wave*wave)*windStrength*(this.surfPan?Math.SQRT2:1),now,.45);
+      this.surfFilter.frequency.setTargetAtTime(460+220*wave,now,.4);
+      if(this.surfPan){
+        let pan=0;
+        if(surfExposure>0){
+          const {x,z}=player,onLand=height>=WATER_LEVEL,anchor=this.surfAnchor;
+          if(!anchor||anchor.onLand!==onLand||Math.hypot(x-anchor.x,z-anchor.z)>2){
+            this.surfAnchor={x,z,onLand,source:nearbyShore(x,z,height)};
+          }
+          const {source}=this.surfAnchor;
+          if(source){
+            const distance=Math.hypot(x-source.x,z-source.z);
+            // Blend back to a broad wash at the crossing and beyond the local shore.
+            const direction=Math.max(0,Math.min(1,(distance-1)/3,(24-distance)/9));
+            pan=worldSoundCue(player,source,cameraYaw).pan*direction*.65;
+          }
+        }
+        this.surfPan.pan.setTargetAtTime(pan,now,.3);
+      }
       let habitat=0;
       for(let i=0;i<ISLANDS.length;i++){const island=ISLANDS[i],inside=Math.max(0,Math.min(1,(1-Math.hypot(player.x-island.x,player.z-island.z)/island.r)/.32));habitat=Math.max(habitat,inside*habitatDensity[i]);}
       habitat*=Math.max(0,Math.min(1,height/6));
@@ -215,9 +251,10 @@ export class GameAudio{
     if(this.surfSource){try{this.surfSource.stop();}catch{}this.surfSource.disconnect();}
     if(this.fireSource){try{this.fireSource.stop();}catch{}this.fireSource.disconnect();}
     for(const source of [this.birdsSource,this.insectsSource])if(source){try{source.stop();}catch{}source.disconnect();}
-    for(const node of [this.filter,this.wind,this.surfFilter,this.surf,this.birds,this.insects,this.fireFilter,this.fire,this.firePan,this.master,this.ui])node?.disconnect();
+    for(const node of [this.filter,this.wind,this.surfFilter,this.surf,this.surfPan,this.birds,this.insects,this.fireFilter,this.fire,this.firePan,this.master,this.ui])node?.disconnect();
     this.ambience=this.filter=this.wind=this.surfSource=this.surfFilter=this.surf=this.birdsSource=this.insectsSource=this.birds=this.insects=this.master=this.ui=this.noise=null;
     this.fireSource=this.fireFilter=this.fire=this.firePan=null;
+    this.surfPan=this.surfAnchor=null;
     this.lastPosition=null;this.lastFootfallCount=null;this.stepDistance=0;
     if(ctx&&ctx.state!=='closed'){try{await ctx.close();}catch{}}
   }
