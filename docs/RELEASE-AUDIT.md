@@ -247,3 +247,5 @@ python3 tools/verify_local.py --name tidelands-m5-2026-11-27-highland-shoulders
 | JS 堆样本峰值 | 116.0 MB | 130.3 MB |
 
 原始轨迹、性能和阶段存档保存在 `dist/release-audit-2026-12-02-load-pose/four-islands-{1920,390}/`。继续审查整段画面与动作表现、设备实际听感和真机触控。[桌面四岛记录](load-pose-2026-12-02/four-islands-desktop.json) · [模拟窄屏四岛记录](load-pose-2026-12-02/four-islands-narrow.json)
+
+重新导入同包四岛路线的林地存档，桌面和模拟窄屏分别录下 11.46 秒和 11.16 秒的采集与潮蟹战斗立体声。音轨无削波，两端在遭遇点保存、刷新和完整导出均通过。原始声画位于 `dist/release-audit-2026-12-02-load-pose/native-forest/`。扬声器播放与实际听感仍待验。[同包声画记录](load-pose-2026-12-02/report.json)

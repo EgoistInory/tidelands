@@ -124,5 +124,92 @@
     "exportExact": true,
     "pageWarningsAndErrors": [],
     "evidence": "dist/release-audit-2026-12-02-load-pose/fresh-campaign/raw.json"
+  },
+  "forestAudio": {
+    "inputSaveSha256": "ac7b39fcb3fe1f0b932e7eff93c01f8dfdce83e8ce315a429e50e193a4e89794",
+    "rows": [
+      {
+        "width": 1280,
+        "restored": true,
+        "savedSha256": "9f08c42185ada15311df26fc2545286eee01792dfd87c65900e9d7bc3ca64c9c",
+        "glError": 0,
+        "recording": {
+          "width": 1280,
+          "height": 800,
+          "seconds": 11.46,
+          "channels": 2,
+          "peak": 0.034798894077539444,
+          "clipped": 0,
+          "bytes": 1738392,
+          "sha256": "b24a0eef51d6b0f89107b7e06a56f2699c4ae081686e5281d88562a224f55251",
+          "contacts": [
+            {
+              "kind": "gather",
+              "target": "resource-170",
+              "soundToDrawMs": 6.5,
+              "pan": 0.541476672643345,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 5.300000011920929,
+              "pan": 0.7039246768651246,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 5.199999988079071,
+              "pan": 0.6718409771417337,
+              "particles": 6
+            }
+          ],
+          "capturedSeconds": 11.525333333333334
+        }
+      },
+      {
+        "width": 390,
+        "restored": true,
+        "savedSha256": "2136144f1fe08ace89b1112b6ee3ff7d8cef8cf74660b6584e4fd99f6a1cd953",
+        "glError": 0,
+        "recording": {
+          "width": 390,
+          "height": 844,
+          "seconds": 11.16,
+          "channels": 2,
+          "peak": 0.038506895303726196,
+          "clipped": 0,
+          "bytes": 1676693,
+          "sha256": "d071c46db275e0ebacade14ecd7d03b9e628731d741e90b4913396dd660eb578",
+          "contacts": [
+            {
+              "kind": "gather",
+              "target": "resource-170",
+              "soundToDrawMs": 6,
+              "pan": 0.5451393485743257,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 5.099999964237213,
+              "pan": 0.8341897302875592,
+              "particles": 6
+            },
+            {
+              "kind": "hit",
+              "target": "enemy-37",
+              "soundToDrawMs": 4.699999988079071,
+              "pan": 0.8373997611453668,
+              "particles": 6
+            }
+          ],
+          "capturedSeconds": 11.232
+        }
+      }
+    ],
+    "rawEvidence": "dist/release-audit-2026-12-02-load-pose/native-forest/report.json",
+    "scope": "Browser-captured stereo through an actual collect/defeat route. Hardware playback and human audition remain open."
   }
 }
