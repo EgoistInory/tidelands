@@ -6,7 +6,7 @@
 
 当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-11-27-settlement-steps.zip`，SHA-256 为 `62b2fcb42ce23ac51a34d07c7eb1829929b22bd4f862a68519742b81249df1ac`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
 
-若需重建同版本，在独立工作树运行下列命令。当前 `main` 的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
+若需重建同版本，在 `1a1fca0` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
 python3 -B tools/package_local.py --name tidelands-m5-2026-11-27-settlement-steps \
@@ -196,3 +196,11 @@ python3 tools/verify_local.py --name tidelands-m5-2026-11-27-highland-shoulders
 ### 脚步候选原声
 
 12 月 2 日复核 11 月 28 日的两端原始录制。用 `62b2fcb4` 四岛长跑留存的同一林地旧档进入，桌面与模拟窄屏均实际采集浆果、击败潮蟹，在遭遇地保存并刷新、完整导出。两端双声道录制均为 11.10 秒，浏览器解码无削波、录制无丢块。六次声音开始到相应粒子绘制调用返回为 5.2–6.1 ms。摘录保留原音轨，抽看六帧可见弯身采集和命中反馈，暗处小幅采集动作仍较难辨。渔作院的响度记录保留，实体手机与实际听感仍待。过程位于 `dist/release-audit-2026-11-28-steps-contact/`。[同包短片](release-audit-2026-11-27/steps-forest-contact.webm) [两端校验记录](release-audit-2026-11-27/settlement-steps-audio.json)
+
+### 夜间林冠候选
+
+林地夜景中，前景浅色树叶比角色更突出。新版本随昼夜降低近景和远景内陆林冠的间接漫反射，保留直接照明。正午系数回到 `1`。同一镜头和时刻对照，桌面及模拟窄屏树冠取样区灰度均值分别从 70.45 降至 51.86、从 51.55 降至 35.97，角色取样区变化不足 0.02。两张对照均为左图原光照、右图新光照。[桌面对照](canopy-light-2026-12-02/night-desktop.jpg) · [窄屏对照](canopy-light-2026-12-02/night-narrow.jpg)
+
+候选文件为 `dist/tidelands-m5-2026-12-02-canopy-light.zip`，SHA-256 为 `a660efa80f9f5b2c1272ff3d139369b1e51ed185fe210eb7d866b4bb113eb2c3`。与 `62b2fcb4` 相比，221 个运行文件仅 `src/inland.js` 有差异，压缩包增加 427 字节。475 项游戏测试和 7 项打包测试通过，两端从林地旧档采集、击败潮蟹、保存并刷新后完整导出。录制 11.04 和 11.10 秒原声，均无削波及页面或 WebGL 错误。原始执行记录在本地 `dist/release-audit-2026-12-02-canopy/`。[林地证据](canopy-light-2026-12-02/report.json) · [打包校验](tidelands-m5-2026-12-02-canopy-light-verification.json)
+
+同包在 Mac Chrome 模拟窄屏输入两个独立触点，同时移动 4.53 米和转镜 17.19°。攻击按钮、地图标记设置与清除、刷新继续及拒绝损坏档通过。独立解压并使用包内服务器启动，新档步行 8.70 米后保存刷新通过，未发出外部请求。[独立启动与触控记录](canopy-light-2026-12-02/report.json)

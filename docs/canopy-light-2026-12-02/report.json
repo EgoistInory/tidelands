@@ -1,0 +1,199 @@
+{
+  "baselineArchiveSha256": "62b2fcb42ce23ac51a34d07c7eb1829929b22bd4f862a68519742b81249df1ac",
+  "candidateArchiveSha256": "a660efa80f9f5b2c1272ff3d139369b1e51ed185fe210eb7d866b4bb113eb2c3",
+  "archiveBytes": 170952085,
+  "runtimeChanges": [
+    "src/inland.js"
+  ],
+  "sameCamera": [
+    {
+      "errors": [],
+      "width": 1280,
+      "height": 800,
+      "time": 1993.9819000003135,
+      "nightFactor": 0.55,
+      "dayFactor": 1,
+      "checkedCanopyMaterials": 5,
+      "player": [
+        113.88944535165695,
+        -22.374156487903036
+      ],
+      "camera": [
+        115.98157920628734,
+        19.21371368828812,
+        -8.531361396798445
+      ],
+      "glError": 0,
+      "leafBox": [
+        25,
+        20,
+        210,
+        195
+      ],
+      "actorBox": [
+        623,
+        375,
+        676,
+        524
+      ],
+      "leafLuma": [
+        70.449,
+        51.859
+      ],
+      "actorBoxLuma": [
+        39.377,
+        39.359
+      ]
+    },
+    {
+      "errors": [],
+      "width": 390,
+      "height": 844,
+      "time": 1993.9820000003142,
+      "nightFactor": 0.55,
+      "dayFactor": 1,
+      "checkedCanopyMaterials": 5,
+      "player": [
+        113.88944535165695,
+        -22.374156487903036
+      ],
+      "camera": [
+        115.98157920628734,
+        19.21371368828812,
+        -8.531361396798445
+      ],
+      "glError": 0,
+      "leafBox": [
+        147,
+        30,
+        265,
+        134
+      ],
+      "actorBox": [
+        176,
+        398,
+        229,
+        557
+      ],
+      "leafLuma": [
+        51.551,
+        35.969
+      ],
+      "actorBoxLuma": [
+        39.0,
+        38.988
+      ]
+    }
+  ],
+  "importedForestSaveSha256": "75b55881bd698d11c0ba83a6d3c7340ca18d9ea1f21b96d20c27aa2997e380b2",
+  "nativeForest": [
+    {
+      "width": 1280,
+      "restored": true,
+      "savedSha256": "1707bf28bc118ecff4baf7c4d1948d33198634a9a08dbd746e2aeaf90d0184a0",
+      "glError": 0,
+      "recording": {
+        "width": 1280,
+        "height": 800,
+        "seconds": 11.04,
+        "channels": 2,
+        "peak": 0.05065532773733139,
+        "clipped": 0,
+        "bytes": 1647233,
+        "sha256": "533f1421fbe18ae8dd4b3da61c7330956248fbe93cd433743381d8c8fdbd478d",
+        "contacts": [
+          {
+            "kind": "gather",
+            "target": "resource-170",
+            "soundToDrawMs": 6.600000023841858,
+            "pan": 0.721674984797484,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5.400000035762787,
+            "pan": 0.26234818015171896,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5.600000023841858,
+            "pan": 0.28454390292359366,
+            "particles": 6
+          }
+        ],
+        "capturedSeconds": 11.194666666666667
+      }
+    },
+    {
+      "width": 390,
+      "restored": true,
+      "savedSha256": "587761a0c883d5149a5ce9fc451e6653c2832ed3605586a7b93ae7fe536ba2d2",
+      "glError": 0,
+      "recording": {
+        "width": 390,
+        "height": 844,
+        "seconds": 11.1,
+        "channels": 2,
+        "peak": 0.04479001834988594,
+        "clipped": 0,
+        "bytes": 1671904,
+        "sha256": "015456e8904b55c288ce8daa9c4ebeeb3a1f0052f6547b729e8edb932228c8be",
+        "contacts": [
+          {
+            "kind": "gather",
+            "target": "resource-170",
+            "soundToDrawMs": 6,
+            "pan": 0.7218673567467082,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5.300000011920929,
+            "pan": 0.8212103850117171,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5,
+            "pan": 0.8060968314445145,
+            "particles": 6
+          }
+        ],
+        "capturedSeconds": 11.157333333333334
+      }
+    }
+  ],
+  "scope": "Rendered desktop and simulated narrow Chromium. The fixed-frame reference restores full canopy indirect diffuse for the same time and camera; visual boxes are sampled sRGB luma, not a subjective quality rating. Native encounter is from a historical save.",
+  "simulatedTouch": {
+    "width": 390,
+    "movedMeters": 4.528,
+    "cameraDegrees": 17.189,
+    "pointerEvents": 10,
+    "invalidSaveRejected": true,
+    "glError": 0
+  },
+  "independentLaunch": {
+    "browser": "158.0.8127.89",
+    "viewport": [
+      1280,
+      800
+    ],
+    "freshSession": true,
+    "walkMeters": 8.703099999999896,
+    "verifiedReload": true,
+    "consoleErrors": [],
+    "outsideRequests": [],
+    "glError": 0,
+    "archive": "tidelands-m5-2026-12-02-canopy-light.zip",
+    "archiveSha256": "a660efa80f9f5b2c1272ff3d139369b1e51ed185fe210eb7d866b4bb113eb2c3",
+    "archiveBytes": 170952085,
+    "verifiedFiles": 221,
+    "sourceMatchesAllFiles": true,
+    "independentServe": true
+  }
+}

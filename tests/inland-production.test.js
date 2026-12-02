@@ -22,6 +22,22 @@ test('released depleted instances remain hidden and current hidden indices stay 
 test('a duplicate inland install fails without disturbing its existing owner',()=>{
  const f=fixture(),first=bindInlandVisual(f.view,f.prepared),obstacles=f.view.cameraObstacles,count=f.view.scene.children.length;assert.throws(()=>bindInlandVisual(f.view,f.prepared),/already|bound/i);assert.equal(f.view.cameraObstacles,obstacles);assert.equal(f.view.scene.children.length,count);assert(footprintBoxes(f.nodes[0]));first.release();
 });
+test('night shade attenuates only inland canopy indirect diffuse and restores full daytime light',()=>{
+ const {view,prepared}=fixture(),state=freshGame();
+ const leaves=new THREE.MeshStandardMaterial({name:'jacaranda_tree_leaves'});
+ prepared.model.add(new THREE.Mesh(prepared.plane,leaves));
+ const bound=bindInlandVisual(view,prepared);
+ const compile=material=>{const shader={uniforms:{},fragmentShader:'#include <aomap_fragment>'};material.onBeforeCompile(shader);return shader;};
+ try{
+  const near=compile(leaves),far=compile(bound.trees[0].far.material),bark=compile(prepared.model.children[0].material);
+  const skylight=near.uniforms.inlandCanopySkylight;
+  assert.ok(skylight);assert.equal(far.uniforms.inlandCanopySkylight,skylight);
+  assert.match(near.fragmentShader,/reflectedLight\.indirectDiffuse \*= inlandCanopySkylight/);
+  assert.equal(bark.fragmentShader,'#include <aomap_fragment>');
+  state.time=0;bound.update(state);assert.equal(skylight.value,.55);
+  state.time=240;bound.update(state);assert.equal(skylight.value,1);
+ }finally{bound.release();leaves.dispose();}
+});
 test('invalid later placement fails before changing any original resource contacts',()=>{
  const f=fixture();f.prepared.data.placements[1].pose[0]+=1;assert.throws(()=>bindInlandVisual(f.view,f.prepared),/pose/i);assert.equal(footprintBoxes(f.nodes[0]),null);assert.equal(f.view.scene.children.length,1);assert.equal(f.view.cameraObstacles,f.obstacles);f.prepared.release();
 });

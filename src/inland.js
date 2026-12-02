@@ -1,11 +1,25 @@
 // Local authored inland trees; original world records and shared geometry stay intact.
 import * as THREE from '../vendor/three.module.min.js';
 import {GLTFLoader} from '../vendor/addons/loaders/GLTFLoader.js';
-import {terrain} from '../src/world.js';
+import {dayCycle,terrain} from './world.js';
 import {isDepleted} from '../src/game.js';
 import {registerFootprint,footprintBoxes} from './resource-footprint.js';
 const assetRoot=new URL('../assets/inland/',import.meta.url),boundViews=new WeakSet();
 const parts=root=>{const out=[];root.traverse(o=>{if(o.isMesh)out.push(o);});return out;};
+function shadeCanopyAtNight(material,skylight){
+  const compile=material.onBeforeCompile;
+  const cacheKey=material.customProgramCacheKey();
+  material.onBeforeCompile=function(shader,renderer){
+    compile.call(this,shader,renderer);
+    shader.uniforms.inlandCanopySkylight=skylight;
+    shader.fragmentShader='uniform float inlandCanopySkylight;\n'+shader.fragmentShader.replace(
+      '#include <aomap_fragment>',
+      '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= inlandCanopySkylight;'
+    );
+  };
+  material.customProgramCacheKey=()=>cacheKey+':inland-canopy-skylight';
+  material.needsUpdate=true;
+}
 export async function prepareInlandVisual({level='near',signal}={}){
   if(!['near','mid'].includes(level))throw Error('Unknown LOD');
   const resources=[],extraTextures=new Set(),extraMaterials=new Set();let released=false;
@@ -46,11 +60,16 @@ export function bindInlandVisual(view,prepared){
   const instances=[];for(const record of view.batches)if(record.batch.visible!==false)for(let i=0;i<record.entries.length;i++)if(ids.has(record.entries[i].id)){const matrix=new THREE.Matrix4();record.batch.getMatrixAt(i,matrix);instances.push({record,batch:record.batch,node:record.entries[i],i,matrix});}
   const originalObstacles=view.cameraObstacles;let released=false,lastState=null;trees.forEach(t=>view.scene.add(t.root));boundViews.add(view);
   view.cameraObstacles=[...view.cameraObstacles.filter(r=>!ids.has(r.object.id)),...cameraRecords];
+  // Reduce open-sky diffuse bounce on sheltered foliage while preserving direct light.
+  const skylight={value:1},canopyMaterials=new Set(prepared.materials);
+  for(const mesh of parts(prepared.model))if(mesh.material.name.endsWith('_leaves'))canopyMaterials.add(mesh.material);
+  for(const material of canopyMaterials)shadeCanopyAtNight(material,skylight);
   const afterSync=state=>{if(released)return;if(state)lastState=state;for(const {batch,i}of instances){const at=i*16,a=batch.instanceMatrix.array;if(a[at]!==0||a[at+5]!==0||a[at+10]!==0){batch.setMatrixAt(i,hidden);batch.instanceMatrix.needsUpdate=true;}}};
   return {trees,cameraRecords,afterSync,release(){if(released)return;released=true;unregister.forEach(release=>release());trees.forEach(t=>view.scene.remove(t.root));view.cameraObstacles=originalObstacles;boundViews.delete(view);for(const {record,batch,node,i,matrix}of instances){const depleted=lastState?isDepleted(lastState,node):record.hidden.has(i);batch.setMatrixAt(i,depleted?hidden:matrix);depleted?record.hidden.add(i):record.hidden.delete(i);batch.instanceMatrix.needsUpdate=true;}
     // Rebuild via the existing resource transform, including a regrown saved resource.
     if(lastState&&typeof view.sync==='function'){for(const {record,node,i}of instances)isDepleted(lastState,node)?record.hidden.delete(i):record.hidden.add(i);view.sync(lastState);}prepared.release();
   },update(state){if(released)return;lastState=state;
+    skylight.value=THREE.MathUtils.lerp(.55,1,THREE.MathUtils.smoothstep(dayCycle(state.time).daylight,.04,.28));
     const chosen=trees.filter(t=>!isDepleted(state,t.node)&&Math.hypot(t.node.x-state.player.x,t.node.z-state.player.z)<12).sort((a,b)=>Math.hypot(a.node.x-state.player.x,a.node.z-state.player.z)-Math.hypot(b.node.x-state.player.x,b.node.z-state.player.z))[0];
     for(const t of trees){const active=!isDepleted(state,t.node);t.root.visible=active&&Math.hypot(t.node.x-state.player.x,t.node.z-state.player.z)<260;t.near.visible=t===chosen;t.far.visible=t!==chosen;for(const r of t.records)r.boxes=active?r.originalBoxes:[];const angle=Math.atan2(view.camera.position.x-t.node.x,view.camera.position.z-t.node.z)-t.node.rotation,index=((Math.round(angle/(Math.PI/2))%4)+4)%4;t.far.rotation.y=index*Math.PI/2;t.far.material=prepared.materials[index];}
   }};
