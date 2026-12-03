@@ -4,17 +4,17 @@
 
 ## 运行与复现
 
-当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-03-world-mix.zip`，SHA-256 为 `24bf81fd65ad5fb7a1c613f35c71005cb42819aa10c039551a6921fd7c82c140`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
+当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-03-creature-settle.zip`，SHA-256 为 `cbe1b3f141d64ff5e593a0a6ad704e019cb0c44bf06a8f321fb527c7d87ed18f`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
 
-若需重建同版本，在 `39cedf9` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
+若需重建同版本，在 `1afd04f` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
-python3 -B tools/package_local.py --name tidelands-m5-2026-12-03-world-mix \
-  --stage 'M5 world mix level'
-python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-world-mix
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-03-creature-settle \
+  --stage 'M5 grounded creature defeats'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-creature-settle
 ```
 
-当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#世界混音验收)
+当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#生物击败收势)
 
 ## 前版冻结包交付复验
 
@@ -151,7 +151,22 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-world-mix
 
 桌面和模拟窄屏均用对应原存档实打两种生物。新包四次击败首帧坡面转角均为 0°，画面可见期间的转向漂移为零。前包所采样的脚端相对地面高度为 −2.93 至 +2.06 米，新包最大绝对偏差约 4.5 厘米。脚端是两类生物模型上的关节测点。实景左右按前包和新包排列，均取击败后约 0.31 秒。两端保存、刷新和原生导出通过。旧包野猪首轮用双物种预警的旧路线断言失败，保留记录。复测定向核对目标野猪的预警、受击、击败和存档。[实走对照与 SHA-256](creature-settle-2026-12-03/comparison.json)
 
-候选归档 `dist/tidelands-m5-2026-12-03-creature-settle.zip`，SHA-256 为 `cbe1b3f141d64ff5e593a0a6ad704e019cb0c44bf06a8f321fb527c7d87ed18f`。221 项运行文件校验通过，桌面和模拟窄屏独立解包启动、新档移动、保存刷新和导出通过。482 项游戏测试及 7 项打包测试通过。原始输入、模型取样和音画位于 `dist/creature-settle-2026-12-03/`。[独立启动](creature-settle-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-creature-settle-verification.json)
+交付归档 `dist/tidelands-m5-2026-12-03-creature-settle.zip`，SHA-256 为 `cbe1b3f141d64ff5e593a0a6ad704e019cb0c44bf06a8f321fb527c7d87ed18f`。221 项运行文件校验通过，桌面和模拟窄屏独立解包启动、新档移动、保存刷新和导出通过。482 项游戏测试及 7 项打包测试通过。原始输入、模型取样和音画位于 `dist/creature-settle-2026-12-03/`。[独立启动](creature-settle-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-creature-settle-verification.json)
+
+同包从空白档一次点灯，扣除 12 木材、8 石料和 3 晶石，累计击败 12 只生物，零死亡回跳。结局后继续探索 17.16 米，刷新和原生导出一致。用本轮通关档模拟双指，同时移动 1.06 米及转镜 17.19°，坏档拒绝、恢复与导出通过。[主线和模拟触控证据](creature-settle-2026-12-03/journey.json)
+
+从同一个通关旧档串行实走四岛。桌面和模拟窄屏各完成林地采集战斗、高地登坡、浅滩战斗及返营恢复，确认保存、刷新及原生导出一致。两端无死亡回跳、页面错误或 WebGL 上下文丢失。
+
+| 读数 | 桌面 1920×1080 | 模拟窄屏 390×844，DPR 1.5 |
+| --- | ---: | ---: |
+| 持续游玩 | 602.485 秒 | 602.269 秒 |
+| 实走距离 | 3220 米 | 3299 米 |
+| 四遍绘制 GPU P95 | 17.507 ms | 12.960 ms |
+| 显示帧间隔 P95 / 最大值 | 19.8 / 77.9 ms | 18.4 / 117.4 ms |
+| 单帧绘制主线程最大耗时 | 60.2 ms | 23.8 ms |
+| JS 堆样本峰值 | 111.1 MB | 118.1 MB |
+
+两端超过 50 ms 的帧间隔各有 13 和 12 个，分别有 11 和 12 个主要耗在绘制回调外。完整轨迹保存在 `dist/creature-settle-2026-12-03/four-islands-{1920,390}/`。实体触控、设备试听与整体品质待验。[桌面四岛记录](creature-settle-2026-12-03/four-islands-desktop.json) · [模拟窄屏四岛记录](creature-settle-2026-12-03/four-islands-narrow.json)
 
 ## 基线包证据
 
