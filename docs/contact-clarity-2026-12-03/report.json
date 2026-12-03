@@ -1,0 +1,346 @@
+{
+  "archive": "tidelands-m5-2026-12-03-contact-clarity.zip",
+  "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+  "changedRuntimeFiles": [
+    "styles.css"
+  ],
+  "gameTests": 480,
+  "packagingTests": 7,
+  "initialClipCapture": {
+    "raw": "dist/contact-clarity-2026-12-03/baseline/report.json",
+    "seconds": 9.461333333333334,
+    "reason": "Recorded audio below the existing 10-second clip minimum"
+  },
+  "rows": [
+    {
+      "variant": "baseline-r2",
+      "width": 390,
+      "archiveSha256": "bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364",
+      "oldSaveSha256": "c0154880db47947d00a91cca018f82375df6209e32f5a2faccf0945f96680599",
+      "visiblePromptWindupFrames": 18,
+      "playerCentreCovered": 18,
+      "enemyCentreCovered": 0,
+      "promptCanReceiveInput": 18,
+      "examples": [
+        {
+          "time": 1999.298300000293,
+          "label": "E采集晶石",
+          "rect": {
+            "x": 139.5,
+            "y": 472.625,
+            "width": 111,
+            "height": 44,
+            "top": 472.625,
+            "right": 250.5,
+            "bottom": 516.625,
+            "left": 139.5
+          },
+          "player": [
+            195.00000000000156,
+            484.33886192049266
+          ],
+          "body": [
+            326.20402646448264,
+            439.65194953914937
+          ],
+          "touchTarget": true,
+          "viewport": [
+            390,
+            844
+          ]
+        }
+      ],
+      "collectedAndDefeated": true,
+      "persistentSaveAndExport": true,
+      "audio": {
+        "width": 390,
+        "height": 844,
+        "seconds": 12.36,
+        "channels": 2,
+        "peak": 0.03695119917392731,
+        "clipped": 0,
+        "bytes": 1692044,
+        "sha256": "348bcdbf5372a56cd1b924fd905cc465e396f54cd5827b9af5b75718b276788b",
+        "contacts": [
+          {
+            "kind": "gather",
+            "target": "resource-170",
+            "soundToDrawMs": 6.200000047683716,
+            "pan": 0.517633317313513,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 4.700000047683716,
+            "pan": 0.8078349206152885,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5.200000047683716,
+            "pan": 0.8049671712992984,
+            "particles": 6
+          }
+        ],
+        "capturedSeconds": 12.421333333333333
+      },
+      "raw": "dist/contact-clarity-2026-12-03/baseline-r2/report.json",
+      "rawSha256": "3af359d089fd0185679b9e146bba9c9134f581a18231a2a887c6fa711d7d7142"
+    },
+    {
+      "variant": "candidate",
+      "width": 1280,
+      "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "oldSaveSha256": "c0154880db47947d00a91cca018f82375df6209e32f5a2faccf0945f96680599",
+      "visiblePromptWindupFrames": 0,
+      "playerCentreCovered": 0,
+      "enemyCentreCovered": 0,
+      "promptCanReceiveInput": 0,
+      "examples": [],
+      "collectedAndDefeated": true,
+      "persistentSaveAndExport": true,
+      "audio": {
+        "width": 1280,
+        "height": 800,
+        "seconds": 12.66,
+        "channels": 2,
+        "peak": 0.03848390281200409,
+        "clipped": 0,
+        "bytes": 1803240,
+        "sha256": "342f017af0177ab1ddc541f9c335288ba015a7585b8fde499af7ae9702e49ee1",
+        "contacts": [
+          {
+            "kind": "gather",
+            "target": "resource-170",
+            "soundToDrawMs": 6.100000023841858,
+            "pan": 0.5529185866742068,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5.899999976158142,
+            "pan": 0.6753908491611448,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 4.600000023841858,
+            "pan": 0.6419398160268507,
+            "particles": 6
+          }
+        ],
+        "capturedSeconds": 12.693333333333333
+      },
+      "raw": "dist/contact-clarity-2026-12-03/candidate/report.json",
+      "rawSha256": "3e1c75c6ad45a8a801553bfb0fbbe20d980e08bc453a407c31110ecf0bae9dca"
+    },
+    {
+      "variant": "candidate",
+      "width": 390,
+      "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "oldSaveSha256": "c0154880db47947d00a91cca018f82375df6209e32f5a2faccf0945f96680599",
+      "visiblePromptWindupFrames": 8,
+      "playerCentreCovered": 0,
+      "enemyCentreCovered": 0,
+      "promptCanReceiveInput": 8,
+      "examples": [
+        {
+          "time": 1999.2985000002932,
+          "label": "E采集晶石",
+          "rect": {
+            "x": 12,
+            "y": 572,
+            "width": 111,
+            "height": 44,
+            "top": 572,
+            "right": 123,
+            "bottom": 616,
+            "left": 12
+          },
+          "player": [
+            195.00000000000156,
+            484.33886192049266
+          ],
+          "body": [
+            331.0090994636239,
+            443.12612761535473
+          ],
+          "touchTarget": true,
+          "viewport": [
+            390,
+            844
+          ]
+        }
+      ],
+      "collectedAndDefeated": true,
+      "persistentSaveAndExport": true,
+      "audio": {
+        "width": 390,
+        "height": 844,
+        "seconds": 12.42,
+        "channels": 2,
+        "peak": 0.03722687065601349,
+        "clipped": 0,
+        "bytes": 1720838,
+        "sha256": "02059e4b4f50a7ef38e64e0c3d619171c4737e4f05875cf1173994e4665e958c",
+        "contacts": [
+          {
+            "kind": "gather",
+            "target": "resource-170",
+            "soundToDrawMs": 6.299999952316284,
+            "pan": 0.5175009098177893,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 4.899999976158142,
+            "pan": 0.8373000337556119,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5,
+            "pan": 0.8396381573269078,
+            "particles": 6
+          }
+        ],
+        "capturedSeconds": 12.490666666666668
+      },
+      "raw": "dist/contact-clarity-2026-12-03/candidate/report.json",
+      "rawSha256": "3e1c75c6ad45a8a801553bfb0fbbe20d980e08bc453a407c31110ecf0bae9dca"
+    },
+    {
+      "variant": "touch-dock",
+      "width": 390,
+      "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "oldSaveSha256": "c0154880db47947d00a91cca018f82375df6209e32f5a2faccf0945f96680599",
+      "visiblePromptWindupFrames": 19,
+      "playerCentreCovered": 0,
+      "enemyCentreCovered": 0,
+      "promptCanReceiveInput": 19,
+      "examples": [
+        {
+          "time": 1999.2817000002926,
+          "label": "E采集晶石",
+          "rect": {
+            "x": 12,
+            "y": 572,
+            "width": 111,
+            "height": 44,
+            "top": 572,
+            "right": 123,
+            "bottom": 616,
+            "left": 12
+          },
+          "player": [
+            195.00000000000156,
+            484.3388619204925
+          ],
+          "body": [
+            326.1623302488799,
+            440.2310237763551
+          ],
+          "touchTarget": true,
+          "viewport": [
+            390,
+            844
+          ]
+        }
+      ],
+      "collectedAndDefeated": true,
+      "persistentSaveAndExport": true,
+      "audio": {
+        "width": 390,
+        "height": 844,
+        "seconds": 12.96,
+        "channels": 2,
+        "peak": 0.04545808210968971,
+        "clipped": 0,
+        "bytes": 1842446,
+        "sha256": "358dea7a6cbd186eaa6185286cf4f6a549f9c0f8800ee55268580318ec721511",
+        "contacts": [
+          {
+            "kind": "gather",
+            "target": "resource-170",
+            "soundToDrawMs": 6.199999928474426,
+            "pan": 0.5178673092808015,
+            "particles": 6
+          },
+          {
+            "kind": "gather",
+            "target": "resource-944",
+            "soundToDrawMs": 6.099999904632568,
+            "pan": -0.0009676456348153143,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 5,
+            "pan": 0.8153978757526041,
+            "particles": 6
+          },
+          {
+            "kind": "hit",
+            "target": "enemy-37",
+            "soundToDrawMs": 4,
+            "pan": 0.8124224024264296,
+            "particles": 6
+          }
+        ],
+        "capturedSeconds": 13.008
+      },
+      "raw": "dist/contact-clarity-2026-12-03/touch-dock/report.json",
+      "rawSha256": "e6d4d59ad4fcb992b57eb647c2c721a3aa2b81b6136be285a8b036f52f4d20de",
+      "touchCrystal": {
+        "beforeCrystal": 5,
+        "afterCrystal": 6
+      }
+    }
+  ],
+  "comparison": {
+    "image": "narrow-comparison.jpg",
+    "sha256": "c66ad4268d0ece7349be42de7990abf00745a5ce31c375adef73be5ec858e3a4",
+    "scope": "Native screenshot panels in order: baseline first hit, candidate first hit, candidate rehearsal with tapped dock. Similar encounter, different frame times."
+  },
+  "freshCampaign": {
+    "raw": "dist/contact-clarity-2026-12-03/fresh/raw.json",
+    "rawSha256": "2207229a112a9f2bc4dfe59848bd49969bcb46d465717cbc6947278f8c5a7e64",
+    "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+    "complete": true,
+    "fromEmptyProfile": true,
+    "attempt": 1,
+    "resourceCost": {
+      "wood": 12,
+      "stone": 8,
+      "crystal": 3
+    },
+    "kills": 12,
+    "respawns": 0,
+    "postEndingMeters": 17.28950066890313,
+    "persistentReloadExact": true,
+    "nativeExportExact": true,
+    "logs": []
+  },
+  "simulatedTouch": {
+    "raw": "dist/contact-clarity-2026-12-03/touch/report.json",
+    "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+    "inputFinalSaveSha256": "dbc305903b71419d16f913824e82cfe5430c114828e44dc6ed35ff6c647e8c46",
+    "view": [
+      390,
+      844
+    ],
+    "motionMeters": 1.987366635501736,
+    "cameraDegrees": 17.188733853924695,
+    "graphicsError": 0,
+    "nativeExportChecked": true,
+    "persistentReloadExact": true,
+    "badSaveRejected": true
+  }
+}
