@@ -1,0 +1,55 @@
+{
+  "method": "FFmpeg 9.1 loudnorm input measurements of unmodified archived Opus stereo. The recorder fans out the game's world and UI master outputs. No microphone or device playback.",
+  "command": "ffmpeg -hide_banner -nostdin -i CLIP -vn -af loudnorm=print_format=json -f null -",
+  "scene": "Native berry gathering and crab encounter from the same ordinary historical save. Separate runs.",
+  "rows": [
+    {
+      "runtimeArchiveSha256": "bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364",
+      "variant": "baseline-r2",
+      "width": 390,
+      "clip": "dist/contact-clarity-2026-12-03/baseline-r2/390/forest-route.webm",
+      "clipSha256": "348bcdbf5372a56cd1b924fd905cc465e396f54cd5827b9af5b75718b276788b",
+      "decodedSeconds": 12.36,
+      "channels": 2,
+      "integratedLufs": -49.65,
+      "truePeakDbtp": -28.65,
+      "decodedClippedSamples": 0
+    },
+    {
+      "runtimeArchiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "variant": "candidate",
+      "width": 1280,
+      "clip": "dist/contact-clarity-2026-12-03/candidate/1280/forest-route.webm",
+      "clipSha256": "342f017af0177ab1ddc541f9c335288ba015a7585b8fde499af7ae9702e49ee1",
+      "decodedSeconds": 12.66,
+      "channels": 2,
+      "integratedLufs": -49.61,
+      "truePeakDbtp": -28.28,
+      "decodedClippedSamples": 0
+    },
+    {
+      "runtimeArchiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "variant": "candidate",
+      "width": 390,
+      "clip": "dist/contact-clarity-2026-12-03/candidate/390/forest-route.webm",
+      "clipSha256": "02059e4b4f50a7ef38e64e0c3d619171c4737e4f05875cf1173994e4665e958c",
+      "decodedSeconds": 12.42,
+      "channels": 2,
+      "integratedLufs": -49.52,
+      "truePeakDbtp": -28.58,
+      "decodedClippedSamples": 0
+    },
+    {
+      "runtimeArchiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "variant": "touch-dock",
+      "width": 390,
+      "clip": "dist/contact-clarity-2026-12-03/touch-dock/390/forest-route.webm",
+      "clipSha256": "358dea7a6cbd186eaa6185286cf4f6a549f9c0f8800ee55268580318ec721511",
+      "decodedSeconds": 12.96,
+      "channels": 2,
+      "integratedLufs": -49.46,
+      "truePeakDbtp": -26.84,
+      "decodedClippedSamples": 0
+    }
+  ]
+}
