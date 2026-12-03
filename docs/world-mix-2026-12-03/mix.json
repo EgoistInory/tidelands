@@ -1,0 +1,497 @@
+{
+  "scope": "Packaged native runs with isolated save copies and Web Audio output capture. LUFS is the whole captured scene, including intentional silence. No speaker measurements.",
+  "clips": [
+    {
+      "variant": "baseline",
+      "scene": "shore",
+      "width": 1280,
+      "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "saveSha256": "20f2d24c4dedf5d29e0e5fa40d941caf03dfe817f4e64e3b64895d1acd15870f",
+      "reloadExact": true,
+      "distance": 11.61949999999982,
+      "height": [
+        1.495367101422353,
+        -0.49614322802105026
+      ],
+      "levels": {
+        "surf": 0.03657577931880951,
+        "fire": 0,
+        "world": 0.3499999940395355,
+        "ui": 0.3499999940395355
+      },
+      "path": "dist/release-mix-2026-12-03/baseline/shore.webm",
+      "sha256": "3754c0454edca676db5ccff0aa595a1fa282712fbf44741cd5e38e6faec28028",
+      "duration": 13.92,
+      "lufs": -50.38,
+      "truePeakDbtp": -37.67,
+      "samplePeak": 0.013078207150101662,
+      "pauseRms": 0.0,
+      "muteRms": 0.0,
+      "resumeRms": 0.0022663955894804987
+    },
+    {
+      "variant": "baseline",
+      "scene": "camp",
+      "width": 1280,
+      "archiveSha256": "4b6894d26e2c68b49b11e0b144419fd38ae47eb4ba6358d26c62bb105f6b0bff",
+      "saveSha256": "1d062c8ff684bbad1fc24099effa86bf0ee1597d6efa2221f8c8f9343b6252d7",
+      "reloadExact": true,
+      "distance": 5.903799999999964,
+      "height": [
+        8.531782541137858,
+        9.734530411178396
+      ],
+      "levels": {
+        "surf": 0,
+        "fire": 0.17544682323932648,
+        "world": 0.3499999940395355,
+        "ui": 0.3499999940395355
+      },
+      "path": "dist/release-mix-2026-12-03/baseline/camp.webm",
+      "sha256": "943ebd80b1ff8123af5e5b7f4be3766780127e8b3a7549efdea9f93dc13bbfc6",
+      "duration": 12.9,
+      "lufs": -50.4,
+      "truePeakDbtp": -31.16,
+      "samplePeak": 0.02758920192718506,
+      "pauseRms": 0.0,
+      "muteRms": 0.0,
+      "resumeRms": 0.0015977195528275492
+    },
+    {
+      "variant": "candidate",
+      "scene": "shore",
+      "width": 1280,
+      "archiveSha256": "24bf81fd65ad5fb7a1c613f35c71005cb42819aa10c039551a6921fd7c82c140",
+      "saveSha256": "20f2d24c4dedf5d29e0e5fa40d941caf03dfe817f4e64e3b64895d1acd15870f",
+      "reloadExact": true,
+      "distance": 11.61999999999995,
+      "height": [
+        1.495367101422353,
+        -0.49623307728732413
+      ],
+      "levels": {
+        "surf": 0.03669022023677826,
+        "fire": 0,
+        "world": 1,
+        "ui": 0.3499999940395355
+      },
+      "path": "dist/release-mix-2026-12-03/candidate/shore.webm",
+      "sha256": "0e629e02fafbb327c2f2ebbcc502424132e32cb8bf9e98be69aaae5ff54c6613",
+      "duration": 13.92,
+      "lufs": -41.1,
+      "truePeakDbtp": -28.0,
+      "samplePeak": 0.0397295281291008,
+      "pauseRms": 0.0,
+      "muteRms": 0.0,
+      "resumeRms": 0.006804727381012743
+    },
+    {
+      "variant": "candidate",
+      "scene": "camp",
+      "width": 1280,
+      "archiveSha256": "24bf81fd65ad5fb7a1c613f35c71005cb42819aa10c039551a6921fd7c82c140",
+      "saveSha256": "1d062c8ff684bbad1fc24099effa86bf0ee1597d6efa2221f8c8f9343b6252d7",
+      "reloadExact": true,
+      "distance": 5.9037999999998805,
+      "height": [
+        8.531782541137858,
+        9.734530411178369
+      ],
+      "levels": {
+        "surf": 0,
+        "fire": 0.17544682323932648,
+        "world": 1,
+        "ui": 0.3499999940395355
+      },
+      "path": "dist/release-mix-2026-12-03/candidate/camp.webm",
+      "sha256": "66510e6e439cc373b9c3eaafab4670a7afe04990a5c24e3f1a96129a9bf02394",
+      "duration": 12.9,
+      "lufs": -41.31,
+      "truePeakDbtp": -21.76,
+      "samplePeak": 0.08132344484329224,
+      "pauseRms": 0.0,
+      "muteRms": 0.0,
+      "resumeRms": 0.004645842012079588
+    },
+    {
+      "variant": "candidate",
+      "scene": "forest",
+      "width": 1280,
+      "archiveSha256": "24bf81fd65ad5fb7a1c613f35c71005cb42819aa10c039551a6921fd7c82c140",
+      "saveSha256": "c0154880db47947d00a91cca018f82375df6209e32f5a2faccf0945f96680599",
+      "reloadExact": true,
+      "path": "dist/release-mix-2026-12-03/forest/1280/forest-route.webm",
+      "sha256": "adc070d916c69a55ad413bcabf21a922032871c47a285c95481406139bd0290e",
+      "duration": 11.1,
+      "lufs": -40.81,
+      "truePeakDbtp": -18.14,
+      "samplePeak": 0.12339164316654205,
+      "contacts": [
+        {
+          "kind": "gather",
+          "target": "resource-170",
+          "soundToDrawMs": 6.100000023841858,
+          "pan": 0.552918586674202,
+          "particles": 6
+        },
+        {
+          "kind": "hit",
+          "target": "enemy-37",
+          "soundToDrawMs": 6.199999928474426,
+          "pan": 0.8314523108250864,
+          "particles": 6
+        },
+        {
+          "kind": "hit",
+          "target": "enemy-37",
+          "soundToDrawMs": 4.899999976158142,
+          "pan": 0.8330637396580555,
+          "particles": 6
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "scene": "forest",
+      "width": 390,
+      "archiveSha256": "24bf81fd65ad5fb7a1c613f35c71005cb42819aa10c039551a6921fd7c82c140",
+      "saveSha256": "c0154880db47947d00a91cca018f82375df6209e32f5a2faccf0945f96680599",
+      "reloadExact": true,
+      "path": "dist/release-mix-2026-12-03/forest/390/forest-route.webm",
+      "sha256": "ab2fa7a42859a0345660b380e87970d089e8d1dc4931300cbb924d2a96732949",
+      "duration": 11.16,
+      "lufs": -40.7,
+      "truePeakDbtp": -16.92,
+      "samplePeak": 0.14205551147460938,
+      "contacts": [
+        {
+          "kind": "gather",
+          "target": "resource-170",
+          "soundToDrawMs": 6,
+          "pan": 0.5176333173135199,
+          "particles": 6
+        },
+        {
+          "kind": "hit",
+          "target": "enemy-37",
+          "soundToDrawMs": 5.100000023841858,
+          "pan": 0.757356141669668,
+          "particles": 6
+        },
+        {
+          "kind": "hit",
+          "target": "enemy-37",
+          "soundToDrawMs": 4.5,
+          "pan": 0.7313899344465232,
+          "particles": 6
+        }
+      ]
+    }
+  ],
+  "stress": {
+    "baseline": {
+      "sourceSha256": "ed990e77458c272631571825ff6f70f7cebed4423df02a6382bdda5d1fe61dff",
+      "rows": [
+        {
+          "sample": 0,
+          "queued": 12,
+          "peak": 0.16277779638767242,
+          "clipped": 0
+        },
+        {
+          "sample": 1,
+          "queued": 12,
+          "peak": 0.18754896521568298,
+          "clipped": 0
+        },
+        {
+          "sample": 2,
+          "queued": 12,
+          "peak": 0.2176486849784851,
+          "clipped": 0
+        },
+        {
+          "sample": 3,
+          "queued": 12,
+          "peak": 0.2511633336544037,
+          "clipped": 0
+        },
+        {
+          "sample": 4,
+          "queued": 12,
+          "peak": 0.22358188033103943,
+          "clipped": 0
+        },
+        {
+          "sample": 5,
+          "queued": 12,
+          "peak": 0.24916072189807892,
+          "clipped": 0
+        },
+        {
+          "sample": 6,
+          "queued": 12,
+          "peak": 0.23937082290649414,
+          "clipped": 0
+        },
+        {
+          "sample": 7,
+          "queued": 12,
+          "peak": 0.24140214920043945,
+          "clipped": 0
+        },
+        {
+          "sample": 8,
+          "queued": 12,
+          "peak": 0.15387381613254547,
+          "clipped": 0
+        },
+        {
+          "sample": 9,
+          "queued": 12,
+          "peak": 0.18866150081157684,
+          "clipped": 0
+        },
+        {
+          "sample": 10,
+          "queued": 12,
+          "peak": 0.21646767854690552,
+          "clipped": 0
+        },
+        {
+          "sample": 11,
+          "queued": 12,
+          "peak": 0.18512949347496033,
+          "clipped": 0
+        },
+        {
+          "sample": 12,
+          "queued": 12,
+          "peak": 0.2056538313627243,
+          "clipped": 0
+        },
+        {
+          "sample": 13,
+          "queued": 12,
+          "peak": 0.17643944919109344,
+          "clipped": 0
+        },
+        {
+          "sample": 14,
+          "queued": 12,
+          "peak": 0.16061121225357056,
+          "clipped": 0
+        },
+        {
+          "sample": 15,
+          "queued": 12,
+          "peak": 0.24156329035758972,
+          "clipped": 0
+        },
+        {
+          "sample": 16,
+          "queued": 12,
+          "peak": 0.1248224675655365,
+          "clipped": 0
+        },
+        {
+          "sample": 17,
+          "queued": 12,
+          "peak": 0.19440564513206482,
+          "clipped": 0
+        },
+        {
+          "sample": 18,
+          "queued": 12,
+          "peak": 0.1928311586380005,
+          "clipped": 0
+        },
+        {
+          "sample": 19,
+          "queued": 12,
+          "peak": 0.1935054063796997,
+          "clipped": 0
+        },
+        {
+          "sample": 20,
+          "queued": 12,
+          "peak": 0.19479408860206604,
+          "clipped": 0
+        },
+        {
+          "sample": 21,
+          "queued": 12,
+          "peak": 0.20079749822616577,
+          "clipped": 0
+        },
+        {
+          "sample": 22,
+          "queued": 12,
+          "peak": 0.1656869649887085,
+          "clipped": 0
+        },
+        {
+          "sample": 23,
+          "queued": 12,
+          "peak": 0.1378517746925354,
+          "clipped": 0
+        }
+      ]
+    },
+    "candidate": {
+      "sourceSha256": "014446fc333affdc049c1aef1046ef1a22db9204dbf6c5d18d8a15fe8ee4cbf1",
+      "rows": [
+        {
+          "sample": 0,
+          "queued": 12,
+          "peak": 0.4208308756351471,
+          "clipped": 0
+        },
+        {
+          "sample": 1,
+          "queued": 12,
+          "peak": 0.5358553528785706,
+          "clipped": 0
+        },
+        {
+          "sample": 2,
+          "queued": 12,
+          "peak": 0.47229912877082825,
+          "clipped": 0
+        },
+        {
+          "sample": 3,
+          "queued": 12,
+          "peak": 0.7176086902618408,
+          "clipped": 0
+        },
+        {
+          "sample": 4,
+          "queued": 12,
+          "peak": 0.5556661486625671,
+          "clipped": 0
+        },
+        {
+          "sample": 5,
+          "queued": 12,
+          "peak": 0.711889386177063,
+          "clipped": 0
+        },
+        {
+          "sample": 6,
+          "queued": 12,
+          "peak": 0.6277002692222595,
+          "clipped": 0
+        },
+        {
+          "sample": 7,
+          "queued": 12,
+          "peak": 0.6897216439247131,
+          "clipped": 0
+        },
+        {
+          "sample": 8,
+          "queued": 12,
+          "peak": 0.3296031951904297,
+          "clipped": 0
+        },
+        {
+          "sample": 9,
+          "queued": 12,
+          "peak": 0.5390322804450989,
+          "clipped": 0
+        },
+        {
+          "sample": 10,
+          "queued": 12,
+          "peak": 0.5065404176712036,
+          "clipped": 0
+        },
+        {
+          "sample": 11,
+          "queued": 12,
+          "peak": 0.5289438366889954,
+          "clipped": 0
+        },
+        {
+          "sample": 12,
+          "queued": 12,
+          "peak": 0.6042752861976624,
+          "clipped": 0
+        },
+        {
+          "sample": 13,
+          "queued": 12,
+          "peak": 0.5041136145591736,
+          "clipped": 0
+        },
+        {
+          "sample": 14,
+          "queued": 12,
+          "peak": 0.337118536233902,
+          "clipped": 0
+        },
+        {
+          "sample": 15,
+          "queued": 12,
+          "peak": 0.6901800036430359,
+          "clipped": 0
+        },
+        {
+          "sample": 16,
+          "queued": 12,
+          "peak": 0.3156958222389221,
+          "clipped": 0
+        },
+        {
+          "sample": 17,
+          "queued": 12,
+          "peak": 0.5554457902908325,
+          "clipped": 0
+        },
+        {
+          "sample": 18,
+          "queued": 12,
+          "peak": 0.473659873008728,
+          "clipped": 0
+        },
+        {
+          "sample": 19,
+          "queued": 12,
+          "peak": 0.5528731346130371,
+          "clipped": 0
+        },
+        {
+          "sample": 20,
+          "queued": 12,
+          "peak": 0.4331223666667938,
+          "clipped": 0
+        },
+        {
+          "sample": 21,
+          "queued": 12,
+          "peak": 0.5737083554267883,
+          "clipped": 0
+        },
+        {
+          "sample": 22,
+          "queued": 12,
+          "peak": 0.3565998077392578,
+          "clipped": 0
+        },
+        {
+          "sample": 23,
+          "queued": 12,
+          "peak": 0.3938627541065216,
+          "clipped": 0
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "route.mjs": "0d73c89b81e94f92eea2f3ceedc2ff7fc0a6541f900c112f9a1cdd4eb0d3d6ec",
+    "stress.mjs": "ae7c2eb0d839007b7d05072fdfab6735ffbd1e40f60707189cb6435595e247db",
+    "analyze.py": "560f89778e7681513305dc5ccb74dce103d0f9e10f491ae5fefbe38b50ba36b6"
+  },
+  "forestBaseline": "../contact-clarity-2026-12-03/forest-loudness.json"
+}

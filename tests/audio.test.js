@@ -11,7 +11,7 @@ function context(){
 }
 test('mute prevents initialization and pause fades master to silence',async()=>{
   let made=0;const a=new GameAudio({enabled:false,contextFactory:()=>{made++;return context();}});
-  await a.unlock();assert.equal(made,0);a.setEnabled(true);a.setActive(true);await a.unlock();assert.equal(made,1);assert.equal(a.master.gain.value,.35);
+  await a.unlock();assert.equal(made,0);a.setEnabled(true);a.setActive(true);await a.unlock();assert.equal(made,1);assert.equal(a.master.gain.value,1);
   a.setActive(false);assert.equal(a.master.gain.value,0);a.effect('hit');assert.equal(a.sources.size,0);
   a.setActive(true);a.setEnabled(false);assert.equal(a.master.gain.value,0);await a.dispose();
 });
@@ -34,7 +34,7 @@ test('partial initialization and resume failures release context and allow a ret
     await assert.rejects(a.unlock(),/unavailable/);
     assert.equal(broken.state,'closed');assert.equal(a.context,null);
     assert.doesNotThrow(()=>{a.setEnabled(false);a.setActive(true);a.update({x:0,z:0},0,1);});
-    a.setEnabled(true);await a.unlock();assert.equal(a.master.gain.value,.35);
+    a.setEnabled(true);await a.unlock();assert.equal(a.master.gain.value,1);
     await a.dispose();await a.dispose();
   }
 });

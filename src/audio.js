@@ -104,7 +104,12 @@ export class GameAudio{
     await this.context.resume();this.applyVolume();
     }catch(error){await this.dispose();throw error;}
   }
-  applyVolume(){if(this.context){this.master.gain.setTargetAtTime(this.enabled&&this.active?.35:0,this.context.currentTime,.08);this.ui.gain.setTargetAtTime(this.enabled?.35:0,this.context.currentTime,.02);}}
+  applyVolume(){
+    if(!this.context)return;
+    const now=this.context.currentTime;
+    this.master.gain.setTargetAtTime(this.enabled&&this.active?1:0,now,.08);
+    this.ui.gain.setTargetAtTime(this.enabled?.35:0,now,.02);
+  }
   releaseEffects(includeMenu=false){
     if(!this.context)return;const now=this.context.currentTime;
     for(const [source,{menu,gain}] of this.effectReleases){
