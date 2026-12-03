@@ -1,0 +1,209 @@
+{
+  "baselineArchiveSha256": "446d2f0cb70fee6e8c0c85e11ef0ddf423047790df2c8e6052a3fdacdc7f2075",
+  "candidateArchiveSha256": "c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f",
+  "cpuTextureModel": [
+    {
+      "region": "潮汐海岸",
+      "before": {
+        "samples": 25374,
+        "p95": 0.271,
+        "max": 0.519
+      },
+      "aligned": {
+        "samples": 25374,
+        "p95": 0.005,
+        "max": 0.13
+      },
+      "wrongSide": {
+        "old": 1067,
+        "aligned": 16
+      }
+    },
+    {
+      "region": "苍翠林地",
+      "before": {
+        "samples": 14150,
+        "p95": 0.424,
+        "max": 0.627
+      },
+      "aligned": {
+        "samples": 14150,
+        "p95": 0.005,
+        "max": 0.128
+      },
+      "wrongSide": {
+        "old": 882,
+        "aligned": 7
+      }
+    },
+    {
+      "region": "雾岬高地",
+      "before": {
+        "samples": 7824,
+        "p95": 0.81,
+        "max": 1.281
+      },
+      "aligned": {
+        "samples": 7824,
+        "p95": 0.006,
+        "max": 0.102
+      },
+      "wrongSide": {
+        "old": 764,
+        "aligned": 10
+      }
+    },
+    {
+      "region": "琥珀浅滩",
+      "before": {
+        "samples": 7907,
+        "p95": 0.443,
+        "max": 0.617
+      },
+      "aligned": {
+        "samples": 7907,
+        "p95": 0.006,
+        "max": 0.015
+      },
+      "wrongSide": {
+        "old": 477,
+        "aligned": 7
+      }
+    }
+  ],
+  "isolatedGPU": {
+    "buffer": [
+      1920,
+      1080
+    ],
+    "samplesPerView": 24,
+    "rows": [
+      {
+        "view": "landing",
+        "clock": 2369.766800000735,
+        "position": [
+          83.6351457430496,
+          138.44564550966655
+        ],
+        "camera": [
+          85.72727959768,
+          8.150788700915541,
+          152.28844060077114
+        ],
+        "baselineP95Ms": 19.276999,
+        "candidateP95Ms": 17.289916,
+        "baselineImageSha256": "98fbbea50194a5467005797c0a1d378faa9c2dbc0b145b4b7992ea63da82b5fa",
+        "candidateImageSha256": "12a472899e9f4935a3badb2fb0f9f5a5f589635bb36105cc826f1b65d1a6941a"
+      },
+      {
+        "view": "dune",
+        "clock": 2369.766800000735,
+        "position": [
+          83.6351457430496,
+          138.44564550966655
+        ],
+        "camera": [
+          85.72727959768,
+          8.150788700915541,
+          152.28844060077114
+        ],
+        "baselineP95Ms": 19.491875,
+        "candidateP95Ms": 15.974916,
+        "baselineImageSha256": "7e87aaab588cfea793559502215424a20491cc8a8dfce948661ac5a03b23b73f",
+        "candidateImageSha256": "b9ddcd7f140167124d57770031c67e92d224bbe755359f64ae4140b9fa57e6c3"
+      },
+      {
+        "view": "rise",
+        "clock": 2381.633000000765,
+        "position": [
+          110.59912275456354,
+          166.68803975084413
+        ],
+        "camera": [
+          112.69125660919393,
+          13.244918791730498,
+          180.53083484194872
+        ],
+        "baselineP95Ms": 20.449999,
+        "candidateP95Ms": 17.3115,
+        "baselineImageSha256": "8593f26f41b554e0393c0dbed03a6a5c337d34f7dd04494d4353f73180e14eed",
+        "candidateImageSha256": "581e31c92a0ec07c8fc406d71731c49c0663bbe334fc925877658db886dccb4c"
+      },
+      {
+        "view": "rise-control",
+        "clock": 2381.899700000766,
+        "position": [
+          110.59912275456354,
+          166.68803975084413
+        ],
+        "camera": [
+          112.69125660919393,
+          13.244918791730498,
+          180.53083484194872
+        ],
+        "baselineP95Ms": 20.491833,
+        "candidateP95Ms": 20.811541,
+        "baselineImageSha256": "55024c4398b859a6bbcef37c91f19a7df9ec33ee52c1fc9d353b410092dd42f9",
+        "candidateImageSha256": "aaff130d19ff77637167da5808c411f8383f672f8573b149bbefdff584569c81"
+      },
+      {
+        "view": "dune-day",
+        "clock": 240,
+        "position": [
+          83.6351457430496,
+          138.44564550966655
+        ],
+        "camera": [
+          85.72727959768,
+          8.150788700915541,
+          152.28844060077114
+        ],
+        "baselineP95Ms": 20.397708,
+        "candidateP95Ms": 22.039874,
+        "baselineImageSha256": "34ab8e6511630f36fab5a460b3b5b86e07c4e5738e5c9a2d73d091706ac50a77",
+        "candidateImageSha256": "2636ed44c273eb89a3a965f6139a3ad722a37caf03cce5efd89c29768831f96c"
+      }
+    ],
+    "routes": "ae7a030397da197263415f0afbbe14338f566916d66b1d59226c134b03aba3ce",
+    "baselineRaw": "dist/landscape-feedback-2026-12-04/shore-depth-baseline/report.json",
+    "baselineRawSha256": "4ba1a87e982850c643a7d90fdce47b408f65143312427aebb3936e28fe014003",
+    "candidateRaw": "dist/landscape-feedback-2026-12-04/shore-depth-candidate/report.json",
+    "candidateRawSha256": "704b95ee0c9e555594107c57ad368722e7fa503978eec5cd9a18def07ca1af5c"
+  },
+  "screens": {
+    "shoal-landing.jpg": "cc8d4d55c9edd27b14adb04fdff05f134e08e830646182e7f7ecf52bdae4e49a"
+  },
+  "scope": "CPU reproduces texture sampling and compares to authoritative land height. GPU observations use fixed camera/time from the delivered route on both exact builds. Timing includes all four passes. This measure does not cover a new complete campaign, physical phones, hardware audio or full quality.",
+  "nativeReturn": {
+    "raw": "dist/landscape-feedback-2026-12-04/shore-depth-crossing/raw.json",
+    "summary": "dist/landscape-feedback-2026-12-04/shore-depth-crossing/summary.json",
+    "summarySha256": "0adcf5d6ffeeefc7ec6a45fb03f87c1b8bb6972c5713309e8505ee2b8a54b8a6",
+    "view": [
+      390,
+      844
+    ],
+    "returnHp": 100,
+    "reloadExact": true,
+    "nativeExportExact": true,
+    "startingSaveSha256": "7b1886f17b5dfdecd383a4832eb7c6e8db7021c23ed4e736ada3743654062b55",
+    "wallSeconds": 47.172,
+    "distance": 315.302,
+    "waterFrames": 1039,
+    "gpuMs": {
+      "n": 352,
+      "median": 9.653,
+      "p95": 11.613,
+      "p99": 12.615,
+      "max": 13.276
+    },
+    "intervalMs": {
+      "n": 2810,
+      "median": 16.7,
+      "p95": 18.1,
+      "p99": 18.7,
+      "max": 133.1
+    },
+    "exportSha256": "0793a2b14a98c27dfac32d7ac8b6e3b4acc73336237362da0f295aaf692b3ba6",
+    "finalSaveSha256": "7129ef5f78a7dbd1571f25735e7a438a746f9700c082aa7a4fb6f737cefdda96"
+  }
+}

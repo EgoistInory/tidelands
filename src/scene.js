@@ -173,26 +173,30 @@ export class WorldView{
     const ground=new THREE.Mesh(geometry,this.groundSurface);ground.castShadow=ground.receiveShadow=true;this.scene.add(ground);
   }
   createWater(){
-    // Static terrain heights drive shallow-water colour and the foam band.
-    const size=256,heights=new Uint8Array(size*size*4);
+    // Use the visible terrain grid so shallows and foam meet the beach mesh.
+    const size=TERRAIN_SEGMENTS+1,step=TERRAIN_SIZE/TERRAIN_SEGMENTS,half=TERRAIN_SIZE/2;
+    const heights=new Uint8Array(size*size*4);
     for(let z=0;z<size;z++)for(let x=0;x<size;x++){
-      const h=terrain((x/(size-1)-.5)*800,(z/(size-1)-.5)*800),i=(z*size+x)*4;
-      const encoded=Math.round(THREE.MathUtils.clamp((h+20)/80,0,1)*255);
-      heights[i]=heights[i+1]=heights[i+2]=encoded;heights[i+3]=255;
+      const h=terrain(x*step-half,z*step-half),i=(z*size+x)*4;
+      const encoded=Math.round(THREE.MathUtils.clamp((h+20)/80,0,1)*65535);
+      heights[i]=encoded>>8;heights[i+1]=encoded&255;heights[i+3]=255;
     }
     const depthMap=new THREE.DataTexture(heights,size,size);depthMap.magFilter=depthMap.minFilter=THREE.LinearFilter;depthMap.needsUpdate=true;
+    const heightMapUv={value:new THREE.Vector2((size-1)/size,.5/size)};
     const palette=skyPalette(240);
-    this.waterUniforms={skyZenith:{value:palette.zenith},skyCloud:{value:palette.cloud},skyLight:{value:palette.light},cloudiness:{value:0},skyOrigin:{value:new THREE.Vector2()},time:{value:0},light:{value:1},sunlight:{value:1},windStrength:{value:1},terrainMap:{value:depthMap},skyColor:{value:this.scene.fog.color},fogRange:{value:new THREE.Vector2(this.scene.fog.near,this.scene.fog.far)}};
+    this.waterUniforms={skyZenith:{value:palette.zenith},skyCloud:{value:palette.cloud},skyLight:{value:palette.light},cloudiness:{value:0},skyOrigin:{value:new THREE.Vector2()},time:{value:0},light:{value:1},sunlight:{value:1},windStrength:{value:1},terrainMap:{value:depthMap},heightMapUv,skyColor:{value:this.scene.fog.color},fogRange:{value:new THREE.Vector2(this.scene.fog.near,this.scene.fog.far)}};
     const waterMaterial=new THREE.ShaderMaterial({uniforms:this.waterUniforms,transparent:true,depthWrite:false,
       vertexShader:`varying vec3 world;uniform float time,windStrength;
         void main(){vec3 p=position;p.y+=(sin(p.x*.13+time*.6)*.10+cos(p.z*.17+time*.8)*.10)*windStrength;
         world=(modelMatrix*vec4(p,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
-      fragmentShader:`varying vec3 world;uniform float time;uniform float light;uniform float sunlight;uniform float windStrength;uniform sampler2D terrainMap;uniform vec3 skyColor,skyZenith,skyCloud;uniform float skyLight,cloudiness;uniform vec2 fogRange,skyOrigin;
+      fragmentShader:`varying vec3 world;uniform float time;uniform float light;uniform float sunlight;uniform float windStrength;uniform sampler2D terrainMap;uniform vec3 skyColor,skyZenith,skyCloud;uniform float skyLight,cloudiness;uniform vec2 fogRange,skyOrigin,heightMapUv;
         ${atmosphereGLSL}
         void main(){
-          vec2 uv=world.xz/800.+.5;
+          vec2 uv=world.xz/${TERRAIN_SIZE.toFixed(1)}+.5;
           float inside=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
-          float floorHeight=mix(-20.,texture2D(terrainMap,uv).r*80.-20.,inside);
+          // Linear decoding preserves interpolation across both height bytes.
+          vec2 heightBytes=texture2D(terrainMap,uv*heightMapUv.x+heightMapUv.y).rg;
+          float floorHeight=mix(-20.,dot(heightBytes,vec2(256.,1.)/257.)*80.-20.,inside);
           float depth=max(0.,world.y-floorHeight);
           vec3 shallow=vec3(.13,.37,.30),deep=vec3(.018,.075,.11);
           vec3 col=mix(shallow,deep,1.-exp(-depth*.16))*light;
