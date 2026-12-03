@@ -4,25 +4,40 @@
 
 ## 运行与复现
 
-当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-03-highland-waymarks-r3.zip`，SHA-256 为 `d183c4fae6e78602989bdcf89dd43b1004a5d7b17976a3f8a52c3c089ebe12fc`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
+当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-04-landscape-feedback.zip`，SHA-256 为 `446d2f0cb70fee6e8c0c85e11ef0ddf423047790df2c8e6052a3fdacdc7f2075`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
 
-若需重建同版本，在 `d7061f0` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
+若需重建同版本，在 `8840927` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
-python3 -B tools/package_local.py --name tidelands-m5-2026-12-03-highland-waymarks-r3 \
-  --stage 'M5 highland route waymarks'
-python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-highland-waymarks-r3
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-landscape-feedback \
+  --stage 'M5 landscape combat feedback'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-landscape-feedback
 ```
 
-当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#雾岬登坡路标)
+当前包已通过横屏实战、独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#横屏战斗提示版交付)
 
-## 横屏战斗提示候选
+## 横屏战斗提示版交付
 
-从已走到琥珀浅滩的原生旧档进入现交付包，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。候选将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)
+从已走到琥珀浅滩的原生旧档进入前包 `d183c4fa`，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。新包将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)
 
-候选 `dist/tidelands-m5-2026-12-04-landscape-feedback.zip` 的 SHA-256 为 `446d2f0cb70fee6e8c0c85e11ef0ddf423047790df2c8e6052a3fdacdc7f2075`。运行文件仅 `styles.css` 有变化。483 项游戏测试和 7 项打包测试通过；独立解包在桌面、模拟竖屏及模拟横屏空白档启动，实走分别为 10.45、9.80、9.92 米，刷新恢复与原生导出通过。[独立启动记录](landscape-feedback-2026-12-04/independent-launch.json) · [打包校验](tidelands-m5-2026-12-04-landscape-feedback-verification.json)
+包内运行文件仅 `styles.css` 有变化。483 项游戏测试和 7 项打包测试通过；独立解包在桌面、模拟竖屏及模拟横屏空白档启动，实走分别为 10.45、9.80、9.92 米，刷新恢复与原生导出通过。[独立启动记录](landscape-feedback-2026-12-04/independent-launch.json) · [打包校验](tidelands-m5-2026-12-04-landscape-feedback-verification.json)
 
-同包从空白存档一次完成六步主线，点亮灯塔扣除 12 木材、8 石料和 3 晶石。累计击败 11 只生物，无死亡回跳，结局后继续探索 17.16 米，刷新及游戏内导出一致。由同次通关档进入模拟竖屏，双指同时移动 1.87 米并转镜 17.19°，坏档拒绝和原生导出通过。双端四岛长跑仍在进行。首轮长跑命令漏设 `TIDELANDS_ROUTE_PROFILE=1`，在启动浏览器前退出；原目录保留，桌面复验写入 `four-islands-1920-r2`。实体触控、设备试听和完整 3A 待验。[同包主线及双指记录](landscape-feedback-2026-12-04/journey.json)
+同包从空白存档一次完成六步主线，点亮灯塔扣除 12 木材、8 石料和 3 晶石。累计击败 11 只生物，无死亡回跳，结局后继续探索 17.16 米，刷新及游戏内导出一致。由同次通关档进入模拟竖屏，双指同时移动 1.87 米并转镜 17.19°，坏档拒绝和原生导出通过。[同包主线及双指记录](landscape-feedback-2026-12-04/journey.json)
+
+桌面和模拟窄屏分别导入同一通关历史档，各实走四岛超过十分钟。两端都完成林地采集与战斗、雾岬登坡、浅滩拾贝和返营，击败数 20→25，回原营火恢复 100 生命。保存、刷新和游戏内完整导出一致，零死亡回跳、页面错误和 WebGL 上下文丢失。首轮长跑命令漏设 `TIDELANDS_ROUTE_PROFILE=1`，在启动浏览器前退出。原始资料保存在 `dist/landscape-feedback-2026-12-04/four-islands-1920-r2` 和 `four-islands-390`。
+
+| 读数 | 桌面 1920 × 1080 | 模拟窄屏 390 × 844，DPR 1.5 |
+| --- | ---: | ---: |
+| 持续游玩 | 602.029 秒 | 601.088 秒 |
+| 实走距离 | 3,141 米 | 3,249 米 |
+| 完整绘制 GPU P95 | 18.109 ms | 12.924 ms |
+| 显示帧间隔 P95 / 最大值 | 19.7 / 68.3 ms | 18.4 / 284.3 ms |
+| 单帧绘制主线程最大耗时 | 61.2 ms | 47.0 ms |
+| JS 堆样本峰值 | 114.1 MB | 124.0 MB |
+
+超过 50 ms 的显示帧间隔有 9 和 13 个，其中 7 和 12 个主要耗在游戏帧回调外。模拟窄屏最长一次发生在雾岬下坡，284.3 ms 中有 279.7 ms 位于回调外。返海岸另有一次 100.8 ms，前一帧绘制用了 47 ms。保存这些长帧作为稳定性复验目标。采用 `446d2f0c` 作为本地交付，真机触控、设备试听和完整 3A 仍待验收。[桌面记录](landscape-feedback-2026-12-04/four-islands-desktop.json) · [模拟窄屏记录](landscape-feedback-2026-12-04/four-islands-narrow.json)
+
+同包从上述雾岬下坡存档复跑 63.064 秒，经海岸回到原营火，全程不调用截图。两处原长帧位置各 6 米内，复验最大帧间隔为 19.1 和 18.8 ms。途中另一处记录到 109.4 ms，其中 105.8 ms 位于游戏回调外，前帧绘制为 3.1 ms。两次原长帧的位置未复现，具体原因待查。返营恢复 100 生命，刷新与完整导出通过。[无截图复验](landscape-feedback-2026-12-04/highland-return.json)
 
 ## 前版冻结包交付复验
 

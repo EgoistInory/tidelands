@@ -1,0 +1,52 @@
+{
+  "archiveSha256": "446d2f0cb70fee6e8c0c85e11ef0ddf423047790df2c8e6052a3fdacdc7f2075",
+  "initialSaveSha256": "f55a68acd0531223d47b732e3d0436079f5c31febda417746bd229fbaf8ff5bc",
+  "raw": "dist/landscape-feedback-2026-12-04/highland-return-no-capture/raw.json",
+  "rawSha256": "ec5efd8ef3f279967b54743d2570bfc2d2afc3218d92f8db78cb980f1a159662",
+  "frameStreamSha256": "702f7e6541b6fdca8936ecb676012aa651efb1a04a455c3b2b0931c3c5aa4ce8",
+  "view": [
+    390,
+    844
+  ],
+  "buffer": [
+    585,
+    1266
+  ],
+  "wallSeconds": 63.064,
+  "frames": 3773,
+  "samples": [
+    {
+      "position": [
+        -77.18596349287402,
+        -152.42190103151452
+      ],
+      "fourIslandIntervalMs": 284.3,
+      "replayNearestMetres": 0.0,
+      "samplesWithin6Metres": 80,
+      "replayMaxIntervalMs": 19.1
+    },
+    {
+      "position": [
+        -58.74541274665565,
+        -80.99780691043992
+      ],
+      "fourIslandIntervalMs": 100.8,
+      "replayNearestMetres": 0.11600844796868982,
+      "samplesWithin6Metres": 197,
+      "replayMaxIntervalMs": 18.8
+    }
+  ],
+  "max": {
+    "position": [
+      -72.18648088334378,
+      -119.3423668649483
+    ],
+    "intervalMs": 109.4,
+    "outsideCallbackMs": 105.8,
+    "previousDrawCpuMs": 3.1
+  },
+  "reloadExact": true,
+  "nativeExportExact": true,
+  "returnHp": 100,
+  "scope": "Native highland-departure save, real inputs and no screenshot calls. Nearby positions are compared across naturally separate runs."
+}
