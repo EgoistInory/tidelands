@@ -37,6 +37,8 @@
   .touch-controls #attack-button{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:65px;height:65px;border-radius:50%;font-size:13px}
   .bottom-right{right:max(12px,env(safe-area-inset-right));bottom:96px}.bottom-right button{min-height:44px;font-size:12px;padding:8px}
   .interaction{top:52%}.interaction button{min-height:44px;font-size:12px}.toast{top:35%;max-width:340px;padding:8px 12px;font-size:12px}
+  #combat-feedback{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 68px)}
+  #combat-feedback>span{padding:5px 9px;font-size:12px}
   .start-screen{padding:24px}.start-content h2{font-size:38px;margin:8px 0}.start-content p{font-size:14px;line-height:1.5}.start-content button{margin-top:8px;padding:10px;min-height:44px}.start-content .start-hint{margin-top:10px}
   dialog{max-height:90dvh;padding:16px}#panel-close{min-width:44px;min-height:44px}
 }
