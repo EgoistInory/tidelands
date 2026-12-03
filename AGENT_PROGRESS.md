@@ -3,7 +3,7 @@
 更新时间：2026-12-03
 status: in_progress
 stage: M5_release_audit
-next_action: 本地交付使用 cbe1b3f1。雾岬路标候选 d183c4fa 已通过两端登坡、旧版营火导入和独立启动，继续同包新档主线、模拟双指及双端四岛长时验收。实体触控、设备试听与完整3A待验，详见 docs/RELEASE-AUDIT.md。
+next_action: 本地交付使用 cbe1b3f1。雾岬路标候选 d183c4fa 已通过两端登坡、旧版营火导入、独立启动、新档主线及模拟双指。双端四岛长时验收已串行启动，先读取 dist/highland-waymarks-2026-12-03/four-islands-{1920,390}/summary.json 与 raw.json，齐备且通过后切换交付。实体触控、设备试听与完整3A待验。
 
 ## 2026-12-03 雾岬登坡路标候选
 
