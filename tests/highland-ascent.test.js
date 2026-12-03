@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {terrain,LANDMARKS} from '../src/world.js';
-import {highlandAscent,HIGHLAND_ASCENT} from '../src/highland-ascent.js';
-import {createShoreStones} from '../src/landscape.js';
+import {highlandAscent,HIGHLAND_ASCENT,HIGHLAND_WAYMARKS,highlandWaymarkHidden,highlandWaymarksBlockMove} from '../src/highland-ascent.js';
+import {createShoreStones,createHighlandWaymarks} from '../src/landscape.js';
 import {createMeadow,updateCampClearance} from '../src/meadow.js';
 
 test('the visible ascent stays continuous and clear to the existing lookout',()=>{
@@ -37,6 +37,28 @@ test('continuous outcrop bands show on both flanks of the middle ascent',()=>{
       if(outcrop>.42)exposedSamples++;
     }
     assert(strongest>.7&&exposedSamples>30);
+  }
+});
+
+test('highland waymarks leave the ascent open and yield to earlier camps',()=>{
+  const state={buildings:[]};
+  const groups=createHighlandWaymarks(terrain);
+  assert.equal(groups.length,HIGHLAND_WAYMARKS.length);
+  assert(groups.length>=3);
+  for(let i=1;i<HIGHLAND_ASCENT.length;i++){
+    const [ax,az]=HIGHLAND_ASCENT[i-1],[bx,bz]=HIGHLAND_ASCENT[i];
+    assert.equal(highlandWaymarksBlockMove(state,{x:ax,z:az},{x:bx,z:bz},.35),false);
+  }
+  for(const [i,mark] of HIGHLAND_WAYMARKS.entries()){
+    const {x,z}=mark;
+    assert.equal(groups[i].position.y,terrain(x,z));
+    const from={x:x+3,z},to={x,z};
+    assert(highlandWaymarksBlockMove(state,from,to,.35));
+    assert.equal(highlandWaymarksBlockMove(state,to,from,.35),false);
+    const legacy={buildings:[{type:'campfire',x,z}]};
+    assert(highlandWaymarkHidden(legacy,mark));
+    assert.equal(highlandWaymarksBlockMove(legacy,from,to,.35),false);
+    assert.ok(groups[i].userData.cameraBoxes.some(box=>box.max.y>groups[i].position.y+1));
   }
 });
 

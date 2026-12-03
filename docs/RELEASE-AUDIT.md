@@ -168,6 +168,14 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-creature-settle
 
 两端超过 50 ms 的帧间隔各有 13 和 12 个，分别有 11 和 12 个主要耗在绘制回调外。完整轨迹保存在 `dist/creature-settle-2026-12-03/four-islands-{1920,390}/`。实体触控、设备试听与整体品质待验。[桌面四岛记录](creature-settle-2026-12-03/four-islands-desktop.json) · [模拟窄屏四岛记录](creature-settle-2026-12-03/four-islands-narrow.json)
 
+## 雾岬登坡路标
+
+雾岬既有踏径沿线加入五座石座布旗，坡脚和半坡可借路标辨认路线，最高一座在望台后侧。石座底部贴合可见地表，布旗复用游戏内已有织物贴图。建筑与镜头共享路标的占地边界。桌面和模拟窄屏均从同一旧档下到岸边，再登约 24 米至望台。新包在三个取样点均能看见布旗，窄屏 HUD 会盖住部分石座。两端与远舟对话、保存、刷新和完整导出通过，WebGL 无错误。图中左为 `cbe1b3f1`，右为 `d183c4fa`，从上至下为坡脚、半坡和望台。[桌面实景](highland-waymarks-2026-12-03/desktop.jpg) · [窄屏实景](highland-waymarks-2026-12-03/narrow.jpg)
+
+在旧包用普通任务存档实际走到望台后方建造并导出营火，导入候选包后营火原样保存，接近营火的一座路标隐藏。首轮旧版建造落点离路标约 4.10 米，位于重叠边界外，保留原失败记录。第一次场景构造测试发现部分调用没有传入地表采样器，已沿用现有权威地面取样作为缺省。原始验收位于 `dist/highland-waymarks-2026-12-03/`。[登坡、对话及恢复](highland-waymarks-2026-12-03/comparison.json) · [真实旧版营火](highland-waymarks-2026-12-03/legacy-camp.json)
+
+候选为 `dist/tidelands-m5-2026-12-03-highland-waymarks-r3.zip`，SHA-256 为 `d183c4fae6e78602989bdcf89dd43b1004a5d7b17976a3f8a52c3c089ebe12fc`。独立解包的桌面和模拟窄屏通过启动、空白档移动、保存刷新及导出。221 个运行文件逐一核对，483 项游戏测试与 7 项打包测试通过。[独立启动](highland-waymarks-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-highland-waymarks-r3-verification.json)
+
 ## 基线包证据
 
 以下基线证据来自 `tidelands-m5-2026-11-23-settlement-verges.zip`（SHA-256 `3a650b356e43db543e5a76d6dd8cf1b636da3af86289bb430dc813eeb403cd4c`），对应源版本 `3c6671c`。新版的定向复验见文末。

@@ -1,7 +1,9 @@
 import * as THREE from '../vendor/three.module.min.js';
 import {ISLANDS,LANDMARKS,SPAWN,terrain,randomGenerator} from './world.js';
 import {estuaryHabitat} from './estuary-habitat.js';
-import {highlandAscent} from './highland-ascent.js';
+import {HIGHLAND_WAYMARKS,highlandAscent} from './highland-ascent.js';
+import {mergeStaticParts} from './merge-parts.js';
+import {createTextileMaterial} from './textile.js';
 import {shoalHabitat,shoalInterior} from './shoal-habitat.js';
 
 const estuaryGravel=new THREE.Color(0x77766a),estuarySoil=new THREE.Color(0x485139);
@@ -73,6 +75,56 @@ function createSlateFragments(){
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   geometry.computeVertexNormals();geometry.computeBoundingBox();
   return geometry;
+}
+
+export function createHighlandWaymarks(heightAt=terrain,rockSurface){
+  const rock=rockSurface??new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94});
+  const wood=new THREE.MeshStandardMaterial({color:0x554735,roughness:.94});
+  const canvas=createTextileMaterial(0xc68d44,{side:THREE.DoubleSide});
+  const rockTint=new THREE.Color(0x898e7f);
+  return HIGHLAND_WAYMARKS.map((mark,index)=>{
+    const root=new THREE.Group(),base=heightAt(mark.x,mark.z),courses=4;
+    root.name='highland-waymark';root.position.set(mark.x,base,mark.z);
+    const add=(geometry,material)=>{const mesh=new THREE.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);};
+    for(let course=0;course<courses;course++){
+      const rise=mark.stoneHeight/courses,radius=mark.radius*(.94-course*.10);
+      const geometry=new THREE.CylinderGeometry(radius*.91,radius,rise-.018,8,1);
+      geometry.rotateY(index*.61+course*.36);
+      const position=geometry.attributes.position,colors=[];
+      for(let n=0;n<position.count;n++){
+        const x=position.getX(n),z=position.getZ(n),p=position.getY(n),angle=Math.atan2(z,x);
+        const jagged=.94+.055*Math.cos(angle*3+index+course);
+        const px=x*jagged,pz=z*jagged;
+        // The bottom course reaches the ground around the entire footing.
+        const y=course===0&&p<0?Math.min(0,heightAt(mark.x+px,mark.z+pz)-base)-.075:p+(course+.5)*rise;
+        position.setXYZ(n,px,y,pz);
+        const shade=.78+.22*Math.cos(angle+course*.72)**2;
+        colors.push(rockTint.r*shade,rockTint.g*shade,rockTint.b*shade);
+      }
+      geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();add(geometry,rock);
+    }
+    const poleBase=mark.stoneHeight-.26,poleHeight=mark.height-poleBase;
+    const pole=new THREE.CylinderGeometry(.044,.063,poleHeight,8);
+    pole.translate(0,poleBase+poleHeight/2,0);add(pole,wood);
+    const top=mark.height-.12,length=mark.height>3?1.22:.92;
+    const flag=new THREE.BufferGeometry(),points=[],uv=[],triangles=[];
+    for(let i=0;i<=8;i++){
+      const t=i/8;
+      for(const edge of [0,1]){
+        points.push(t*length,top-.27*t-edge*.53*(1-.90*t),.12*Math.sin(Math.PI*t*2.2)+t*.19);
+        uv.push(t,edge);
+      }
+      if(i){const a=(i-1)*2;triangles.push(a,a+1,a+2,a+2,a+1,a+3);}
+    }
+    flag.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+    flag.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    flag.setIndex(triangles);flag.computeVertexNormals();add(flag,canvas);
+    const box=(radius,minY,maxY)=>new THREE.Box3(new THREE.Vector3(mark.x-radius,base+minY,mark.z-radius),
+      new THREE.Vector3(mark.x+radius,base+maxY,mark.z+radius));
+    root.userData={mark,cameraBoxes:[box(mark.radius,-.15,mark.stoneHeight),box(.09,mark.stoneHeight,mark.height)]};
+    mergeStaticParts(root,{attributes:['color','normal','position','uv']});
+    return root;
+  });
 }
 
 export function createShoreStones({highland=false,rockSurface}={}){

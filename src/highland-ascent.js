@@ -1,7 +1,27 @@
+import {actorBlocksMove} from './actor-contact.js';
+
 // The worn ascent follows the existing safe grade from the shore to the lookout.
 export const HIGHLAND_ASCENT = [
   [-79,-151],[-82,-158],[-82,-166],[-79,-173],[-76,-180],[-72,-185],[-70,-190]
 ];
+
+export const HIGHLAND_WAYMARKS=Object.freeze([
+  {x:-77,z:-157.8,radius:.65,stoneHeight:.75,height:2.45},
+  {x:-88.7,z:-169.3,radius:.73,stoneHeight:.95,height:2.70},
+  {x:-79.7,z:-181.8,radius:.66,stoneHeight:.80,height:2.35},
+  {x:-73.1,z:-195.4,radius:.96,stoneHeight:1.25,height:3.65},
+  {x:-64.7,z:-193.3,radius:.73,stoneHeight:.95,height:2.63}
+].map(Object.freeze));
+
+export function highlandWaymarkNearCamp(mark,point){return Math.hypot(mark.x-point.x,mark.z-point.z)<mark.radius+3;}
+
+export function highlandWaymarkHidden(state,mark){
+  return state.buildings.some(building=>highlandWaymarkNearCamp(mark,building));
+}
+
+export function highlandWaymarksBlockMove(state,from,to,radius){
+  return HIGHLAND_WAYMARKS.some(mark=>actorBlocksMove(from,to,mark,radius,mark.radius)&&!highlandWaymarkHidden(state,mark));
+}
 
 const smooth=(a,b,value)=>{
   const t=Math.max(0,Math.min(1,(value-a)/(b-a)));

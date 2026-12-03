@@ -30,7 +30,8 @@ import {createSceneFinish} from './scene-finish.js';
 import {createCampBuilding} from './camp-architecture.js';
 import {createFlame,updateCampfire} from './campfire.js';
 import {createCrystalDeposit} from './crystal.js';
-import {landscapeSample,createShoreStones,islandTreeAppearance} from './landscape.js';
+import {landscapeSample,createHighlandWaymarks,createShoreStones,islandTreeAppearance} from './landscape.js';
+import {highlandWaymarkHidden} from './highland-ascent.js';
 import {createContactShade} from './contact-shade.js';
 import {createWindupCue} from './windup-cue.js';
 
@@ -253,6 +254,8 @@ export class WorldView{
     for(const o of LANDMARKS){const g=landmarkModel(o,this.rockSurface);if(o.type!=='npc'){this.cameraForegroundRoots??=[];this.cameraForegroundRoots.push(g);}g.position.set(o.x,terrain(o.x,o.z),o.z);if(o.type==='ruin')this.cameraObstacles.push({object:o,boxes:g.userData.cameraBoxes.map(box=>box.clone().translate(g.position))});if(o.type==='npc'){animateCharacter(g,{x:o.x,z:o.z,yaw:0,time:0,attackAt:-100,selected:'hand'},0,terrain);this.islanders.push({object:o,model:g});}this.scene.add(g);if(o.type==='lighthouse')this.lighthouse=g;}
     const random=randomGenerator(4321);
     this.meadow=[...createMeadow(random,this.world.objects,this.groundHeight,{settlement:true,highland:true,shoal:true}),...createShoreStones({highland:true,rockSurface:this.rockSurface})];this.scene.add(...this.meadow);
+    this.highlandWaymarks=createHighlandWaymarks(this.groundHeight,this.rockSurface);
+    this.scene.add(...this.highlandWaymarks);this.cameraForegroundRoots.push(...this.highlandWaymarks);
     this.fishingYard=createFishingYard();this.scene.add(this.fishingYard.root);
     this.yardCameraBoxes=FISHING_YARD.boxes.map(([a,b])=>new THREE.Box3(new THREE.Vector3(...a),new THREE.Vector3(...b)));
     this.sky=createSky();this.scene.add(this.sky);
@@ -287,6 +290,7 @@ export class WorldView{
     for(const [id,g]of this.buildings){const b=definitions.get(id);if(!b||g.userData.buildingType!==b.type){this.scene.remove(g);this.disposeGroup(g);this.buildings.delete(id);}}
     for(const b of state.buildings){if(!this.buildings.has(b.id)){const g=buildingModel(b.type,this.architectureSurfaceCache);g.updateMatrixWorld(true);mergeStaticParts(g);g.userData.buildingType=b.type;this.scene.add(g);this.buildings.set(b.id,g);}this.buildings.get(b.id).position.set(b.x,terrain(b.x,b.z),b.z);}
     if(this.fishingYard)this.fishingYard.root.visible=fishingYardActive(state);
+    for(const mark of this.highlandWaymarks??[])mark.visible=!highlandWaymarkHidden(state,mark.userData.mark);
     updateCampClearance(this.meadow??[],state.buildings,this.fishingYard?.root.visible?[FISHING_YARD.clearance]:[]);
     const enemies=new Map(state.enemies.map(e=>[e.id,e]));
     for(const [id,g]of this.creatures){if(!enemies.has(id)||g.userData.type!==enemies.get(id).type){this.scene.remove(g);this.disposeGroup(g);this.creatures.delete(id);}}
@@ -378,6 +382,7 @@ export class WorldView{
     // Let nearby shadow detail read against the dark horizon; fire stays a real local light.
     this.finish?.setNightFocus(focus,night);
     if(fishingYardActive(state))boxes.push(...(this.yardCameraBoxes??[]));
+    for(const mark of this.highlandWaymarks??[])if(mark.visible&&mark.position.distanceTo(focus)<this.distance+12)boxes.push(...mark.userData.cameraBoxes);
     for(const g of this.buildings.values())if(g.position.distanceTo(focus)<this.distance+12)boxes.push(new THREE.Box3().setFromObject(g));
     for(const o of LANDMARKS)if(['lighthouse','cottage'].includes(o.type)&&Math.hypot(o.x-p.x,o.z-p.z)<this.distance+12){const r=o.type==='lighthouse'?3.2:5,y=terrain(o.x,o.z);boxes.push(new THREE.Box3(new THREE.Vector3(o.x-r,y,o.z-r),new THREE.Vector3(o.x+r,y+(o.type==='lighthouse'?25:9),o.z+r)));}
     // Requested yaw/pitch remain under the player's control while the lens follows a connected path.
