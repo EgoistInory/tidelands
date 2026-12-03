@@ -1,0 +1,910 @@
+{
+  "archiveSha256": "24bf81fd65ad5fb7a1c613f35c71005cb42819aa10c039551a6921fd7c82c140",
+  "framesSha256": "4a1e1a78b93bb8a290a4ce1c3689958ec26a0c43204cac34840bc9601af365a9",
+  "frameProfileSha256": "90fd6494a774639d7a6edc7443f17a7a1b7c59b9be1aa37f13f3278667051765",
+  "runnerSha256": "724c4a9b6b35230de62330ca7a84bffe89fc1822d1725b28d86110a91528e91d",
+  "startingSaveSha256": "15dfbd8d10179e8b46d1775a58767fbc5b22e8b9941b28cb02978e88a3cdfbb6",
+  "finalSaveSha256": "6044326e462399af069d01eecbb79936a9f7ca5c6e3dec87f03108d4ea9d2b6b",
+  "exportSha256": "bcfcf3d914e58f3cb90c916cd3c84ea61a109b17a212e47c6017450bfdfe2e4c",
+  "buffer": [
+    1920,
+    1080
+  ],
+  "wallSeconds": 602.822,
+  "displayedSeconds": 602.709,
+  "frames": 35190,
+  "moving": 23783,
+  "distance": 3219.081,
+  "waterFrames": 3024,
+  "lighting": [
+    "夜晚",
+    "清晨",
+    "午后",
+    "黄昏"
+  ],
+  "timing": {
+    "active": false,
+    "closed": true,
+    "frames": 35190,
+    "bufferedFrames": 0,
+    "inflight": 0,
+    "peakInflight": 2,
+    "dropped": 0,
+    "hiddenFrames": 0,
+    "contextLost": false,
+    "errors": [],
+    "capturedCameraCases": 0,
+    "cameraCasesDropped": 0,
+    "columns": [
+      "frame",
+      "wall",
+      "time",
+      "x",
+      "z",
+      "hp",
+      "moving",
+      "interval",
+      "drawCpu",
+      "renderCpu",
+      "calls",
+      "triangles",
+      "passes",
+      "cameraX",
+      "cameraY",
+      "cameraZ",
+      "dt",
+      "yaw",
+      "pitch",
+      "distance"
+    ],
+    "supported": true,
+    "issued": 4399,
+    "completed": 4399,
+    "deleted": 4399,
+    "disjointFrames": 0,
+    "timeouts": 0,
+    "pending": false
+  },
+  "gpuMs": {
+    "n": 4399,
+    "median": 14.007,
+    "p95": 17.614,
+    "p99": 19.921,
+    "max": 26.516
+  },
+  "intervalMs": {
+    "n": 35189,
+    "median": 16.7,
+    "p95": 19.6,
+    "p99": 22.4,
+    "max": 79.4
+  },
+  "drawCpuMs": {
+    "n": 35190,
+    "median": 5,
+    "p95": 6.6,
+    "p99": 7.2,
+    "max": 56.5
+  },
+  "syncCpuMs": {
+    "n": 4047,
+    "median": 0.2,
+    "p95": 0.3,
+    "p99": 0.3,
+    "max": 1.4
+  },
+  "turn": {
+    "maxDegrees": 4.07,
+    "over45": 0
+  },
+  "spikeCount": 6,
+  "matchedStages": 6,
+  "stageLimitReached": false,
+  "outsideCallbackMajority": 5,
+  "observedLongAnimationFrames": 9,
+  "spikes": [
+    {
+      "frame": 8332,
+      "time": 2056.5461000000823,
+      "x": 81.49967747972512,
+      "z": -41.804659035822866,
+      "elevation": 5.4443714761264035,
+      "intervalMs": 79.4,
+      "previousDrawCpuMs": 6.2,
+      "previousRendererCpuMs": 3.5,
+      "previousGpuMs": null,
+      "costs": {
+        "previousDraw": 6.2,
+        "previousAfterDraw": 0,
+        "outsideCallback": 72.7,
+        "currentBeforeDraw": 0.5
+      },
+      "longAnimationFrames": [
+        {
+          "wall": 149305.10000002384,
+          "ms": 80.19999992847443,
+          "blocking": 0,
+          "renderStart": 149377,
+          "scripts": [
+            {
+              "file": "main.js",
+              "name": "frame",
+              "ms": 8.099999904632568,
+              "layout": 0
+            }
+          ]
+        }
+      ],
+      "nearCheckpoint": null
+    },
+    {
+      "frame": 10261,
+      "time": 2094.3446000001404,
+      "x": 59.55028114729519,
+      "z": -48.232257238254554,
+      "elevation": 0.8776324716700478,
+      "intervalMs": 65.3,
+      "previousDrawCpuMs": 5.3,
+      "previousRendererCpuMs": 2.8,
+      "previousGpuMs": null,
+      "costs": {
+        "previousDraw": 5.3,
+        "previousAfterDraw": 0,
+        "outsideCallback": 59.6,
+        "currentBeforeDraw": 0.4
+      },
+      "longAnimationFrames": [
+        {
+          "wall": 187132.10000002384,
+          "ms": 65,
+          "blocking": 9.4,
+          "renderStart": 187191,
+          "scripts": [
+            {
+              "file": "main.js",
+              "name": "frame",
+              "ms": 5.899999976158142,
+              "layout": 0
+            }
+          ]
+        }
+      ],
+      "nearCheckpoint": null
+    },
+    {
+      "frame": 10372,
+      "time": 2096.4611000001432,
+      "x": 59.31313777487285,
+      "z": -49.80133806183113,
+      "elevation": 0.9753124125763918,
+      "intervalMs": 64.8,
+      "previousDrawCpuMs": 5.2,
+      "previousRendererCpuMs": 2.8,
+      "previousGpuMs": null,
+      "costs": {
+        "previousDraw": 5.2,
+        "previousAfterDraw": 0,
+        "outsideCallback": 59.3,
+        "currentBeforeDraw": 0.3
+      },
+      "longAnimationFrames": [
+        {
+          "wall": 189245.29999995232,
+          "ms": 65.20000004768372,
+          "blocking": 6.4,
+          "renderStart": 189303.70000004768,
+          "scripts": [
+            {
+              "file": "main.js",
+              "name": "frame",
+              "ms": 6.5,
+              "layout": 0
+            }
+          ]
+        }
+      ],
+      "nearCheckpoint": null
+    },
+    {
+      "frame": 8134,
+      "time": 2051.91290000008,
+      "x": 89.52849863256579,
+      "z": -43.01809667150847,
+      "elevation": 5.929014332151831,
+      "intervalMs": 62.2,
+      "previousDrawCpuMs": 6.9,
+      "previousRendererCpuMs": 3.2,
+      "previousGpuMs": null,
+      "costs": {
+        "previousDraw": 6.9,
+        "previousAfterDraw": 0.1,
+        "outsideCallback": 54.4,
+        "currentBeforeDraw": 0.8
+      },
+      "longAnimationFrames": [
+        {
+          "wall": 144634.79999995232,
+          "ms": 61.300000071525574,
+          "blocking": 0,
+          "renderStart": 144688.89999997616,
+          "scripts": [
+            {
+              "file": "main.js",
+              "name": "frame",
+              "ms": 7,
+              "layout": 0
+            }
+          ]
+        }
+      ],
+      "nearCheckpoint": null
+    },
+    {
+      "frame": 470,
+      "time": 1919.7015000006536,
+      "x": -17.348658017042446,
+      "z": 81.53278352014748,
+      "elevation": 4.242041875678146,
+      "intervalMs": 58.7,
+      "previousDrawCpuMs": 56.5,
+      "previousRendererCpuMs": 53.4,
+      "previousGpuMs": null,
+      "costs": {
+        "previousDraw": 56.5,
+        "previousAfterDraw": 0,
+        "outsideCallback": 0.3,
+        "currentBeforeDraw": 1.9
+      },
+      "longAnimationFrames": [
+        {
+          "wall": 12392.700000047684,
+          "ms": 71.79999995231628,
+          "blocking": 7.2,
+          "renderStart": 12407.399999976158,
+          "scripts": [
+            {
+              "file": "main.js",
+              "name": "frame",
+              "ms": 57,
+              "layout": 0
+            }
+          ]
+        }
+      ],
+      "nearCheckpoint": null
+    },
+    {
+      "frame": 28,
+      "time": 1911.2852000006808,
+      "x": -46.00116743636531,
+      "z": 85.86318677915428,
+      "elevation": 8.256144973303602,
+      "intervalMs": 50.4,
+      "previousDrawCpuMs": 5.3,
+      "previousRendererCpuMs": 2.7,
+      "previousGpuMs": null,
+      "costs": {
+        "previousDraw": 5.3,
+        "previousAfterDraw": 0,
+        "outsideCallback": 44.9,
+        "currentBeforeDraw": 0.2
+      },
+      "longAnimationFrames": [
+        {
+          "wall": 4039.5,
+          "ms": 50.200000047683716,
+          "blocking": 0,
+          "renderStart": 4084.2999999523163,
+          "scripts": [
+            {
+              "file": "main.js",
+              "name": "frame",
+              "ms": 5.400000095367432,
+              "layout": 0
+            }
+          ]
+        }
+      ],
+      "nearCheckpoint": "00-settlement"
+    }
+  ],
+  "resourceSamples": {
+    "first": {
+      "frame": 0,
+      "wall": 3576,
+      "time": 1910.8186000006833,
+      "geometries": 186,
+      "textures": 123,
+      "programs": 102,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "glError": null
+    },
+    "last": {
+      "frame": 35163,
+      "wall": 605852,
+      "time": 2513.0610000011134,
+      "geometries": 228,
+      "textures": 145,
+      "programs": 110,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "buffer": [
+        1920,
+        1080
+      ],
+      "glError": null
+    },
+    "max": {
+      "geometries": 228,
+      "textures": 145,
+      "programs": 110
+    }
+  },
+  "usedHeapBytes": [
+    85823820,
+    109907660,
+    106252504,
+    110702140,
+    83853852,
+    91578920,
+    97432068,
+    95839832,
+    89781240,
+    96871284,
+    108499640,
+    100857720,
+    110338524,
+    98783680,
+    103082528,
+    107338432,
+    92351760,
+    100379124,
+    114442368,
+    104510512,
+    103558772,
+    102447820
+  ],
+  "phases": [
+    {
+      "name": "00-settlement",
+      "imageSha256": "b7e60de0e08135584aa4bf6ba8b49471e4ac47b14336b4329581ceda5b3d6f6a",
+      "saveSha256": "9b54a1b6e8e07a943bd7984d852fedb83f1453c469773e441e789e32557a5491",
+      "time": 1910.8186000006833,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 4
+      },
+      "player": {
+        "x": -46.00116743636531,
+        "z": 85.86318677915428,
+        "hp": 100,
+        "stamina": 100,
+        "yaw": -1.4207963267948966
+      },
+      "elevation": 8.256144973303602,
+      "kills": 20,
+      "wood": 1,
+      "crystal": 5,
+      "berry": 17,
+      "shell": 0
+    },
+    {
+      "name": "01-forest-arrival",
+      "imageSha256": "40cf6d560328728c261a9d49f90a32ef6aa1f733cc991d10da99aad68ad95688",
+      "saveSha256": "ee5cc7c7b4ff563075e90c6474c74c6922ebb3cd2485a28349b78e821c90e2c8",
+      "time": 1988.9987000003387,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 5
+      },
+      "player": {
+        "x": 129.15343156367408,
+        "z": -25.3841773714421,
+        "hp": 100,
+        "stamina": 100,
+        "yaw": 1.7207963267948967
+      },
+      "elevation": 16.088605959219574,
+      "kills": 20,
+      "wood": 1,
+      "crystal": 5,
+      "berry": 17,
+      "shell": 0
+    },
+    {
+      "name": "02-forest-gather",
+      "imageSha256": "add502170ebf9d9fb565092f38231c0b87bdc08bdd10c69c11cd62b490a7d0ac",
+      "saveSha256": "ed49a59cf9c356029cd0487ad48bd04361582c86d4d5ff7599c1ce218d048749",
+      "time": 1992.4819000003217,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 5
+      },
+      "player": {
+        "x": 113.91007257902153,
+        "z": -21.476155397986858,
+        "hp": 100,
+        "stamina": 100,
+        "yaw": -1.0561133634610733
+      },
+      "elevation": 12.709472279276412,
+      "kills": 20,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 17,
+      "shell": 0
+    },
+    {
+      "name": "03-forest-combat",
+      "imageSha256": "3b8f820de6928d0ade322f191c56261d6cd063ac440b8c7522a6e21e993ce12a",
+      "saveSha256": "dc7c79f711084b6a8dfd56d8f9734701f46182dd2661bbe4d9fb39a73fffb620",
+      "time": 2004.2314000002634,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 5
+      },
+      "player": {
+        "x": 139.19036714083495,
+        "z": -45.78453259995173,
+        "hp": 86,
+        "stamina": 100,
+        "yaw": -2.991592653589793
+      },
+      "elevation": 23.703405918271955,
+      "kills": 21,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 18,
+      "shell": 0
+    },
+    {
+      "name": "04-highland-foot",
+      "imageSha256": "e468abb9400b1673f06db69c711ce44d1f043954b9dc3d8b0e528991bf46fd4c",
+      "saveSha256": "e277d898c89dfed8486960e7baaba2cba8c28e75d6b67e6481508cdb55f42fe4",
+      "time": 2155.7754000002665,
+      "cycle": {
+        "label": "午后",
+        "daylight": 0.9987006483476621,
+        "day": 5
+      },
+      "player": {
+        "x": -77.97965412548537,
+        "z": -150.87622162834765,
+        "hp": 86,
+        "stamina": 100,
+        "yaw": -2.991592653589793
+      },
+      "elevation": 2.9925741448269347,
+      "kills": 21,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 18,
+      "shell": 0
+    },
+    {
+      "name": "05-highland-lookout",
+      "imageSha256": "655afd4ad660437e1eb8def4686267cfde638c4017c353cc174879889f297b2f",
+      "saveSha256": "13b97106642b462ed81b7108e09d5ca15bc77f30a8614c960e92d8b71a9cb758",
+      "time": 2163.075000000287,
+      "cycle": {
+        "label": "午后",
+        "daylight": 0.9993115097495614,
+        "day": 5
+      },
+      "player": {
+        "x": -71.21110651630843,
+        "z": -187.43754499324012,
+        "hp": 86,
+        "stamina": 100,
+        "yaw": 1.7207963267948967
+      },
+      "elevation": 25.69754756891632,
+      "kills": 21,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 18,
+      "shell": 0
+    },
+    {
+      "name": "06-highland-departure",
+      "imageSha256": "aa299081fbbfda783a3c7765ca692b34ba0a6986ec0851d62c99cfc14a502bea",
+      "saveSha256": "f258137e9b10457596fdbeee14dbc46360ecbc4bff1a0fe09798c436505a2cf7",
+      "time": 2294.2865000005863,
+      "cycle": {
+        "label": "黄昏",
+        "daylight": 0.04,
+        "day": 5
+      },
+      "player": {
+        "x": -77.30907532972925,
+        "z": -153.1837161327784,
+        "hp": 86,
+        "stamina": 100,
+        "yaw": 0.15000000000000002
+      },
+      "elevation": 3.959178779596485,
+      "kills": 21,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 18,
+      "shell": 0
+    },
+    {
+      "name": "07-shoal-landing",
+      "imageSha256": "90677891863457c8cb0e1098dc8ae5f6d8969d75901245fcaaa1f43d229ca286",
+      "saveSha256": "04e004e69a8db00f782d382339400b592fd8496c204ef347de61a6b87bf4f8fa",
+      "time": 2367.117000000761,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 5
+      },
+      "player": {
+        "x": 83.74117321964869,
+        "z": 137.59901208226518,
+        "hp": 86,
+        "stamina": 100,
+        "yaw": 0.15000000000000002
+      },
+      "elevation": 1.4446423229833627,
+      "kills": 21,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 18,
+      "shell": 0
+    },
+    {
+      "name": "08-shoal-dune",
+      "imageSha256": "fc3a8cd988f10ca52a10fa97d755207843ba35796ebab1c5998f68ca8144694d",
+      "saveSha256": "5586fb98d790e363aea7b5e64405ad5ae6187ad3b7dcfd52c453bd1f67511eb6",
+      "time": 2375.8832000007797,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 5
+      },
+      "player": {
+        "x": 108.23258323027054,
+        "z": 157.7016192971184,
+        "hp": 79,
+        "stamina": 100,
+        "yaw": 0.15000000000000002
+      },
+      "elevation": 4.573218218993056,
+      "kills": 22,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 19,
+      "shell": 2
+    },
+    {
+      "name": "08b-shoal-inner-rise",
+      "imageSha256": "86a6990d7993ab287aeb6b5188d03b80c8801b460accab99a15e273eaa06e5a8",
+      "saveSha256": "0e640045d536d85fadb03dfad3d4a1abcae0f0570752dd64d560c8467a4c69de",
+      "time": 2386.399500000805,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 5
+      },
+      "player": {
+        "x": 121.10405691615277,
+        "z": 173.56880252440737,
+        "hp": 70,
+        "stamina": 100,
+        "yaw": 1.7207963267948967
+      },
+      "elevation": 10.089461096557468,
+      "kills": 25,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 20,
+      "shell": 2
+    },
+    {
+      "name": "09-original-camp",
+      "imageSha256": "8e46295c76b950c1c73d24058292a242b521626a0ea76fda3e95906e534d45f3",
+      "saveSha256": "b65e2505ef3450a6c69e09a6bb657f36e152baf6cacb08adfdefbf25357edf5a",
+      "time": 2432.997600000917,
+      "cycle": {
+        "label": "夜晚",
+        "daylight": 0.04,
+        "day": 6
+      },
+      "player": {
+        "x": -70.9360298219004,
+        "z": 104.89363607887022,
+        "hp": 100,
+        "stamina": 100,
+        "yaw": 0.15000000000000002
+      },
+      "elevation": 8.369349980516638,
+      "kills": 25,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 20,
+      "shell": 2
+    },
+    {
+      "name": "10-final-rest",
+      "imageSha256": "10ccc0112d7e33f37f0c59721b4c03b4f0d9f98645a6e4eb093b787eb2dd6298",
+      "saveSha256": "9da7ff661469c3e7c9a9b3f53e1676ac879e1af187cbf1528026de77c77ade76",
+      "time": 2513.0444000011134,
+      "cycle": {
+        "label": "清晨",
+        "daylight": 0.07271558027088904,
+        "day": 6
+      },
+      "player": {
+        "x": -70.86473095556451,
+        "z": 107.85270850307039,
+        "hp": 100,
+        "stamina": 100,
+        "yaw": -2.991592653589793
+      },
+      "elevation": 7.636345696759284,
+      "kills": 25,
+      "wood": 4,
+      "crystal": 5,
+      "berry": 20,
+      "shell": 2
+    }
+  ],
+  "legs": [
+    {
+      "endingAt": "00-settlement",
+      "frames": 1,
+      "gpuMs": {
+        "n": 1,
+        "median": 15.896,
+        "p95": 15.896,
+        "p99": 15.896,
+        "max": 15.896
+      },
+      "intervalMs": null,
+      "spikes": 0
+    },
+    {
+      "endingAt": "01-forest-arrival",
+      "frames": 4530,
+      "gpuMs": {
+        "n": 566,
+        "median": 14.327,
+        "p95": 17.621,
+        "p99": 18.713,
+        "max": 25.863
+      },
+      "intervalMs": {
+        "n": 4530,
+        "median": 16.7,
+        "p95": 20,
+        "p99": 20.9,
+        "max": 58.7
+      },
+      "spikes": 2
+    },
+    {
+      "endingAt": "02-forest-gather",
+      "frames": 209,
+      "gpuMs": {
+        "n": 26,
+        "median": 14.549,
+        "p95": 21.708,
+        "p99": 26.516,
+        "max": 26.516
+      },
+      "intervalMs": {
+        "n": 209,
+        "median": 16.6,
+        "p95": 18.5,
+        "p99": 18.8,
+        "max": 28.7
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "03-forest-combat",
+      "frames": 705,
+      "gpuMs": {
+        "n": 88,
+        "median": 14.281,
+        "p95": 20.199,
+        "p99": 22.239,
+        "max": 22.239
+      },
+      "intervalMs": {
+        "n": 705,
+        "median": 16.7,
+        "p95": 18.4,
+        "p99": 18.8,
+        "max": 28.6
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "04-highland-foot",
+      "frames": 8289,
+      "gpuMs": {
+        "n": 1036,
+        "median": 15.47,
+        "p95": 19.102,
+        "p99": 20.451,
+        "max": 21.59
+      },
+      "intervalMs": {
+        "n": 8289,
+        "median": 18.2,
+        "p95": 22,
+        "p99": 23.6,
+        "max": 79.4
+      },
+      "spikes": 4
+    },
+    {
+      "endingAt": "05-highland-lookout",
+      "frames": 438,
+      "gpuMs": {
+        "n": 55,
+        "median": 12.702,
+        "p95": 13.787,
+        "p99": 14.108,
+        "max": 14.108
+      },
+      "intervalMs": {
+        "n": 438,
+        "median": 16.7,
+        "p95": 17.1,
+        "p99": 17.9,
+        "max": 22
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "06-highland-departure",
+      "frames": 7873,
+      "gpuMs": {
+        "n": 984,
+        "median": 12.559,
+        "p95": 13.651,
+        "p99": 14.198,
+        "max": 14.886
+      },
+      "intervalMs": {
+        "n": 7873,
+        "median": 16.7,
+        "p95": 18.3,
+        "p99": 18.7,
+        "max": 20.9
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "07-shoal-landing",
+      "frames": 4363,
+      "gpuMs": {
+        "n": 545,
+        "median": 14.192,
+        "p95": 15.886,
+        "p99": 16.787,
+        "max": 22.275
+      },
+      "intervalMs": {
+        "n": 4363,
+        "median": 16.7,
+        "p95": 17.8,
+        "p99": 18.5,
+        "max": 22.6
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "08-shoal-dune",
+      "frames": 526,
+      "gpuMs": {
+        "n": 66,
+        "median": 14.464,
+        "p95": 15.977,
+        "p99": 19.276,
+        "max": 19.276
+      },
+      "intervalMs": {
+        "n": 526,
+        "median": 16.7,
+        "p95": 17.8,
+        "p99": 18.5,
+        "max": 28.1
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "08b-shoal-inner-rise",
+      "frames": 630,
+      "gpuMs": {
+        "n": 79,
+        "median": 16.997,
+        "p95": 18.631,
+        "p99": 24.759,
+        "max": 24.759
+      },
+      "intervalMs": {
+        "n": 630,
+        "median": 16.6,
+        "p95": 18.4,
+        "p99": 18.8,
+        "max": 45.9
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "09-original-camp",
+      "frames": 2796,
+      "gpuMs": {
+        "n": 349,
+        "median": 14.395,
+        "p95": 17.847,
+        "p99": 19.374,
+        "max": 24.32
+      },
+      "intervalMs": {
+        "n": 2796,
+        "median": 16.7,
+        "p95": 18.4,
+        "p99": 18.8,
+        "max": 27.2
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "10-final-rest",
+      "frames": 4803,
+      "gpuMs": {
+        "n": 601,
+        "median": 13.917,
+        "p95": 14.764,
+        "p99": 15.898,
+        "max": 16.973
+      },
+      "intervalMs": {
+        "n": 4803,
+        "median": 16.7,
+        "p95": 18.4,
+        "p99": 18.8,
+        "max": 29.3
+      },
+      "spikes": 0
+    },
+    {
+      "endingAt": "profile-stop",
+      "frames": 27,
+      "gpuMs": {
+        "n": 3,
+        "median": 15.616,
+        "p95": 24.137,
+        "p99": 24.137,
+        "max": 24.137
+      },
+      "intervalMs": {
+        "n": 27,
+        "median": 16.6,
+        "p95": 18,
+        "p99": 27.7,
+        "max": 27.7
+      },
+      "spikes": 0
+    }
+  ],
+  "scope": "Actual native keys and clock, production rendering and save format. Main/scene only carry time observers. Unassigned gaps can include host/browser scheduling. JS heap and renderer object counts are not VRAM."
+}
