@@ -50,6 +50,32 @@ for(const type of ['boar','crab'])test(`${type}: distance gait, bounded turn, hi
   const loaded=createCreature(type);animateCreature(loaded,{...e,hp:0},20,.016,0,target);assert.equal(loaded.visible,false);
 });
 
+for(const type of ['boar','crab'])test(`${type}: a defeat on a slope starts from the last supported pose`,()=>{
+  const creature=createCreature(type),rig=creature.userData;
+  const heightAt=(x,z)=>x*.24-z*.31;
+  const enemy={x:0,z:0,hp:70},target={x:1,z:5};
+  const draw=(hp,time,focus=target)=>animateCreature(creature,{...enemy,hp},time,1/60,0,focus,null,heightAt);
+  for(let i=0;i<20;i++)draw(70,1+i/60);
+  const nodes=[creature,rig.ground,rig.body,...rig.legs,...rig.claws];
+  const last=nodes.map(node=>[node.position.clone(),node.quaternion.clone()]);
+  draw(0,1.34);
+  nodes.forEach((node,i)=>{
+    assert.ok(node.position.distanceTo(last[i][0])<1e-6,'position continuity at lethal contact');
+    assert.ok(node.quaternion.angleTo(last[i][1])<1e-6,'rotation continuity at lethal contact');
+  });
+  for(let i=1;i<=24;i++)draw(0,1.34+i/60,{x:6,z:-2});
+  assert.ok(creature.visible);
+  assert.ok(creature.quaternion.angleTo(last[0][1])<1e-6,'defeat has no target tracking');
+  assert.ok(rig.ground.quaternion.angleTo(last[1][1])<1e-6,'defeat keeps the ground plane');
+  assert.ok(rig.body.position.y<last[2][0].y-.18,'the body settles');
+  assert.ok(Math.abs(rig.body.rotation.z)<(type==='crab'?.24:.6),'defeat does not flip');
+  assert.ok(rig.worldFeet.every(foot=>foot.y>=heightAt(foot.x,foot.z)-.07),'settled feet clear the slope');
+  draw(0,1.86);
+  assert.equal(creature.visible,false);
+  draw(70,1.94);
+  assert.equal(creature.visible,true);
+});
+
 for(const type of ['boar','crab'])test(`${type}: distant batching keeps bounds and uses hysteresis without suppressing animation`,()=>{
   const c=createCreature(type),u=c.userData,e={x:0,z:0,hp:70,attackAt:-100};
   const nearBounds=new THREE.Box3().setFromObject(u.body),farBounds=new THREE.Box3().setFromObject(u.distant);

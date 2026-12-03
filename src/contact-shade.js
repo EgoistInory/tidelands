@@ -53,7 +53,7 @@ export function createContactShade(world,heightAt=terrain){
       const ground=heightAt(foot.x,foot.z),strength=THREE.MathUtils.clamp(1-Math.max(0,foot.y-ground)/.6,0,1);
       if(ground>.1&&strength>0)patches.push({x:foot.x,z:foot.z,rx:.38,rz:.48,angle:model.rotation?.y??0,strength});
     }
-    for(const model of creatures.values())if(model.visible&&model.userData.hp>0&&near(model)&&heightAt(model.position.x,model.position.z)>.1)patches.push({x:model.position.x,z:model.position.z,rx:model.userData.type==='crab'?1.4:.85,rz:model.userData.type==='crab'?.9:1.2,angle:model.rotation.y,strength:.8});
+    for(const model of creatures.values())if(model.visible&&Number.isFinite(model.userData.hp)&&near(model)&&heightAt(model.position.x,model.position.z)>.1)patches.push({x:model.position.x,z:model.position.z,rx:model.userData.type==='crab'?1.4:.85,rz:model.userData.type==='crab'?.9:1.2,angle:model.rotation.y,strength:.8});
     patches.sort((a,b)=>(a.x-center.x)**2+(a.z-center.z)**2-(b.x-center.x)**2-(b.z-center.z)**2);
     let count=0,used=0;const pos=dynamic.attributes.position,uv=dynamic.attributes.uv,color=dynamic.attributes.color;
     for(const p of patches.slice(0,MAX_PATCHES)){

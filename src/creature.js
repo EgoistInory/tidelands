@@ -121,14 +121,14 @@ export function createCreature(type,geometryCache=null){
     return {hip,knee,ankle,upper,lower,pole,rest:hip.position.clone().add(end),leg:ankle??knee,point:ankle?new THREE.Vector3():lower.clone()};
   });
   distant.visible=false;ground.add(distant);
-  root.userData={type,ground,contacts,body,distant,releaseDistant,releaseSurface:surface.release,far:false,legs,claws,hide,phase:0,last:null,hp:null,hitAt:-100,deadAt:null};
+  root.userData={type,ground,contacts,body,distant,releaseDistant,releaseSurface:surface.release,far:false,legs,claws,hide,phase:0,last:null,hp:null,hitAt:-100,deadAt:null,defeatPose:null};
   resetCreatureFeet(root.userData);
   return root;
 }
 
 export function resetCreature(root){
   const u=root.userData;
-  Object.assign(u,{phase:0,last:null,hp:null,hitAt:-100,deadAt:null,far:false,bodyMotion:null});
+  Object.assign(u,{phase:0,last:null,hp:null,hitAt:-100,deadAt:null,defeatPose:null,far:false,bodyMotion:null});
   root.position.set(0,0,0);root.rotation.set(0,0,0);root.visible=true;
   u.ground.position.set(0,0,0);u.ground.quaternion.identity();
   for(const g of [u.body,u.distant]){g.position.set(0,0,0);g.rotation.set(0,0,0);}
@@ -138,22 +138,55 @@ export function resetCreature(root){
   for(const claw of u.claws)claw.userData.pincer.rotation.set(0,0,0);
 }
 
+function settleCreature(root,enemy,time,dt,heightAt){
+  const rig=root.userData,{body,claws,ground}=rig,boar=rig.type==='boar';
+  if(rig.deadAt===null){
+    rig.deadAt=time;
+    if(rig.hp!==null)rig.defeatPose={position:body.position.clone(),rotation:body.rotation.clone(),
+      claws:claws.map(claw=>[claw.rotation.clone(),claw.userData.pincer.rotation.y])};
+    rig.worldFeet=null;rig.footContacts=null;
+  }
+  rig.hp=enemy.hp;
+  const age=time-rig.deadAt;
+  root.visible=rig.defeatPose!==null&&age<.5;
+  if(!root.visible){
+    if(rig.defeatPose){rig.defeatPose=null;resetCreatureFeet(rig);}
+    return;
+  }
+  body.visible=true;rig.distant.visible=false;
+  const hurt=Math.max(0,1-age/.24);
+  rig.hide.emissive.setRGB(hurt*.36,hurt*.38,hurt*.42);
+  if(age<=0)return;
+
+  const start=rig.defeatPose,t=THREE.MathUtils.smoothstep(age,0,.38);
+  const downhill=Math.sign(ground.quaternion.z)||1;
+  body.position.set(start.position.x,start.position.y-t*(boar?.48:.28),THREE.MathUtils.lerp(start.position.z,boar?.12:.06,t));
+  body.rotation.set(THREE.MathUtils.lerp(start.rotation.x,boar?.14:.10,t),start.rotation.y,
+    THREE.MathUtils.lerp(start.rotation.z,downhill*(boar?.46:.10),t));
+  for(const [i,claw] of claws.entries()){
+    const [rotation,pincer]=start.claws[i],side=claw.userData.side;
+    claw.rotation.set(THREE.MathUtils.lerp(rotation.x,.18,t),THREE.MathUtils.lerp(rotation.y,-side*.14,t),rotation.z);
+    claw.userData.pincer.rotation.y=THREE.MathUtils.lerp(pincer,-side*.21,t);
+  }
+  if(heightAt)placeCreatureFeet(root,heightAt,dt,false,true);
+}
+
 export function animateCreature(root,enemy,time,dt,height,target,attackPose=undefined,heightAt=null){
   const u=root.userData,last=u.last;
+  if(enemy.hp<=0){settleCreature(root,enemy,time,dt,heightAt);return;}
   const revived=u.hp!==null&&u.hp<=0&&enemy.hp>0;
   if(u.hp!==null&&enemy.hp<u.hp)u.hitAt=time;
-  if(enemy.hp<=0&&u.deadAt===null)u.deadAt=u.hp===null?time-.5:time;
-  if(enemy.hp>0)u.deadAt=null;
+  u.deadAt=null;u.defeatPose=null;
   const distance=last?Math.hypot(enemy.x-last.x,enemy.z-last.z):0;
   const moving=distance>.0001&&distance<4;
-  if(!last||distance>=4||enemy.hp<=0||u.deadAt!==null)resetCreatureFeet(u);
+  if(!last||distance>=4||revived)resetCreatureFeet(u);
   if(moving)u.phase+=distance*Math.PI*2/(u.type==='crab'?1.05:1.5);
   if(moving||Math.hypot(target.x-enemy.x,target.z-enemy.z)<15){
     const angle=attackPose?.yaw??(moving?Math.atan2(enemy.x-last.x,enemy.z-last.z):Math.atan2(target.x-enemy.x,target.z-enemy.z));
     const delta=Math.atan2(Math.sin(angle-root.rotation.y),Math.cos(angle-root.rotation.y));root.rotation.y+=delta*(1-Math.exp(-dt*10));
   }
   const attackAt=attackPose===undefined?enemy.attackAt:attackPose?.at;
-  const motion=updateBodyMotion(u,enemy.x,enemy.z,root.rotation.y,dt,!last||distance>=4||enemy.hp<=0||revived);
+  const motion=updateBodyMotion(u,enemy.x,enemy.z,root.rotation.y,dt,!last||distance>=4||revived);
   const attackAge=time-(attackAt??-100),attack=attackAge>=0&&attackAge<ENEMY_ATTACK_DURATION?Math.sin(attackAge/ENEMY_ATTACK_DURATION*Math.PI):0;
   const boar=u.type==='boar';
   // The boar gathers its weight before driving the muzzle through the contact frame.
@@ -166,23 +199,23 @@ export function animateCreature(root,enemy,time,dt,height,target,attackPose=unde
     -.9*THREE.MathUtils.smootherstep(attackAge,0,ENEMY_ATTACK_IMPACT/2):attackAge<ENEMY_ATTACK_IMPACT?
     THREE.MathUtils.lerp(-.9,.1,THREE.MathUtils.smootherstep(attackAge,ENEMY_ATTACK_IMPACT/2,ENEMY_ATTACK_IMPACT)):
     .1*(1-THREE.MathUtils.smootherstep(attackAge,ENEMY_ATTACK_IMPACT,ENEMY_ATTACK_DURATION));
-  const hurt=Math.max(0,1-(time-u.hitAt)/.24),death=u.deadAt===null?0:Math.min(1,Math.max(0,(time-u.deadAt)/.5));
+  const hurt=Math.max(0,1-(time-u.hitAt)/.24);
   u.legs.forEach((leg,i)=>{const stride=moving?Math.sin(u.phase+(i%2)*Math.PI)*.55:0;leg.rotation.x=u.type==='boar'?stride:0;leg.rotation.z=u.type==='crab'?stride*.45:0;});
   u.claws.forEach((claw,i)=>{claw.rotation.x=clawPitch;claw.rotation.y=(i?1:-1)*attack*.12;claw.userData.pincer.rotation.y=-claw.userData.side*attack*.43;});
-  u.body.position.y=(moving?Math.abs(Math.sin(u.phase))*.07:Math.sin(time*2)*.015)-death*.45-load*.05-thrust*.055;
+  u.body.position.y=(moving?Math.abs(Math.sin(u.phase))*.07:Math.sin(time*2)*.015)-load*.05-thrust*.055;
   u.body.position.z=(boar?thrust*.43-load*.28:attack*.22)-hurt*.18;
   u.body.rotation.x=load*.10-thrust*.055+(boar?.035:.02)*motion.drive;
-  u.body.rotation.y=.05*motion.turn;u.body.rotation.z=death*1.3+hurt*.1-(u.type==='boar'?.07:.045)*motion.turn*Math.min(1,motion.speed/2.5);
+  u.body.rotation.y=.05*motion.turn;u.body.rotation.z=hurt*.1-(u.type==='boar'?.07:.045)*motion.turn*Math.min(1,motion.speed/2.5);
   const range=Math.hypot(target.x-enemy.x,target.z-enemy.z);
   if(range>120)u.far=true;else if(range<100)u.far=false;
   // Combat and any actual travel always use animated limbs, even at a distance.
-  const distant=u.far&&!moving&&attack===0&&hurt===0&&death===0;
+  const distant=u.far&&!moving&&attack===0&&hurt===0;
   u.body.visible=!distant;u.distant.visible=distant;
   u.distant.position.copy(u.body.position);u.distant.rotation.copy(u.body.rotation);
   u.hide.emissive.setRGB(hurt*.36,hurt*.38,hurt*.42);
-  root.position.set(enemy.x,height,enemy.z);root.visible=death<1;
+  root.position.set(enemy.x,height,enemy.z);root.visible=true;
   u.ground.position.y=0;u.ground.quaternion.identity();
-  if(heightAt&&death===0&&enemy.hp>0){
+  if(heightAt){
     const c=Math.cos(root.rotation.y),s=Math.sin(root.rotation.y);
     const sx=(heightAt(enemy.x+c,enemy.z-s)-heightAt(enemy.x-c,enemy.z+s))/2;
     const sz=(heightAt(enemy.x+s,enemy.z+c)-heightAt(enemy.x-s,enemy.z-c))/2;

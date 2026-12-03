@@ -145,6 +145,14 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-world-mix
 
 两趟中超过 50 ms 的帧间隔分别为 6 和 11 个，其中 5 和 11 个主要耗在绘制回调外。上述同包证据完成本地交付更新。实体设备播放和触控、高地画面及近身轮廓仍待整体品质验收。[桌面四岛记录](world-mix-2026-12-03/four-islands-desktop.json) · [模拟窄屏四岛记录](world-mix-2026-12-03/four-islands-narrow.json)
 
+## 生物击败收势
+
+林地潮蟹被击败时，前包首帧将坡面姿态跳回水平约 30°，随后向侧面翻倒，窄屏画面可见朝上的黑色腹面和离地的腿。浅滩野猪首帧同类跳变约 18°。候选 `cbe1b3f1` 从命中前的坡面姿态开始，保留脚端落点来求解收势。潮蟹收螯下沉，野猪沿坡伏倒，接触阴影与身体同时退出。[潮蟹实景](creature-settle-2026-12-03/crab-comparison.jpg) · [野猪实景](creature-settle-2026-12-03/boar-comparison.jpg)
+
+桌面和模拟窄屏均用对应原存档实打两种生物。新包四次击败首帧坡面转角均为 0°，画面可见期间的转向漂移为零。前包所采样的脚端相对地面高度为 −2.93 至 +2.06 米，新包最大绝对偏差约 4.5 厘米。脚端是两类生物模型上的关节测点。实景左右按前包和新包排列，均取击败后约 0.31 秒。两端保存、刷新和原生导出通过。旧包野猪首轮用双物种预警的旧路线断言失败，保留记录。复测定向核对目标野猪的预警、受击、击败和存档。[实走对照与 SHA-256](creature-settle-2026-12-03/comparison.json)
+
+候选归档 `dist/tidelands-m5-2026-12-03-creature-settle.zip`，SHA-256 为 `cbe1b3f141d64ff5e593a0a6ad704e019cb0c44bf06a8f321fb527c7d87ed18f`。221 项运行文件校验通过，桌面和模拟窄屏独立解包启动、新档移动、保存刷新和导出通过。482 项游戏测试及 7 项打包测试通过。原始输入、模型取样和音画位于 `dist/creature-settle-2026-12-03/`。[独立启动](creature-settle-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-creature-settle-verification.json)
+
 ## 基线包证据
 
 以下基线证据来自 `tidelands-m5-2026-11-23-settlement-verges.zip`（SHA-256 `3a650b356e43db543e5a76d6dd8cf1b636da3af86289bb430dc813eeb403cd4c`），对应源版本 `3c6671c`。新版的定向复验见文末。
