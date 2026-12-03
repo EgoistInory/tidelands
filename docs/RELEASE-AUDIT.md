@@ -4,17 +4,17 @@
 
 ## 运行与复现
 
-当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-03-settlement-front.zip`，SHA-256 为 `fb9762ba5bb2add0ad1aa1f8773629b302c6ed13992acca11933695471c19b0d`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
+当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-03-coastal-upload.zip`，SHA-256 为 `bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
 
-若需重建同版本，在 `eb404f9` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
+若需重建同版本，在 `b8945c3` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
-python3 -B tools/package_local.py --name tidelands-m5-2026-12-03-settlement-front \
-  --stage 'M5 settlement approach and facade'
-python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-settlement-front
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-03-coastal-upload \
+  --stage 'M5 coastal tree upload preparation'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-coastal-upload
 ```
 
-当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#聚落入口与四岛实走)
+当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#海岸树木首次升档复验)
 
 ## 前版冻结包交付复验
 
@@ -55,7 +55,7 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-settlement-front
 
 桌面渔作院附近在两包的同一位置出现渲染长帧，主线程绘制分别耗时 62.5 和 78.4 ms。用实际坐标回放海岸树木细节级别选择，两次均有一株树从中景升到近景、另一株从远景升到中景。新包在该帧增加 301,547 个绘制三角面，现有采样尚不能拆分几何上传及提交绘制各自的代价。窄屏最长间隔有 69.8 ms 落在当帧绘制调用前。两类长帧均保留原始证据。[桌面记录](settlement-front-2026-12-03/four-islands-desktop.json) · [模拟窄屏记录](settlement-front-2026-12-03/four-islands-narrow.json) · [树木层级回放](settlement-front-2026-12-03/coastal-lod-replay.json)
 
-从候选包的独立解压目录启动自带服务，两端用空白 Chrome 会话新开、移动、保存、刷新继续及导出通过。未发现外部请求、失败响应、页面警告及 WebGL 错误。两端的单次就绪时间为 2.74 和 2.47 秒。基于同包证据将 `fb9762ba` 设为本地交付基线。真机、设备听感和完整 3A 品质待续。[独立启动记录](settlement-front-2026-12-03/independent-launch.json)
+从该包的独立解压目录启动自带服务，两端用空白 Chrome 会话新开、移动、保存、刷新继续及导出通过。未发现外部请求、失败响应、页面警告及 WebGL 错误。两端的单次就绪时间为 2.74 和 2.47 秒。`fb9762ba` 为前版本地交付基线。[独立启动记录](settlement-front-2026-12-03/independent-launch.json)
 
 ## 海岸树木首次升档复验
 
@@ -65,7 +65,20 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-settlement-front
 
 候选包 `dist/tidelands-m5-2026-12-03-coastal-upload.zip` 的 SHA-256 为 `bb495a409ac74154b2eb1c4edc3c6613acf2e5faed15ab968e7ccb559d4ec364`。两端旧档动线、保存刷新、原生导出、损坏档拒绝及画面无错误通过。独立解包启动后，空白桌面与模拟窄屏分别在 2.74 和 2.51 秒入口可用，刷新继续与原生导出一致。读数均来自 Mac 本机回环。480 项游戏测试与 7 项打包测试通过。[独立启动](coastal-upload-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-coastal-upload-verification.json)
 
-同包从空白档一次完成六步主线，点灯实际扣除 12 木材、8 石料和 3 晶石。累计击败 12 只生物，结局后继续探索 17.70 米，零死亡回跳或浏览器错误，刷新与原生导出一致。使用本轮通关档的窄屏模拟双指实际移动 2.56 米、转镜 17.19°，攻击、地图标记及存档恢复均通过。原始记录在 `dist/coastal-upload-2026-12-03/`。当前本地交付仍为 `fb9762ba`，候选待完成同包四岛长时实走。[主线与模拟触控证据](coastal-upload-2026-12-03/report.json)
+同包从空白档一次完成六步主线，点灯实际扣除 12 木材、8 石料和 3 晶石。累计击败 12 只生物，结局后继续探索 17.70 米，零死亡回跳或浏览器错误，刷新与原生导出一致。使用本轮通关档的窄屏模拟双指实际移动 2.56 米、转镜 17.19°，攻击、地图标记及存档恢复均通过。原始记录在 `dist/coastal-upload-2026-12-03/`。[主线与模拟触控证据](coastal-upload-2026-12-03/report.json)
+
+桌面与模拟窄屏各从同一个通关旧档串行实走四岛。两趟均完成采集、战斗、回原营火恢复 100 生命及存档刷新和导出。无死亡回跳、页面错误或 WebGL 上下文丢失。首次跑进同一株树 12 米时，桌面两版均绘制 3,249,405 个三角面，主线程绘制从 78.4 ms 降至 5.6 ms。窄屏同位置为 3.9 和 3.3 ms。[同位置实走对照](coastal-upload-2026-12-03/first-near-frame-compare.json)
+
+| 读数 | 桌面 1920×1080 | 模拟窄屏 390×844，DPR 1.5 |
+| --- | ---: | ---: |
+| 持续游玩 | 602.750 秒 | 601.490 秒 |
+| 实走距离 | 3229 米 | 3303 米 |
+| 四遍绘制 GPU P95 | 17.946 ms | 12.967 ms |
+| 显示帧间隔 P95 / 最大值 | 19.3 / 71.3 ms | 18.5 / 100.1 ms |
+| 单帧绘制主线程最大耗时 | 57.3 ms | 40.9 ms |
+| JS 堆样本峰值 | 115.3 MB | 121.4 MB |
+
+桌面在海岸另一处仍有 57.3 ms 绘制帧，模拟窄屏超过 50 ms 的 12 个间隔主要耗在渲染回调外。原始轨迹和阶段存档保存在 `dist/coastal-upload-2026-12-03-four-islands-{1920,390}/`。基于同包启动、主线、长时路线与操作证据，将 `bb495a40` 设为本地交付基线。实体设备与整体 3A 体验待验。[桌面记录](coastal-upload-2026-12-03/four-islands-desktop.json) · [模拟窄屏记录](coastal-upload-2026-12-03/four-islands-narrow.json)
 
 ## 基线包证据
 
