@@ -20,7 +20,9 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-highland-waymark
 
 从已走到琥珀浅滩的原生旧档进入现交付包，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。候选将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)
 
-候选 `dist/tidelands-m5-2026-12-04-landscape-feedback.zip` 的 SHA-256 为 `446d2f0cb70fee6e8c0c85e11ef0ddf423047790df2c8e6052a3fdacdc7f2075`。运行文件仅 `styles.css` 有变化。483 项游戏测试和 7 项打包测试通过；独立解包在桌面、模拟竖屏及模拟横屏空白档启动，实走分别为 10.45、9.80、9.92 米，刷新恢复与原生导出通过。候选的从零主线、结局后探索及双端四岛长跑另行验收。实体触控、设备试听和完整 3A 待验。[独立启动记录](landscape-feedback-2026-12-04/independent-launch.json) · [打包校验](tidelands-m5-2026-12-04-landscape-feedback-verification.json)
+候选 `dist/tidelands-m5-2026-12-04-landscape-feedback.zip` 的 SHA-256 为 `446d2f0cb70fee6e8c0c85e11ef0ddf423047790df2c8e6052a3fdacdc7f2075`。运行文件仅 `styles.css` 有变化。483 项游戏测试和 7 项打包测试通过；独立解包在桌面、模拟竖屏及模拟横屏空白档启动，实走分别为 10.45、9.80、9.92 米，刷新恢复与原生导出通过。[独立启动记录](landscape-feedback-2026-12-04/independent-launch.json) · [打包校验](tidelands-m5-2026-12-04-landscape-feedback-verification.json)
+
+同包从空白存档一次完成六步主线，点亮灯塔扣除 12 木材、8 石料和 3 晶石。累计击败 11 只生物，无死亡回跳，结局后继续探索 17.16 米，刷新及游戏内导出一致。由同次通关档进入模拟竖屏，双指同时移动 1.87 米并转镜 17.19°，坏档拒绝和原生导出通过。双端四岛长跑仍在进行。首轮长跑命令漏设 `TIDELANDS_ROUTE_PROFILE=1`，在启动浏览器前退出；原目录保留，桌面复验写入 `four-islands-1920-r2`。实体触控、设备试听和完整 3A 待验。[同包主线及双指记录](landscape-feedback-2026-12-04/journey.json)
 
 ## 前版冻结包交付复验
 
