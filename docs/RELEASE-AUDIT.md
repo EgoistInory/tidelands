@@ -4,17 +4,17 @@
 
 ## 运行与复现
 
-当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-03-creature-settle.zip`，SHA-256 为 `cbe1b3f141d64ff5e593a0a6ad704e019cb0c44bf06a8f321fb527c7d87ed18f`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
+当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-03-highland-waymarks-r3.zip`，SHA-256 为 `d183c4fae6e78602989bdcf89dd43b1004a5d7b17976a3f8a52c3c089ebe12fc`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
 
-若需重建同版本，在 `1afd04f` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
+若需重建同版本，在 `d7061f0` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
-python3 -B tools/package_local.py --name tidelands-m5-2026-12-03-creature-settle \
-  --stage 'M5 grounded creature defeats'
-python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-creature-settle
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-03-highland-waymarks-r3 \
+  --stage 'M5 highland route waymarks'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-highland-waymarks-r3
 ```
 
-当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#生物击败收势)
+当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#雾岬登坡路标)
 
 ## 前版冻结包交付复验
 
@@ -174,7 +174,22 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-03-creature-settle
 
 在旧包用普通任务存档实际走到望台后方建造并导出营火，导入候选包后营火原样保存，接近营火的一座路标隐藏。首轮旧版建造落点离路标约 4.10 米，位于重叠边界外，保留原失败记录。第一次场景构造测试发现部分调用没有传入地表采样器，已沿用现有权威地面取样作为缺省。原始验收位于 `dist/highland-waymarks-2026-12-03/`。[登坡、对话及恢复](highland-waymarks-2026-12-03/comparison.json) · [真实旧版营火](highland-waymarks-2026-12-03/legacy-camp.json)
 
-候选为 `dist/tidelands-m5-2026-12-03-highland-waymarks-r3.zip`，SHA-256 为 `d183c4fae6e78602989bdcf89dd43b1004a5d7b17976a3f8a52c3c089ebe12fc`。独立解包的桌面和模拟窄屏通过启动、空白档移动、保存刷新及导出。221 个运行文件逐一核对，483 项游戏测试与 7 项打包测试通过。[独立启动](highland-waymarks-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-highland-waymarks-r3-verification.json)
+交付为 `dist/tidelands-m5-2026-12-03-highland-waymarks-r3.zip`，SHA-256 为 `d183c4fae6e78602989bdcf89dd43b1004a5d7b17976a3f8a52c3c089ebe12fc`。独立解包的桌面和模拟窄屏通过启动、空白档移动、保存刷新及导出。221 个运行文件逐一核对，483 项游戏测试与 7 项打包测试通过。[独立启动](highland-waymarks-2026-12-03/independent-launch.json) · [打包校验](tidelands-m5-2026-12-03-highland-waymarks-r3-verification.json)
+
+同一包从空白档一次走完六步主线，点灯扣除 12 木材、8 石料和 3 晶石。累计击败 12 只生物，结局后继续探索 17.08 米，零死亡回跳，刷新及原生导出一致。用本轮通关档模拟双指同时移动 1.75 米和转镜 17.19°，坏档拒绝及导出通过。[主线和模拟双指](highland-waymarks-2026-12-03/journey.json)
+
+桌面和模拟窄屏分别从同一通关旧档实走四岛，各超过十分钟。两端完成林地采集及战斗、高地登坡、浅滩战斗与返营，恢复 100 生命后保存、刷新和完整导出。零死亡回跳、页面错误或 WebGL 上下文丢失。桌面抵达高地坡脚的耗时更长，因此在高地反复行走的时间更短，两趟距离按各自实际路线记录。
+
+| 读数 | 桌面 1920×1080 | 模拟窄屏 390×844，DPR 1.5 |
+| --- | ---: | ---: |
+| 持续游玩 | 601.776 秒 | 601.855 秒 |
+| 实走距离 | 2599 米 | 3257 米 |
+| 四遍绘制 GPU P95 | 17.463 ms | 13.005 ms |
+| 显示帧间隔 P95 / 最大值 | 20.2 / 68.3 ms | 18.4 / 83.5 ms |
+| 单帧绘制主线程最大耗时 | 57.0 ms | 42.6 ms |
+| JS 堆样本峰值 | 122.9 MB | 109.5 MB |
+
+超过 50 ms 的帧间隔分别有 10 和 11 个，其中 8 和 11 个主要耗在绘制回调外。所有原始轨迹保存在 `dist/highland-waymarks-2026-12-03/four-islands-{1920,390}/`。实体触控、实际设备听感和整体画面品质仍待验收。[桌面四岛记录](highland-waymarks-2026-12-03/four-islands-desktop.json) · [模拟窄屏四岛记录](highland-waymarks-2026-12-03/four-islands-narrow.json)
 
 ## 基线包证据
 
