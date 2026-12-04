@@ -70,11 +70,19 @@ python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-touch-build \
 python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-touch-build
 ```
 
-## 标题页存档保护候选
+## 标题页存档保护维护版
 
-在 `579f351d` 仅打开标题页后刷新，空浏览器会生成存档，损坏测试档会被空白进度覆盖，正常旧档也会重写。修订使标题页退后台、离开与渲染中断保持存储原状，进入游戏后仍会自动保存。1280 桌面和 390 模拟触控实际覆盖空白、坏档和上一版通关档。两个视口的标题页 WebGL 中断均保留损坏档字节，恢复可用。两端开始游戏后移动并直接刷新，位置与原有任务、建筑、库存和击败数继续可读。[旧新版对照](title-save-2026-12-04/storage.json)
+在 `579f351d` 仅打开标题页后刷新，空浏览器会生成存档，损坏测试档会被空白进度覆盖，正常旧档也会重写。修订使标题页退后台、离开与渲染中断保持存储原状，进入游戏后仍会自动保存。1280 桌面和 390 模拟触控实际覆盖空白、坏档和上一版通关档。两个视口的标题页 WebGL 中断均保留损坏档字节，并提供重新加载入口。两端开始游戏后移动并直接刷新，位置与原有任务、建筑、库存和击败数继续可读。[旧新版对照](title-save-2026-12-04/storage.json)
 
-候选 `dist/tidelands-m5-2026-12-04-title-save.zip` 的 SHA-256 为 `b4c8046cfd27e96a024a80de5e19001b4f628e48d4f332919046c25a68b23c83`，221 个运行文件中只有 `src/main.js` 变化。独立解包的桌面、模拟竖屏与模拟横屏启动、移动、保存和恢复通过。同包主线和两端四岛实走正在串行验证。[归档校验](tidelands-m5-2026-12-04-title-save-verification.json) · [独立启动](title-save-2026-12-04/independent-launch.json)
+维护版 `dist/tidelands-m5-2026-12-04-title-save.zip` 的 SHA-256 为 `b4c8046cfd27e96a024a80de5e19001b4f628e48d4f332919046c25a68b23c83`，221 个运行文件中只有 `src/main.js` 变化。独立解包的桌面、模拟竖屏与模拟横屏启动、移动、保存和恢复通过。[归档校验](tidelands-m5-2026-12-04-title-save-verification.json) · [独立启动](title-save-2026-12-04/independent-launch.json)
+
+同一包由空白档完成六步主线并在点灯后探索 17.16 米。模拟双指及损坏存档拒绝通过。桌面与模拟窄屏各实走四岛 601.640 和 602.458 秒，满生命返营，刷新和全量导出通过。两轮最长帧间隔为 81.0 和 84.1 ms。源码提交 `abdff46` 可重建，首版归档保留。实体操作、设备听感和完整 3A 品质仍待验。[主线、触控与四岛记录](title-save-2026-12-04/journey.json)
+
+```sh
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-title-save \
+  --stage 'M5 preserve saves before starting the journey'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-title-save
+```
 
 ## 横屏战斗提示版交付
 
