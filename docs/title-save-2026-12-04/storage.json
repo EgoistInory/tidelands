@@ -1,0 +1,100 @@
+{
+  "scope": "Isolated local Chromium contexts. No existing user browser profile or data was modified. The malformed save is a synthetic fixture; the ordinary save came from the previous release campaign.",
+  "baseline": {
+    "scope": "Unmodified package. Chrome desktop. Isolated storage using empty, deliberately malformed and actual previous campaign saves.",
+    "archiveSha256": "579f351da0bc293b0ee3b7a5ca6d92148066e5befc797cb70e30f1f14c1c914d",
+    "cases": [
+      {
+        "kind": "blank",
+        "initialLabel": "开始旅程",
+        "initialStatus": "群岛已就绪 · 无需联网",
+        "seedSha256": null,
+        "afterSha256": "5366c479ee14d8cdce400fada82e58018152f747c1b630f63d12e5bcd067c7b8",
+        "titleReloadPreserved": false,
+        "normalPlaySaved": null
+      },
+      {
+        "kind": "malformed",
+        "initialLabel": "开始旅程",
+        "initialStatus": "旧存档未能读取；你可以开始新旅程或导入备份。",
+        "seedSha256": "dcf58d6c8a2d9f3fff0ffea121b5c562ce793941122f801eb031a3d7d82f7ef7",
+        "afterSha256": "5366c479ee14d8cdce400fada82e58018152f747c1b630f63d12e5bcd067c7b8",
+        "titleReloadPreserved": false,
+        "normalPlaySaved": null
+      },
+      {
+        "kind": "ordinary",
+        "initialLabel": "继续旅程",
+        "initialStatus": "群岛已就绪 · 无需联网",
+        "seedSha256": "fcd4a648ca250ee6cafe91466f4e0c5edb062d3194d6fdde1a2e6607b229e1c1",
+        "afterSha256": "5b729e8c3905c44e10d0dbf62166444a111990e6cc3e7df58874d55d4f65823a",
+        "titleReloadPreserved": false,
+        "normalPlaySaved": null
+      }
+    ],
+    "complete": true,
+    "raw": "dist/title-save-2026-12-04/baseline.json",
+    "rawSha256": "5478466471c4204d002da948fb0de0f9439bcdc4da24f6b1be04cf184f68f0d8"
+  },
+  "fixed": {
+    "archiveSha256": "b4c8046cfd27e96a024a80de5e19001b4f628e48d4f332919046c25a68b23c83",
+    "sourceSaveSha256": "fcd4a648ca250ee6cafe91466f4e0c5edb062d3194d6fdde1a2e6607b229e1c1",
+    "cases": [
+      {
+        "width": 1280,
+        "height": 800,
+        "kind": "blank",
+        "titleReloadPreserved": true,
+        "renderLossPreserved": null,
+        "activeExitSaved": null
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "kind": "malformed",
+        "titleReloadPreserved": true,
+        "renderLossPreserved": true,
+        "activeExitSaved": null
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "kind": "ordinary",
+        "titleReloadPreserved": true,
+        "renderLossPreserved": null,
+        "activeExitSaved": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "kind": "blank",
+        "titleReloadPreserved": true,
+        "renderLossPreserved": null,
+        "activeExitSaved": null
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "kind": "malformed",
+        "titleReloadPreserved": true,
+        "renderLossPreserved": true,
+        "activeExitSaved": null
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "kind": "ordinary",
+        "titleReloadPreserved": true,
+        "renderLossPreserved": null,
+        "activeExitSaved": true
+      }
+    ],
+    "complete": true,
+    "raw": "dist/title-save-2026-12-04/saves/report.json",
+    "rawSha256": "dee3e2aa21406805fd24567935dde914cd4da0cf8b7b16025c644b078c23804a"
+  },
+  "runtimeFilesChanged": [
+    "src/main.js"
+  ],
+  "testSourceSha256": "d2d130b0521af22ffd7f7a1aea32b1da34c51faed3d1db14b0de8592e5ca1122"
+}

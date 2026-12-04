@@ -70,6 +70,12 @@ python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-touch-build \
 python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-touch-build
 ```
 
+## 标题页存档保护候选
+
+在 `579f351d` 仅打开标题页后刷新，空浏览器会生成存档，损坏测试档会被空白进度覆盖，正常旧档也会重写。修订使标题页退后台、离开与渲染中断保持存储原状，进入游戏后仍会自动保存。1280 桌面和 390 模拟触控实际覆盖空白、坏档和上一版通关档。两个视口的标题页 WebGL 中断均保留损坏档字节，恢复可用。两端开始游戏后移动并直接刷新，位置与原有任务、建筑、库存和击败数继续可读。[旧新版对照](title-save-2026-12-04/storage.json)
+
+候选 `dist/tidelands-m5-2026-12-04-title-save.zip` 的 SHA-256 为 `b4c8046cfd27e96a024a80de5e19001b4f628e48d4f332919046c25a68b23c83`，221 个运行文件中只有 `src/main.js` 变化。独立解包的桌面、模拟竖屏与模拟横屏启动、移动、保存和恢复通过。同包主线和两端四岛实走正在串行验证。[归档校验](tidelands-m5-2026-12-04-title-save-verification.json) · [独立启动](title-save-2026-12-04/independent-launch.json)
+
 ## 横屏战斗提示版交付
 
 从已走到琥珀浅滩的原生旧档进入前包 `d183c4fa`，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。新包将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)

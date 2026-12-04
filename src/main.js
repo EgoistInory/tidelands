@@ -204,14 +204,14 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
   });
   document.addEventListener('keyup',event=>{keys.delete(event.key.toLowerCase());movementHeading.end(stickActive||keyboardMoving());});
   window.addEventListener('blur',()=>{keys.clear();movementHeading.end();resetPointers();if(started&&!panel.open)openPanel('pause');});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();movementHeading.end();resetPointers();save();if(started&&!panel.open)openPanel('pause');}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){keys.clear();movementHeading.end();resetPointers();save();if(!panel.open)openPanel('pause');}});
   const resetPointers=bindPointerControls($('world'),$('joystick'),{
     enabled:()=>started&&!paused,stick,
     onStickActive:active=>{stickActive=active;if(active)movementHeading.begin(view.yaw);else movementHeading.end(keyboardMoving());},
     look:(dx,dy)=>{const turn=-dx*.006;view.yaw+=turn;movementHeading.turn(turn);view.pitch=Math.max(.08,Math.min(1.15,view.pitch-dy*.004));},
     zoom:delta=>{view.distance=Math.max(12,Math.min(45,view.distance+delta*.02));}
   });
-  window.addEventListener('resize',()=>view.resize());window.addEventListener('pagehide',event=>{preparation.abort();save();if(!event.persisted){view.inland?.release();view.coastal?.release();view.authoredCast?.release();view.woodlandDressing?.release();view.fishingYard?.release();view.impacts.dispose();view.windupCue.dispose();view.finish?.dispose();}});
+  window.addEventListener('resize',()=>view.resize());window.addEventListener('pagehide',event=>{preparation.abort();if(started)save();if(!event.persisted){view.inland?.release();view.coastal?.release();view.authoredCast?.release();view.woodlandDressing?.release();view.fishingYard?.release();view.impacts.dispose();view.windupCue.dispose();view.finish?.dispose();}});
   window.addEventListener('pageshow',event=>{
     if(event.persisted&&!prepared&&!renderLost){
       $('load-status').textContent='准备已中断。重新加载可继续。';$('start-button').textContent='重新加载';
@@ -220,6 +220,11 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
   });
   $('world').addEventListener('webglcontextlost',event=>{
     event.preventDefault();preparation.abort();cancelAttack();cancelGather();cancelEnemyAttacks(state);renderLost=true;paused=true;keys.clear();movementHeading.end();resetPointers();audio.setActive(false);
+    if(!started){
+      $('load-status').textContent='画面准备中断。重新加载后可以继续。';
+      $('start-button').textContent='重新加载';$('start-button').disabled=false;$('start-button').onclick=()=>location.reload();
+      return;
+    }
     const saved=save();newDialog.close();$('start-button').disabled=true;$('panel-close').disabled=true;
     $('panel-title').textContent='画面暂时中断';const body=$('panel-body');body.inert=false;body.replaceChildren();
     const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=saved?'旅程已暂停，进度已保存。刷新页面后可继续探索。':'旅程已暂停，但进度未能保存。请先导出存档，再刷新页面。';body.append(message);
