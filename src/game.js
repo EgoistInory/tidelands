@@ -26,13 +26,13 @@ export function closestEnemyWindup(state){
   }
   return closest;
 }
-export const RECIPES={axe:{name:'石斧',cost:{wood:4,stone:3},description:'提高采集数量和攻击伤害'},meal:{name:'烤浆果',cost:{berry:3},description:'恢复 45 点生命'},sword:{name:'晶石剑',cost:{wood:4,stone:4,crystal:3},description:'伤害提升至 38'},campfire:{name:'营火',cost:{wood:5,stone:3},description:'靠近按 E 休息，恢复生命'},tent:{name:'帐篷',cost:{wood:8,fiber:5},description:'设置重生点，恢复体力'},workbench:{name:'工作台',cost:{wood:8,stone:5},description:'解锁晶石剑制作'}};
+export const RECIPES={axe:{name:'石斧',cost:{wood:4,stone:3},description:'提高采集数量和攻击伤害'},meal:{name:'烤浆果',cost:{berry:3},description:'恢复 45 点生命'},sword:{name:'晶石剑',cost:{wood:4,stone:4,crystal:3},description:'伤害提升至 38'},campfire:{name:'营火',cost:{wood:5,stone:3},description:'靠近后选择休息，恢复生命'},tent:{name:'帐篷',cost:{wood:8,fiber:5},description:'设置重生点，恢复体力'},workbench:{name:'工作台',cost:{wood:8,stone:5},description:'解锁晶石剑制作'}};
 export const QUESTS=[
-  {title:'归航的灯火',text:'与海边的守灯人交谈',hint:'靠近人物，按 E 交谈'},
-  {title:'荒野的第一把工具',text:'采集 4 木材和 3 石料，制作石斧',hint:'E 采集 · C 打开制作'},
-  {title:'在岛上安一个家',text:'建造一堆营火',hint:'采集 5 木材和 3 石料，按 C 制作'},
-  {title:'林间的来信',text:'前往苍翠林地，寻找药草师林栖',hint:'M 查看地图；可以游泳穿越海峡'},
-  {title:'雾岬的回声',text:'击败 2 只野兽，再与雾岬的航海家交谈',hint:'空格攻击 · 浆果能恢复生命'},
+  {title:'归航的灯火',text:'与海边的守灯人交谈',hint:'靠近人物后选择交谈'},
+  {title:'荒野的第一把工具',text:'采集 4 木材和 3 石料，制作石斧',hint:'靠近资源采集 · 打开制作'},
+  {title:'在岛上安一个家',text:'建造一堆营火',hint:'采集 5 木材和 3 石料，再打开制作'},
+  {title:'林间的来信',text:'前往苍翠林地，寻找药草师林栖',hint:'打开地图查看林地，可游泳穿越海峡'},
+  {title:'雾岬的回声',text:'击败 2 只野兽，再与雾岬的航海家交谈',hint:'面向野兽攻击 · 浆果能恢复生命'},
   {title:'让灯塔重新发光',text:'携带 12 木材、8 石料和 3 晶石修复灯塔',hint:'晶石出现在高地；回到潮汐海岸的灯塔'},
   {title:'群岛，再次相连',text:'灯火已经点亮。整个群岛等待你的探索。',hint:'可以继续建造、制作与自由探索'}
 ];
@@ -73,7 +73,7 @@ export function canBuild(state,objects,key,x,z){
 export function build(state,objects,key,x,z){const error=canBuild(state,objects,key,x,z);if(error)return error;spend(state,RECIPES[key].cost);state.buildings.push({id:`built-${state.buildings.length}-${Math.floor(state.time*100)}`,type:key,x,z});if(key==='campfire'&&state.quest===2)state.quest=3;if(key==='tent')state.respawn={x,z:z+4};return `建造完成：${RECIPES[key].name}`;}
 // Legacy camps take priority over overlapping scenery without relocating or rewriting saved objects.
 export function isDepleted(state,object){return (state.depleted[object.id]||0)>state.time||((object.type==='tree'||object.type==='stone'||object.type==='crystal')&&(state.buildings??[]).some(b=>resourceIntersectsBuilding(object,b)));}
-export function interact(state,object,{defer=false}={}){if(!object)return '靠近树木、石头、植物或人物后按 E。';if(state.time-state.interactAt<.45)return '';state.interactAt=state.time;
+export function interact(state,object,{defer=false}={}){if(!object)return '靠近树木、石头、植物或人物后，交互按钮会出现。';if(state.time-state.interactAt<.45)return '';state.interactAt=state.time;
   if(object.type==='npc'){
     if(object.id==='keeper'){if(state.quest===6)return '阿岚：归航灯塔又亮起来了。谢谢你，旅人。海上的人有了回家的方向。';if(state.quest===0)state.quest=1;return '阿岚：风暴熄灭了归航灯塔。先采些木材和石料，做一把石斧，我们会需要它。';}
     if(object.id==='botanist'){

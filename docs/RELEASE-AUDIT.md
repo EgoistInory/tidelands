@@ -56,6 +56,14 @@ python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-wardrobe-startu
 python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-wardrobe-startup
 ```
 
+## 触控开局与建造候选
+
+开局按可见动作提示交谈，紧凑视口隐藏键盘字母。建造中可点「取消建造」，桌面也可按 Esc。放置检查完成前与位置无效时停用确认。横屏放置说明位于快捷栏上方。候选 `dist/tidelands-m5-2026-12-04-touch-build.zip` 的 SHA-256 为 `579f351da0bc293b0ee3b7a5ca6d92148066e5befc797cb70e30f1f14c1c914d`。相对启动维护版只变更 HTML、样式及两个游戏模块。[归档校验](tidelands-m5-2026-12-04-touch-build-verification.json)
+
+模拟 390 × 844、844 × 390、568 × 320 均只用触控，从空白档到守灯人交谈并领取任务。三个触控视口与桌面导入同一高地旧档，在无效位置取消时材料和建筑保持，移到合法地面后成功放置营火，扣除 5 木材和 3 石料。暂停保存后刷新及游戏内导出通过，横屏放置提示与快捷栏无重叠。首轮刷新前恢复了游戏，导致离页自动保存时钟自然推进，重复试验时保持暂停。桌面另通过制作石斧、建造营火、采浆果及刷新校验。实体触控与听感仍待验收。[定向操作记录](touch-build-2026-12-04/interaction.json) · [独立启动](touch-build-2026-12-04/independent-launch.json)
+
+候选的完整主线和两端四岛实走正在串行回归，原始输出位于 `dist/touch-build-2026-12-04/`。
+
 ## 横屏战斗提示版交付
 
 从已走到琥珀浅滩的原生旧档进入前包 `d183c4fa`，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。新包将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)

@@ -69,7 +69,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
       $('enemy-name').textContent=name;$('enemy-hp').max=max;$('enemy-hp').value=hp;$('enemy-hp').setAttribute('aria-label',`${name}生命`);$('enemy-hp-value').textContent=`${hp} / ${max}`;
       const winding=Boolean(windup);
       $('enemy-status').dataset.danger=winding?'windup':distance<2.9?'close':'near';
-      $('enemy-hint').textContent=winding?'蓄力 · 移动闪避':`${Math.ceil(distance)} 米 · ${distance<=attackRange(state,enemy)?'面向目标 · 空格 / 攻击':distance<2.9?'近身威胁 · 靠近反击或退开':'正在靠近 · 迎战或拉开距离'}`;
+      $('enemy-hint').textContent=winding?'蓄力 · 移动闪避':`${Math.ceil(distance)} 米 · ${distance<=attackRange(state,enemy)?'面向目标 · 攻击':distance<2.9?'近身威胁 · 靠近反击或退开':'正在靠近 · 迎战或拉开距离'}`;
     }
   }
   function updateUI(){
@@ -87,9 +87,11 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     const weapon=state.inventory.sword?'sword':'axe';weaponButton.dataset.slot=weapon;weaponButton.querySelector('small').textContent=ITEMS[weapon];weaponButton.querySelector('span').textContent=weapon==='sword'?'⚔':'⚒';
     for(const button of document.querySelectorAll('[data-slot]'))button.classList.toggle('selected',button.dataset.slot===(buildType||state.selected));
     $('interact-button').hidden=!near&&!buildType;
+    $('interact-button').disabled=Boolean(buildType&&(!placement||placement.error));
+    $('cancel-build-button').hidden=!buildType;
     const names={tree:'采集木材',stone:'采集石料',berry:'采集浆果',fiber:'采集纤维',shell:'拾取贝壳',crystal:'采集晶石',npc:'交谈',campfire:'休息',tent:'休息 / 设置营地',workbench:'工作台',lighthouse:'查看灯塔',cottage:'查看小屋',ruin:'阅读石碑'};
     $('interact-label').textContent=buildType?'确认建造':near?`${names[near.type]||'交互'}${near.type==='npc'?' · '+near.name.split(' · ')[1]:''}`:'';
-    $('placement-tip').hidden=!buildType;if(buildType)$('placement-tip').textContent=placement?.error||'在前方放置 · E 确认 · Esc 取消';
+    $('placement-tip').hidden=!buildType;if(buildType)$('placement-tip').textContent=placement ? placement.error || '在前方放置' : '正在检查放置位置…';
     map($('minimap'));if(panelKind==='map'&&$('large-map'))map($('large-map'),true);
     if(state.quest!==lastQuest){audio.effect('quest');lastQuest=state.quest;const note=state.quest===6?'归航灯塔已被修复，主线完成！你可以继续自由探索。':`新的目标：${q.title}`;
       const message=$('toast'),hasMessage=!message.hidden;
@@ -113,10 +115,10 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
   function select(slot){if(paused)return;if(slot!=='food'){cancelAttack();cancelGather();}
     if(slot==='food'){const hp=state.player.hp;toast(eat(state));if(state.player.hp>hp)audio.effect('food');save();}
     else if(['campfire','tent','workbench'].includes(slot))beginBuild(slot);
-    else{if(['axe','sword'].includes(slot)&&!state.inventory[slot]){toast(`还没有${ITEMS[slot]}。按 C 查看制作配方。`);return;}state.selected=slot;buildType=null;view.setPreview(null);save();}
+    else{if(['axe','sword'].includes(slot)&&!state.inventory[slot]){toast(`还没有${ITEMS[slot]}。打开制作查看配方。`);return;}state.selected=slot;buildType=null;view.setPreview(null);save();}
     updateUI();
   }
-  function beginBuild(type){if(!affordable(state,RECIPES[type].cost)){toast('材料不足。按 C 查看制作所需材料。');return;}buildType=type;view.setPreview(type);closePanel();toast('走到合适的位置，按 E 确认建造；Esc 取消。');}
+  function beginBuild(type){if(!affordable(state,RECIPES[type].cost)){toast('材料不足。打开制作查看所需材料。');return;}buildType=type;placement=null;view.setPreview(type);closePanel();}
   function closePanel(){if(renderLost||importing)return;panel.close();panelKind='';paused=false;audio.setActive(true);void unlockAudio();keys.clear();movementHeading.end();$('world').focus({preventScroll:true});}
   function openPanel(kind){if(!started||renderLost||importing)return;cancelAttack();cancelGather();cancelEnemyAttacks(state);panelKind=kind;paused=true;clearCombatFeedback();audio.setActive(false);keys.clear();movementHeading.end();resetPointers();
     const titles={bag:'旅人的背包',craft:'制作与建造',map:'群岛地图',pause:'旅途小憩'};$('panel-title').textContent=titles[kind];const body=$('panel-body');body.replaceChildren();
@@ -166,7 +168,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     if(!renderLost){closePanel();updateUI();toast('存档已导入。');}
   });
   $('load-status').textContent='正在准备群岛…';
-  $('start-button').onclick=()=>{if(!prepared||renderLost)return;started=true;audio.setActive(true);void unlockAudio();$('start-screen').hidden=true;$('hud').hidden=false;$('world').focus();last=performance.now();updateUI();toast(state.quest?`欢迎回来。当前目标：${QUESTS[state.quest].title}`:'欢迎来到群岛。向守灯人走去，靠近后按 E 交谈。',7000);};
+  $('start-button').onclick=()=>{if(!prepared||renderLost)return;started=true;audio.setActive(true);void unlockAudio();$('start-screen').hidden=true;$('hud').hidden=false;$('world').focus();last=performance.now();updateUI();toast(state.quest?`欢迎回来。当前目标：${QUESTS[state.quest].title}`:'欢迎来到群岛。向守灯人走去，靠近后选择交谈。',7000);};
   $('map-button').onclick=()=>openPanel('map');$('minimap').onclick=()=>openPanel('map');$('pause-button').onclick=()=>openPanel('pause');$('bag-button').onclick=()=>openPanel('bag');$('craft-button').onclick=()=>openPanel('craft');$('panel-close').onclick=closePanel;
   panel.addEventListener('cancel',event=>{event.preventDefault();closePanel();});
   function strike(){
@@ -183,6 +185,8 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     combatFeedback(r.hits.length?'hit':'miss',defeated?`击败 ${defeated} 个目标`:r.hits.length?`命中 ${r.hits.length} 个目标`:'未命中 · 面向目标并靠近再攻击');
     view.sync(state);updateUI();
   }
+  function cancelBuild(){buildType=null;placement=null;view.setPreview(null);updateUI();}
+  $('cancel-build-button').onclick=cancelBuild;
   $('interact-button').onclick=action;$('attack-button').onclick=()=>{if(started&&!paused)strike();};
   for(const button of document.querySelectorAll('[data-slot]'))button.onclick=()=>select(button.dataset.slot);
   $('cancel-new').onclick=()=>newDialog.close();$('confirm-new').onclick=()=>{state=freshGame();waypoint=null;buildType=null;placement=null;view.setPreview(null);view.sync(state);newDialog.close();save();closePanel();updateUI();toast('新的旅程开始了。');};
@@ -192,7 +196,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
   function relative(x,z){return movementHeading.relative(x,z,view.yaw);}
   document.addEventListener('keydown',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;const k=event.key.toLowerCase();
-    if(k==='escape'){if(newDialog.open)return;if(buildType){buildType=null;placement=null;view.setPreview(null);updateUI();event.preventDefault();}else if(started&&!panel.open){openPanel('pause');event.preventDefault();}return;}
+    if(k==='escape'){if(newDialog.open)return;if(buildType){cancelBuild();event.preventDefault();}else if(started&&!panel.open){openPanel('pause');event.preventDefault();}return;}
     if(!started||paused)return;
     if(movement[k]){event.preventDefault();movementHeading.begin(view.yaw);if(!keys.has(k)){const [x,z]=movement[k],v=relative(x,z);movePlayer(state,world.objects,v.x,v.z,.06,event.shiftKey);}keys.add(k);return;}
     keys.add(k);if(event.repeat)return;
