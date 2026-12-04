@@ -38,11 +38,23 @@ python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-inland-packed \
 python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-inland-packed
 ```
 
-## 角色装备启动候选
+## 角色装备启动维护版
 
 用固定长度缓冲维护最近四个身体顶点，减少装备初始化时的排序和临时数组。四名实际角色的 12 组靴子与腰带网格共 2,868 个顶点，关节索引和权重字节一致。每种视口交替运行三个原版和三个候选冷启动。本机 Chrome 的装备准备中位耗时在桌面从 242.2 降到 147.1 ms，在模拟窄屏从 243.0 降到 145.7 ms。旅程按钮启用中位耗时分别为 2.49→2.43 秒和 2.48→2.34 秒。测试覆盖同一台 Mac 的单次会话样本。[交替对照及权重摘要](wardrobe-startup-2026-12-04/ab.json)
 
-候选 `dist/tidelands-m5-2026-12-04-wardrobe-startup.zip` 的 SHA-256 为 `b0dab7bf5d7ee942cf07c2239f747629b32202c93d97b1143de26119f5939af7`。221 个运行文件中仅变更装备权重模块。1280 桌面和 390、844 模拟触控视口从独立解包启动，实走、保存、刷新和游戏内导出通过。同包主线、触控和四岛实走正在串行回归，原始日志位于 `dist/coastal-startup-2026-12-04/`。[归档校验](tidelands-m5-2026-12-04-wardrobe-startup-verification.json) · [独立启动](wardrobe-startup-2026-12-04/independent-launch.json)
+维护版 `dist/tidelands-m5-2026-12-04-wardrobe-startup.zip` 的 SHA-256 为 `b0dab7bf5d7ee942cf07c2239f747629b32202c93d97b1143de26119f5939af7`。221 个运行文件中仅变更装备权重模块。1280 桌面和 390、844 模拟触控视口从独立解包启动，实走、保存、刷新和游戏内导出通过。[归档校验](tidelands-m5-2026-12-04-wardrobe-startup-verification.json) · [独立启动](wardrobe-startup-2026-12-04/independent-launch.json)
+
+桌面和模拟窄屏导入林木压缩维护版的原生林地档，完成采集、战斗与存档恢复。双声道录音各 11 秒以上，均无削波。首轮从零命令遗漏 `TIDELANDS_CAMPAIGN_PACKAGE`，因历史包清单不存在而在启动浏览器前结束。补上变量后在 `fresh-r2` 重新开始。[林地复验](wardrobe-startup-2026-12-04/forest-recheck.json)
+
+模拟 390 × 844 与 844 × 390 实测均发现，开局交谈和建造指引仍引用按键，且建造模式缺少可见的触控取消入口。两端均可点徒手退出预览，材料和建筑保持。截图与触控存档检查作为后续修订的对照。实体设备验证待续。[触控提示证据](wardrobe-startup-2026-12-04/touch-prompts.json)
+
+同一归档从空白档走完六步主线，点灯后继续探索 17.24 米。模拟双指与坏档拒绝通过。桌面和模拟窄屏分别实走四岛 602.374 和 601.540 秒，均满生命返营，刷新与游戏内全量导出一致。两轮最长帧间隔分别为 58.3 和 83.8 ms，实体设备表现尚待测。源码提交 `2c868fc` 可按下面的命令重建。首版归档保留。[主线、触控和四岛记录](wardrobe-startup-2026-12-04/journey.json)
+
+```sh
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-wardrobe-startup \
+  --stage 'M5 startup wardrobe influence transfer'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-wardrobe-startup
+```
 
 ## 横屏战斗提示版交付
 

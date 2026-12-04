@@ -1,0 +1,90 @@
+{
+  "archiveSha256": "b0dab7bf5d7ee942cf07c2239f747629b32202c93d97b1143de26119f5939af7",
+  "sourceSaveSha256": "5578dd08be35f618a7a503896008266b7dbd9a3ff243699be286e3ece71d8280",
+  "scope": "Isolated response overlay. Same runtime except touch UI and instructions. Mac Chromium touch emulation and desktop keyboard.",
+  "overlay": {
+    "index.html": "a00782de9b416a041cd951275890f6a7630c75838e9c1174554d8e816d759391",
+    "styles.css": "06770cda593df6711a0bd32a5e34a2b356c1352bd279da15d72a4728ff1b1e96",
+    "src/game.js": "16e2e4fe727ef08694e4482bf955da2fc5ee3e115a5b545c41851a5f46b26476",
+    "src/main.js": "8d021a5e7f9206cf5c7bf4506b6bc95efe6bec70c0ee1696b7f612df2f5bc702"
+  },
+  "runs": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "firstHint": "靠近人物后选择交谈 · 14 米",
+      "keyHints": 0,
+      "firstQuest": 1,
+      "cancelTarget": [
+        82,
+        44
+      ],
+      "cancelWithoutSpending": true,
+      "initialPlacementTip": "这里的树木或岩石会恢复，请换一块空地。",
+      "confirmedBuild": true,
+      "keyboardEscape": false,
+      "screenSha": "106ef70afbc5a727fa41c3dfdd5daaf26d4b81eb65b06efd12db9ed6d3f91db8"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "firstHint": "靠近人物后选择交谈 · 14 米",
+      "keyHints": 0,
+      "firstQuest": 1,
+      "cancelTarget": [
+        82,
+        44
+      ],
+      "cancelWithoutSpending": true,
+      "initialPlacementTip": "这里的树木或岩石会恢复，请换一块空地。",
+      "confirmedBuild": true,
+      "keyboardEscape": false,
+      "screenSha": "d7128e80e9f0a54bd9fd503d74e732d617762f892e33a93c71198e4cb0cddd17"
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "firstHint": "靠近人物后选择交谈 · 14 米",
+      "keyHints": 0,
+      "firstQuest": 1,
+      "cancelTarget": [
+        82,
+        44
+      ],
+      "cancelWithoutSpending": true,
+      "initialPlacementTip": "这里的树木或岩石会恢复，请换一块空地。",
+      "confirmedBuild": true,
+      "keyboardEscape": false,
+      "screenSha": "a2c6154cce98cff215844f00486beb5231c231c3c13a3423eed42de243951114"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "firstHint": "靠近人物后选择交谈 · 14 米",
+      "keyHints": 3,
+      "cancelTarget": [
+        90,
+        44
+      ],
+      "cancelWithoutSpending": true,
+      "initialPlacementTip": "这里的树木或岩石会恢复，请换一块空地。",
+      "confirmedBuild": true,
+      "keyboardEscape": true,
+      "screenSha": "34dec8a6fc2e216db866943a8449596438af8f7b62b159189e9a7d7d2f3914db"
+    }
+  ],
+  "complete": true,
+  "raw": "dist/coastal-startup-2026-12-04/touch-prompts/candidate-r4-report.json",
+  "rawSha256": "015550fb415a2e0a0023feb4d9b0099fe6f295faade219c795aa25c9d224643a",
+  "patch": "dist/coastal-startup-2026-12-04/touch-prompts/touch-repair.patch",
+  "patchSha256": "6b4cd4bfa117354e8ee09779b840b06312bf5c0bd63a56257abb8321c47b2ff5",
+  "screenshots": "dist/coastal-startup-2026-12-04/touch-prompts/candidate-r4-*.png"
+}
