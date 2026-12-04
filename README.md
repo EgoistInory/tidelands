@@ -4,6 +4,8 @@
 
 首版归档为 `dist/tidelands-v1.zip`，SHA-256 为 `c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f`。解压进入 `tidelands-local`，运行 `python3 serve.py`，用支持 WebGL 2 的浏览器打开 `http://127.0.0.1:4190`。按 `Ctrl+C` 停止。端口被占用时可用 `python3 serve.py --port 4191`，之后续玩沿用同一端口和浏览器。更换端口或浏览器前，在暂停菜单导出存档，再在新地址导入。[首版验收与重建](docs/RELEASE-AUDIT.md#首版交付)
 
+验收通过的林木压缩维护版为 `dist/tidelands-m5-2026-12-04-inland-packed.zip`，约 155 MB，比首版小 9.44%。用相同方式启动，可导入首版存档。[维护版验收与重建](docs/RELEASE-AUDIT.md#内陆林木压缩维护版)
+
 2026-11-05 镜头历史检查点为 `dist/tidelands-m5-2026-11-05-camera-orbit-r2.zip`，SHA-256 为 `79c84f319f64b6cf5b06c9597cdf002ea95ca5c069b8b64f042cd0e032bc7e65`。两个实际镜头输入的固定焦点转角从 141.10°、97.32° 降为 8.90°、7.32°。当时的普通路径仍测到 94.24° 瞬转，原始失败留存于 `docs/CAMERA-ORBIT-CHECKPOINT.md`。
 
 代码与必要证据由Git管理，`main`同步到公开仓库 [EgoistInory/tidelands](https://github.com/EgoistInory/tidelands)。用户于2026-11-02明确确认继续同步该公开仓库；提交、推送和本地交付包的边界见 `docs/GIT-WORKFLOW.md`。

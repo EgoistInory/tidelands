@@ -22,11 +22,21 @@ python3 -B tools/package_local.py --name tidelands-v1 \
 python3 -B tools/verify_local.py --name tidelands-v1
 ```
 
-## 内陆林木紧凑候选
+## 内陆林木压缩维护版
 
 内陆林木两级细节均改用 16 位归一化法线和适用的树干、树叶纹理坐标，保留原始顶点位置、索引和树枝重复纹理坐标。运行时沿用现有 glTF 加载器。近景和中景分别少传输 17.13 MB 和 13.42 MB。同镜头、同一时刻实测 1280 宽近景和 390 宽中景，主树实际可见，渲染截图对比的 RGB PSNR 分别为 73.33 和 67.94 dB。[场景对照](inland-vertex-packing-2026-12-04/inland-desktop.jpg) · [几何与渲染证据](inland-vertex-packing-2026-12-04/evidence.json)
 
-压缩候选 `dist/tidelands-m5-2026-12-04-inland-packed.zip` 为 154,823,807 字节，相对已冻结首版小 16,132,362 字节。候选 SHA-256 为 `2ae9ee439a63fd6309c0450c7c20e9054faa8d72647361129789dbc41a70d7ce`。核对 ZIP 和 221 个运行文件，三种视口从独立解包启动、移动、保存、刷新和导出通过。1280 与 390 宽在历史档中实测采集、短程战斗和存档恢复，录得立体声游戏混音。完整同包主线和四岛验收另存于本地候选证据目录。[归档校验](tidelands-m5-2026-12-04-inland-packed-verification.json) · [独立启动](inland-vertex-packing-2026-12-04/independent-launch.json) · [林地复验](inland-vertex-packing-2026-12-04/forest-recheck.json)
+维护版 `dist/tidelands-m5-2026-12-04-inland-packed.zip` 为 154,823,807 字节，比已冻结首版小 16,132,362 字节。SHA-256 为 `2ae9ee439a63fd6309c0450c7c20e9054faa8d72647361129789dbc41a70d7ce`。ZIP 和 221 个运行文件校验通过。三种视口从独立解包启动、移动、保存、刷新和导出通过。1280 与 390 宽导入首版林地存档，实测采集、短程战斗和存档恢复，录得立体声游戏混音。[归档校验](tidelands-m5-2026-12-04-inland-packed-verification.json) · [独立启动](inland-vertex-packing-2026-12-04/independent-launch.json) · [林地复验](inland-vertex-packing-2026-12-04/forest-recheck.json)
+
+同一 ZIP 从空白档完成六步主线，点灯后继续探索 16.53 米。模拟双指同时移动和转镜，损坏存档被拒绝。桌面和模拟窄屏分别实走四岛 602.143 与 602.225 秒，均满生命返营。刷新保留保存数据，游戏内导出与读档规范化后的全量状态一致。两轮最长帧间隔分别为 65.5 和 85.0 ms，均以回调外耗时为主。这两轮的帧数据用于记录当前表现，实体触控、设备听感和完整 3A 品质仍待验。[主线、触控和四岛记录](inland-vertex-packing-2026-12-04/journey.json)
+
+维护版可在运行源码 `25a155b` 的工作树重建。解压进入 `tidelands-local`，运行 `python3 serve.py`，访问 `http://127.0.0.1:4190`。
+
+```sh
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-inland-packed \
+  --stage 'M5 packed inland vertex attributes'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-inland-packed
+```
 
 ## 横屏战斗提示版交付
 
