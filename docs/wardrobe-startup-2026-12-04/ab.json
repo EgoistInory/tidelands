@@ -1,0 +1,178 @@
+{
+  "scope": "Local Chromium, alternating fresh browser contexts. The verified maintenance package serves all responses except one wardrobe module with timing and weight observers. Same before/after geometry weights for all four actors. No physical device, playback or long-run claim.",
+  "baseline": "2ae9ee439a63fd6309c0450c7c20e9054faa8d72647361129789dbc41a70d7ce",
+  "candidate": "b0dab7bf5d7ee942cf07c2239f747629b32202c93d97b1143de26119f5939af7",
+  "file": "src/authored-wardrobe.js",
+  "baselineSource": "cc389eae641342df247e655abbac97e846e5b7583bbbfd25090e5291b8da9ddc",
+  "candidateSource": "7f6d4a21fc3b3d9b536025a16be69789102fbe953a1205e2a48814ab35cf151b",
+  "changedRuntimeFiles": [
+    "src/authored-wardrobe.js"
+  ],
+  "hashFormat": "UInt16 joint indices in order, then Float32 skin weights, both little endian",
+  "signatures": [
+    {
+      "pointCount": 7281,
+      "vertices": 174,
+      "sha256": "03356cfb8c8b243c78092217bb860d53c5104a5014f859a7f47bded9405f2957"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 174,
+      "sha256": "ca12a5598c1955be65268d0aa2869be2f6cad41697df2a3c3d927febb4e57bd3"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 369,
+      "sha256": "34deb5f7e8ad1d8583c04f802bc1889bc45691472e915e1a582a1e3060510a3d"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 174,
+      "sha256": "03356cfb8c8b243c78092217bb860d53c5104a5014f859a7f47bded9405f2957"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 174,
+      "sha256": "ca12a5598c1955be65268d0aa2869be2f6cad41697df2a3c3d927febb4e57bd3"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 369,
+      "sha256": "34deb5f7e8ad1d8583c04f802bc1889bc45691472e915e1a582a1e3060510a3d"
+    },
+    {
+      "pointCount": 7376,
+      "vertices": 174,
+      "sha256": "464489b6c5b60fb6a43aae5906c76b6f045217f7a6d5d80c8a9298af8140db83"
+    },
+    {
+      "pointCount": 7376,
+      "vertices": 174,
+      "sha256": "39eea0021d5a3b560d89341667e022f4ed3dc1287ec9e8e5d0b20a103c98b86d"
+    },
+    {
+      "pointCount": 7376,
+      "vertices": 369,
+      "sha256": "edd936679c1ebb09d2fdb2fba581ac0c90d6d706eed3c327a487c6d434405fb0"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 174,
+      "sha256": "03356cfb8c8b243c78092217bb860d53c5104a5014f859a7f47bded9405f2957"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 174,
+      "sha256": "ca12a5598c1955be65268d0aa2869be2f6cad41697df2a3c3d927febb4e57bd3"
+    },
+    {
+      "pointCount": 7281,
+      "vertices": 369,
+      "sha256": "34deb5f7e8ad1d8583c04f802bc1889bc45691472e915e1a582a1e3060510a3d"
+    }
+  ],
+  "raw": "dist/coastal-startup-2026-12-04/skin-ab.json",
+  "rawSha256": "3eef0439d8b764cddac0e3290c038cc64da120c746760405075ca94f7bf9cbc7",
+  "sampleSource": "dist/coastal-startup-2026-12-04/measure-skin.mjs",
+  "sampleSourceSha256": "69700e5a87c8e96c4f933ebadd4f50b657c4de4ddf2c8c6958615566d2d050cf",
+  "runs": [
+    {
+      "width": 1280,
+      "variant": "baseline",
+      "travelReadyMs": 2765.4,
+      "transferMs": 242.2
+    },
+    {
+      "width": 1280,
+      "variant": "candidate",
+      "travelReadyMs": 2440.6,
+      "transferMs": 147.1
+    },
+    {
+      "width": 390,
+      "variant": "candidate",
+      "travelReadyMs": 2343.3,
+      "transferMs": 143.7
+    },
+    {
+      "width": 390,
+      "variant": "baseline",
+      "travelReadyMs": 2484.5,
+      "transferMs": 243.0
+    },
+    {
+      "width": 1280,
+      "variant": "candidate",
+      "travelReadyMs": 2400.6,
+      "transferMs": 144.9
+    },
+    {
+      "width": 1280,
+      "variant": "baseline",
+      "travelReadyMs": 2476.6,
+      "transferMs": 244.3
+    },
+    {
+      "width": 390,
+      "variant": "baseline",
+      "travelReadyMs": 2492.2,
+      "transferMs": 245.4
+    },
+    {
+      "width": 390,
+      "variant": "candidate",
+      "travelReadyMs": 2341.6,
+      "transferMs": 145.7
+    },
+    {
+      "width": 1280,
+      "variant": "baseline",
+      "travelReadyMs": 2494.5,
+      "transferMs": 215.2
+    },
+    {
+      "width": 1280,
+      "variant": "candidate",
+      "travelReadyMs": 2427.4,
+      "transferMs": 176.2
+    },
+    {
+      "width": 390,
+      "variant": "candidate",
+      "travelReadyMs": 2428.5,
+      "transferMs": 148.4
+    },
+    {
+      "width": 390,
+      "variant": "baseline",
+      "travelReadyMs": 2411,
+      "transferMs": 208.6
+    }
+  ],
+  "medians": [
+    {
+      "width": 1280,
+      "variant": "baseline",
+      "travelReadyMs": 2494.5,
+      "transferMs": 242.2
+    },
+    {
+      "width": 1280,
+      "variant": "candidate",
+      "travelReadyMs": 2427.4,
+      "transferMs": 147.1
+    },
+    {
+      "width": 390,
+      "variant": "baseline",
+      "travelReadyMs": 2484.5,
+      "transferMs": 243.0
+    },
+    {
+      "width": 390,
+      "variant": "candidate",
+      "travelReadyMs": 2343.3,
+      "transferMs": 145.7
+    }
+  ]
+}

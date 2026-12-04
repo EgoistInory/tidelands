@@ -38,6 +38,12 @@ python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-inland-packed \
 python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-inland-packed
 ```
 
+## 角色装备启动候选
+
+用固定长度缓冲维护最近四个身体顶点，减少装备初始化时的排序和临时数组。四名实际角色的 12 组靴子与腰带网格共 2,868 个顶点，关节索引和权重字节一致。每种视口交替运行三个原版和三个候选冷启动。本机 Chrome 的装备准备中位耗时在桌面从 242.2 降到 147.1 ms，在模拟窄屏从 243.0 降到 145.7 ms。旅程按钮启用中位耗时分别为 2.49→2.43 秒和 2.48→2.34 秒。测试覆盖同一台 Mac 的单次会话样本。[交替对照及权重摘要](wardrobe-startup-2026-12-04/ab.json)
+
+候选 `dist/tidelands-m5-2026-12-04-wardrobe-startup.zip` 的 SHA-256 为 `b0dab7bf5d7ee942cf07c2239f747629b32202c93d97b1143de26119f5939af7`。221 个运行文件中仅变更装备权重模块。1280 桌面和 390、844 模拟触控视口从独立解包启动，实走、保存、刷新和游戏内导出通过。同包主线、触控和四岛实走正在串行回归，原始日志位于 `dist/coastal-startup-2026-12-04/`。[归档校验](tidelands-m5-2026-12-04-wardrobe-startup-verification.json) · [独立启动](wardrobe-startup-2026-12-04/independent-launch.json)
+
 ## 横屏战斗提示版交付
 
 从已走到琥珀浅滩的原生旧档进入前包 `d183c4fa`，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。新包将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)

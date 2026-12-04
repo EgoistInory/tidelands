@@ -21,13 +21,34 @@ function headOrHandWeight(geometry,skeleton,index){
 function transferSkin(geometry,body){
   const points=body.geometry.attributes.position,sourceJ=body.geometry.attributes.skinIndex,sourceW=body.geometry.attributes.skinWeight;
   const positions=geometry.attributes.position,joints=[],weights=[];
-  for(let i=0;i<positions.count;i++){
-    const candidates=[];vector.fromBufferAttribute(positions,i);
-    for(let j=0;j<points.count;j++){
-      const distance=(vector.x-points.getX(j))**2+(vector.y-points.getY(j))**2+(vector.z-points.getZ(j))**2;
-      if(candidates.length<4||distance<candidates.at(-1)[0]){candidates.push([distance,j]);candidates.sort((a,b)=>a[0]-b[0]);if(candidates.length>4)candidates.pop();}
+  const neighborCount = Math.min(4, points.count);
+  const distances = new Float64Array(neighborCount);
+  const indices = new Uint32Array(neighborCount);
+  for (let i = 0; i < positions.count; i++) {
+    distances.fill(Infinity);
+    vector.fromBufferAttribute(positions, i);
+    for (let j = 0; j < points.count; j++) {
+      const distance = (vector.x-points.getX(j))**2 + (vector.y-points.getY(j))**2 + (vector.z-points.getZ(j))**2;
+      let rank = neighborCount - 1;
+      if (distance >= distances[rank]) continue;
+      while (rank > 0 && distance < distances[rank-1]) {
+        distances[rank] = distances[rank-1];
+        indices[rank] = indices[rank-1];
+        rank--;
+      }
+      distances[rank] = distance;
+      indices[rank] = j;
     }
-    const totals=new Map();for(const [distance,j]of candidates)for(let k=0;k<4;k++){const bone=sourceJ.array[j*4+k],weight=sourceW.array[j*4+k]/Math.max(distance,.00001);totals.set(bone,(totals.get(bone)??0)+weight);}
+    const totals = new Map();
+    for (let rank = 0; rank < neighborCount; rank++) {
+      const base = indices[rank]*4;
+      const distance = Math.max(distances[rank], .00001);
+      for (let k = 0; k < 4; k++) {
+        const bone = sourceJ.array[base+k];
+        const weight = sourceW.array[base+k] / distance;
+        totals.set(bone, (totals.get(bone) ?? 0) + weight);
+      }
+    }
     const best=[...totals].sort((a,b)=>b[1]-a[1]).slice(0,4),total=best.reduce((sum,row)=>sum+row[1],0);
     while(best.length<4)best.push([0,0]);for(const [bone,weight]of best){joints.push(bone);weights.push(weight/total);}
   }
