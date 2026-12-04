@@ -92,9 +92,21 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-title-save
 
 同包新档通关、结局探索、模拟双指和两端四岛实走通过。双灯包的桌面长跑 GPU P95 为 18.81 ms，存档保护维护版的记录为 17.56 ms。桌面最长帧间隔 219.9 ms，其中 219.0 ms 在前帧绘制，另有 43 个超过 50 ms 的间隔主要耗在回调外。继续采用存档保护维护版，并将新的聚落照明放入复用已有场景光源的候选。[双灯包长跑证据](settlement-night-2026-12-04/journey.json)
 
-共用光源候选保留程序化灯具和窗光。门廊复用已有场景光源，靠近玩家营火时优先照亮营火，灯塔仍使用独立光源。带营火的定镜验证通过。45 次同镜头 GPU 采样中，桌面修船院 P95 从 13.22 降到 12.37 ms，林缘从 14.18 降到 13.17 ms。模拟窄屏分别降到 6.20 与 8.01 ms。两个固定镜头样本仍须结合长跑判断。[共用光源画面](settlement-light-budget-2026-12-04/comparison.jpg) · [计时和营火优先证据](settlement-light-budget-2026-12-04/study.json)
+## 夜间聚落维护版
 
-新候选 `dist/tidelands-m5-2026-12-04-settlement-light-budget.zip` 的 SHA-256 为 `18b4eb5f79c979a586969e4d24feae245b16004c25aa59f1bc716dba831e4edf`。真实旧档在桌面和模拟窄屏走完门廊、草坡与修船院往返，保存、刷新、导出与坏档拒绝通过。独立解包三种视口启动、484 项游戏测试和 7 项打包测试通过。从空白档与四岛长跑继续串行复验。[归档校验](tidelands-m5-2026-12-04-settlement-light-budget-verification.json) · [定向实玩](settlement-light-budget-2026-12-04/yard-route.json) · [独立启动](settlement-light-budget-2026-12-04/independent-launch.json)
+共用光源版保留程序化灯具和窗光。门廊复用已有场景光源，靠近玩家营火时优先照亮营火，灯塔仍使用独立光源。带营火的定镜验证通过。45 次同镜头 GPU 采样中，桌面修船院 P95 从 13.22 降到 12.37 ms，林缘从 14.18 降到 13.17 ms。模拟窄屏分别降到 6.20 与 8.01 ms。[共用光源画面](settlement-light-budget-2026-12-04/comparison.jpg) · [计时和营火优先证据](settlement-light-budget-2026-12-04/study.json)
+
+维护版 `dist/tidelands-m5-2026-12-04-settlement-light-budget.zip` 的 SHA-256 为 `18b4eb5f79c979a586969e4d24feae245b16004c25aa59f1bc716dba831e4edf`。真实旧档在桌面和模拟窄屏走完门廊、草坡与修船院往返，保存、刷新、导出与坏档拒绝通过。独立解包三种视口启动、484 项游戏测试和 7 项打包测试通过。[归档校验](tidelands-m5-2026-12-04-settlement-light-budget-verification.json) · [定向实玩](settlement-light-budget-2026-12-04/yard-route.json) · [独立启动](settlement-light-budget-2026-12-04/independent-launch.json)
+
+同包从空白档完成六步主线，点灯后继续探索 16.48 米，模拟双指及损坏档拒绝通过。桌面和模拟窄屏四岛实走分别为 601.675 和 601.527 秒，两端满生命返营，刷新与游戏内全量导出一致。桌面和模拟窄屏长跑 GPU P95 分别为 17.35、12.78 ms，最长帧间隔分别为 76.8、101.4 ms。实体触控、设备听感与完整品质继续验收。[长跑与存档记录](settlement-light-budget-2026-12-04/journey.json)
+
+可从运行源码提交 `fceafe4` 重建。
+
+```sh
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-settlement-light-budget \
+  --stage 'M5 settlement lighting uses one point light'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-settlement-light-budget
+```
 
 ## 横屏战斗提示版交付
 
