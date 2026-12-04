@@ -255,7 +255,7 @@ export class WorldView{
       }
     }
     this.islanders=[];
-    for(const o of LANDMARKS){const g=landmarkModel(o,this.rockSurface);if(o.type!=='npc'){this.cameraForegroundRoots??=[];this.cameraForegroundRoots.push(g);}g.position.set(o.x,terrain(o.x,o.z),o.z);if(o.type==='ruin')this.cameraObstacles.push({object:o,boxes:g.userData.cameraBoxes.map(box=>box.clone().translate(g.position))});if(o.type==='npc'){animateCharacter(g,{x:o.x,z:o.z,yaw:0,time:0,attackAt:-100,selected:'hand'},0,terrain);this.islanders.push({object:o,model:g});}this.scene.add(g);if(o.type==='lighthouse')this.lighthouse=g;}
+    for(const o of LANDMARKS){const g=landmarkModel(o,this.rockSurface);if(o.type!=='npc'){this.cameraForegroundRoots??=[];this.cameraForegroundRoots.push(g);}g.position.set(o.x,terrain(o.x,o.z),o.z);if(o.type==='ruin')this.cameraObstacles.push({object:o,boxes:g.userData.cameraBoxes.map(box=>box.clone().translate(g.position))});if(o.type==='npc'){animateCharacter(g,{x:o.x,z:o.z,yaw:0,time:0,attackAt:-100,selected:'hand'},0,terrain);this.islanders.push({object:o,model:g});}this.scene.add(g);if(o.type==='lighthouse')this.lighthouse=g;if(o.type==='cottage')this.cottage=g;}
     const random=randomGenerator(4321);
     this.meadow=[...createMeadow(random,this.world.objects,this.groundHeight,{settlement:true,highland:true,shoal:true}),...createShoreStones({highland:true,rockSurface:this.rockSurface})];this.scene.add(...this.meadow);
     this.highlandWaymarks=createHighlandWaymarks(this.groundHeight,this.rockSurface);
@@ -364,6 +364,17 @@ export class WorldView{
     let fire=null,fireDistance=30;
     for(const b of state.buildings)if(b.type==='campfire'){const model=this.buildings.get(b.id);if(model)updateCampfire(model,state.time);const distance=Math.hypot(b.x-p.x,b.z-p.z);if(distance<fireDistance){fire=b;fireDistance=distance;}}
     const night=1-THREE.MathUtils.smoothstep(dayCycle(state.time).daylight,.04,.28);
+    if(this.cottage){
+      const {lantern,windowGlass}=this.cottage.userData;
+      windowGlass.emissiveIntensity=.38*night;
+      lantern.glass.emissiveIntensity=2.2*night;
+      lantern.light.intensity=24*night;
+    }
+    if(this.fishingYard?.lantern){
+      const {lantern}=this.fishingYard;
+      lantern.glass.emissiveIntensity=1.65*night;
+      lantern.light.intensity=14*night;
+    }
     this.fireLight.distance=18+5*night;
     this.fireLight.intensity=fire?(20+7*night+Math.sin(state.time*9)*2+Math.sin(state.time*17))*(1-Math.min(1,Math.max(0,fireDistance-18)/12)):0;
     if(fire)this.fireLight.position.set(fire.x,terrain(fire.x,fire.z)+1.8,fire.z);

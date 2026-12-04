@@ -66,10 +66,29 @@ export function cottageRoof(){
   return roof;
 }
 
+// The lamps are attached to existing structures and never participate in collisions.
+export function addSettlementLantern(parent,x,y,z,{color=0xffbc78,reach=16}={}){
+  const lantern=new THREE.Group();lantern.position.set(x,y,z);
+  const frame=new THREE.MeshStandardMaterial({color:0x312e29,metalness:.3,roughness:.63});
+  const glass=new THREE.MeshStandardMaterial({color:0xd8ad6e,roughness:.52,emissive:color,emissiveIntensity:0});
+  function part(width,height,depth,dx,dy,dz,material){
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
+    mesh.position.set(dx,dy,dz);lantern.add(mesh);
+  }
+  part(.32,.39,.32,0,0,0,glass);
+  part(.41,.08,.41,0,.235,0,frame);part(.37,.07,.37,0,-.235,0,frame);
+  for(const dx of [-.15,.15])for(const dz of [-.15,.15])part(.025,.42,.025,dx,0,dz,frame);
+  part(.05,.24,.05,0,.38,0,frame);
+  mergeStaticParts(lantern);parent.add(lantern);
+  const light=new THREE.PointLight(color,0,reach,2);
+  light.position.set(0,-.1,.31);lantern.add(light);
+  return {glass,light};
+}
+
 export function createCottage(anchor){
   const group=new THREE.Group(),{wood,plaster,masonry}=cottageSurfaces();
   const timber=wood.clone();timber.color.set(0xc6c2ae);
-  const glass=new THREE.MeshStandardMaterial({color:0x31474a,roughness:.38});
+  const glass=new THREE.MeshStandardMaterial({color:0x31474a,roughness:.38,emissive:0xffb96f,emissiveIntensity:0});
   const brass=new THREE.MeshStandardMaterial({color:0xb9a46c,roughness:.55});
   function box(width,height,depth,x,y,z,material){
     const geometry=new THREE.BoxGeometry(width,height,depth);
@@ -119,6 +138,8 @@ export function createCottage(anchor){
   box(.85,2.7,.85,2.3,7.1,-.9,masonry);
   box(1.05,.18,1.05,2.3,8.48,-.9,masonry);
   group.add(cottageRoof());
+  group.userData.lantern=addSettlementLantern(group,1.22,3.32,3.23);
+  group.userData.windowGlass=glass;
   mergeStaticParts(group);
   return group;
 }

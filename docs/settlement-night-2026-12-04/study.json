@@ -1,0 +1,57 @@
+{
+  "scope": "Isolated same-position and same-clock HDR comparison. Production meshes, assets and shaders, with three local modules substituted for the candidate. No saved data. GPU queries cover the full fixed-camera scene draw.",
+  "baselineArchiveSha256": "b4c8046cfd27e96a024a80de5e19001b4f628e48d4f332919046c25a68b23c83",
+  "candidateArchiveSha256": "30c9a9cf9f05bacd95ed5c02d98fc7b04f72625c20a9c9be81a98843b8a69254",
+  "candidateFiles": {
+    "src/cottage-surfaces.js": "6b6815fc6a80d022d1610f16077ebe78dd904885b527c9e20c937b8967bd6bba",
+    "src/fishing-yard.js": "c97c497dc47e6d1e73fe71e4b2b7ad3e80bf9cb0cff720acdb5ffebe8e625ac4",
+    "src/scene.js": "81a325e4757f9269941d18281c2b2c78a68f849fe0b3eb48af7643def2dadaed"
+  },
+  "views": [
+    390,
+    1280
+  ],
+  "nightScenes": [
+    "door",
+    "yard",
+    "departure",
+    "forest edge"
+  ],
+  "dayLightIntensitiesZero": true,
+  "fullFrameGpuP95": [
+    {
+      "width": 1280,
+      "variant": "before",
+      "samples": 45,
+      "p95Ms": 12.3591
+    },
+    {
+      "width": 1280,
+      "variant": "after",
+      "samples": 45,
+      "p95Ms": 13.3076
+    },
+    {
+      "width": 390,
+      "variant": "after",
+      "samples": 45,
+      "p95Ms": 6.5004
+    },
+    {
+      "width": 390,
+      "variant": "before",
+      "samples": 45,
+      "p95Ms": 6.2792
+    }
+  ],
+  "desktopRgbPsnrDb": {
+    "door-night": 21.084518,
+    "yard-night": 23.349673,
+    "departure-night": 33.13471,
+    "forest-edge-night": "identical frame",
+    "door-day": 38.024299
+  },
+  "raw": "dist/settlement-night-2026-12-04/study.json",
+  "rawSha256": "153762708b906ab01f12c2b87da8282219088d416f5c445599f616c9723292f8",
+  "comparisonSha256": "5deffb013d97eba307ae12157c18b1d19bf4d56ede3162c15b0d087f4bb18515"
+}

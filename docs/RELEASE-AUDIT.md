@@ -84,6 +84,12 @@ python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-title-save \
 python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-title-save
 ```
 
+## 夜间聚落候选
+
+夜间用小屋窗光和两盏附在原有结构上的程序化灯具标出门廊、踏步和修船院。灯光随日照消退，林缘保留当地环境光。桌面同镜头林缘帧逐像素一致，白昼三路发光强度均为零。修船院固定画面的 45 次完整 GPU 计时中，桌面 P95 从 12.36 增至 13.31 ms，模拟窄屏从 6.28 增至 6.50 ms。此处为同镜头对照，续测跨岛运行中的开销。[聚落画面对照，左为原版](settlement-night-2026-12-04/comparison.jpg) · [画面与计时数据](settlement-night-2026-12-04/study.json)
+
+候选 `dist/tidelands-m5-2026-12-04-settlement-night.zip` 的 SHA-256 为 `30c9a9cf9f05bacd95ed5c02d98fc7b04f72625c20a9c9be81a98843b8a69254`。桌面和模拟窄屏导入同一实际夜间档，走过门廊、草坡、修船院再返回。两端通过保存、刷新、游戏内导出及坏档拒绝。独立解包三种视口启动通过，484 项游戏测试和 7 项打包测试通过。主线、模拟双指和四岛长程回归正在串行采集。[定向实玩](settlement-night-2026-12-04/yard-route.json) · [独立启动](settlement-night-2026-12-04/independent-launch.json) · [归档校验](tidelands-m5-2026-12-04-settlement-night-verification.json)
+
 ## 横屏战斗提示版交付
 
 从已走到琥珀浅滩的原生旧档进入前包 `d183c4fa`，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。新包将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)

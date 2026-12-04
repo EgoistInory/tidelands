@@ -1,6 +1,6 @@
 // Fixed repair yard; numerical contact/camera envelopes come from the shared layout plan.
 import * as T from '../vendor/three.module.min.js';
-import {cottageSurfaces} from './cottage-surfaces.js';
+import {addSettlementLantern,cottageSurfaces} from './cottage-surfaces.js';
 import {mergeStaticParts} from './merge-parts.js';
 import {terrain} from './world.js';
 import {fishingYardLayout} from './fishing-yard-layout.js';
@@ -57,6 +57,6 @@ export function createFishingYard(anchor={x:-33,z:77},heightAt=terrain){
  }
  root.updateMatrixWorld(true);
  const boxes=solids.map(m=>new T.Box3().setFromObject(m).expandByScalar(.035));
- mergeStaticParts(root);root.updateMatrixWorld(true);let released=false;
- return {root,posts,boxes,anchor:{...anchor,y:base},release(){if(released)return;released=true;for(const g of new Set(root.children.filter(m=>m.isMesh).map(m=>m.geometry)))g.dispose();for(const m of materials)m.dispose();netMap.dispose();paintMap.dispose();root.clear();}};
+ mergeStaticParts(root);const lantern=addSettlementLantern(root,3.14,beam-.5,netZ+.35,{color:0xffa762,reach:12});root.updateMatrixWorld(true);let released=false;
+ return {root,posts,boxes,lantern,anchor:{...anchor,y:base},release(){if(released)return;released=true;for(const g of new Set(root.children.filter(m=>m.isMesh).map(m=>m.geometry)))g.dispose();for(const m of materials)m.dispose();const lamp=root.children.find(child=>child.children.includes(lantern.light));if(lamp){const lampMaterials=new Set();lamp.traverse(child=>{if(child.isMesh){child.geometry.dispose();lampMaterials.add(child.material);}});for(const m of lampMaterials)m.dispose();}netMap.dispose();paintMap.dispose();root.clear();}};
 }
