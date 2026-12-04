@@ -1,0 +1,40 @@
+{
+  "scope": "Native Chromium and a historical normal save. Audio and the impact pool are observed without altering the game state. Canvas and stereo game buses are muxed into one WebM. Event wall times are measured in the game callback; they do not establish hardware output latency. Short capture through collection and the encounter, followed by a normal save and restore at the encounter site.",
+  "archiveSha256": "2ae9ee439a63fd6309c0450c7c20e9054faa8d72647361129789dbc41a70d7ce",
+  "saveSha256": "a572f82dd3292e7986d839699b768b639e9e6dd15383bd7abfbf2b57cf2246d0",
+  "complete": true,
+  "rows": [
+    {
+      "width": 1280,
+      "restored": true,
+      "glError": 0,
+      "phases": [
+        "00-start",
+        "01-gather",
+        "02-encounter"
+      ],
+      "recording": {
+        "seconds": 11.82,
+        "channels": 2,
+        "clipped": 0,
+        "sha256": "d101eca27332dd212bfbb53d2d84d3045a142633af2811f215ad5a0e0a1da485"
+      }
+    },
+    {
+      "width": 390,
+      "restored": true,
+      "glError": 0,
+      "phases": [
+        "00-start",
+        "01-gather",
+        "02-encounter"
+      ],
+      "recording": {
+        "seconds": 12,
+        "channels": 2,
+        "clipped": 0,
+        "sha256": "c860d0e414d546cc9b8d26292997618a9abb62d86a646b49d7a42db5e744f641"
+      }
+    }
+  ]
+}

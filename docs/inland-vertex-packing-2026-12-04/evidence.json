@@ -1,0 +1,255 @@
+{
+  "results": [
+    {
+      "level": "near",
+      "beforeBytes": 97452456,
+      "packedBytes": 80320728,
+      "deflateBefore": 53962125,
+      "deflatePacked": 44845947,
+      "inputSha256": "14f9f9680b412decaa9022238ad768b006df4d60629d3fdcb2a9e2d041907af2",
+      "candidateSha256": "6c68c9f77df28b4af5d419fbd8cc60dfbfee25e2312e5286efbabdaa5dd737e1",
+      "fields": [
+        {
+          "accessor": 1,
+          "kind": "normal",
+          "packed": true,
+          "components": 916344,
+          "maximumError": 1.5259247461818504e-05
+        },
+        {
+          "accessor": 2,
+          "kind": "uv",
+          "packed": false,
+          "components": 610896,
+          "maximumError": 0
+        },
+        {
+          "accessor": 5,
+          "kind": "normal",
+          "packed": true,
+          "components": 29514,
+          "maximumError": 1.5258493467673606e-05
+        },
+        {
+          "accessor": 6,
+          "kind": "uv",
+          "packed": true,
+          "components": 19676,
+          "maximumError": 7.628712399787574e-06
+        },
+        {
+          "accessor": 9,
+          "kind": "normal",
+          "packed": true,
+          "components": 5936712,
+          "maximumError": 1.5259247461818504e-05
+        },
+        {
+          "accessor": 10,
+          "kind": "uv",
+          "packed": true,
+          "components": 3957808,
+          "maximumError": 7.6048168808906524e-06
+        }
+      ]
+    },
+    {
+      "level": "mid",
+      "beforeBytes": 76874756,
+      "packedBytes": 63456028,
+      "deflateBefore": 42924066,
+      "deflatePacked": 35754395,
+      "inputSha256": "7a37ae2c863daf766ea28b2eb55df32e487d426d9286d63b268f73fcdcae74a0",
+      "candidateSha256": "fa943825e5f6cb1d247051d67046f06b1dce3db5eb3a3bee0811863a0cc6d743",
+      "fields": [
+        {
+          "accessor": 1,
+          "kind": "normal",
+          "packed": true,
+          "components": 904728,
+          "maximumError": 1.5259247461818504e-05
+        },
+        {
+          "accessor": 2,
+          "kind": "uv",
+          "packed": false,
+          "components": 603152,
+          "maximumError": 0
+        },
+        {
+          "accessor": 5,
+          "kind": "normal",
+          "packed": true,
+          "components": 12666,
+          "maximumError": 1.525230598642402e-05
+        },
+        {
+          "accessor": 6,
+          "kind": "uv",
+          "packed": true,
+          "components": 8444,
+          "maximumError": 7.628467742049061e-06
+        },
+        {
+          "accessor": 9,
+          "kind": "normal",
+          "packed": true,
+          "components": 4566993,
+          "maximumError": 1.5259247461818504e-05
+        },
+        {
+          "accessor": 10,
+          "kind": "uv",
+          "packed": true,
+          "components": 3044662,
+          "maximumError": 7.6048168808906524e-06
+        }
+      ]
+    }
+  ],
+  "visual": {
+    "rows": [
+      {
+        "width": 1280,
+        "variant": "before",
+        "modelBytes": [
+          97452456
+        ],
+        "image": "1280-before.png",
+        "sha256": "92eb17a77e8aa6a3255a47612268fd32891a216047a135790d7a822dda8397fc",
+        "id": "resource-1765",
+        "metrics": [
+          {
+            "name": "jacaranda_tree_branches",
+            "indices": 731628,
+            "vertices": 305448,
+            "normalType": "Float32Array",
+            "uvType": "Float32Array"
+          },
+          {
+            "name": "jacaranda_tree_trunk",
+            "indices": 51774,
+            "vertices": 9838,
+            "normalType": "Float32Array",
+            "uvType": "Float32Array"
+          },
+          {
+            "name": "jacaranda_tree_leaves",
+            "indices": 5226192,
+            "vertices": 1978904,
+            "normalType": "Float32Array",
+            "uvType": "Float32Array"
+          }
+        ]
+      },
+      {
+        "width": 1280,
+        "variant": "packed",
+        "modelBytes": [
+          80320728
+        ],
+        "image": "1280-packed.png",
+        "sha256": "4964360c69091a3556966eb180c78427c6281dbfb1a4fc3c4928ecd2738fea7f",
+        "id": "resource-1765",
+        "metrics": [
+          {
+            "name": "jacaranda_tree_branches",
+            "indices": 731628,
+            "vertices": 305448,
+            "normalType": "Int16Array",
+            "uvType": "Float32Array"
+          },
+          {
+            "name": "jacaranda_tree_trunk",
+            "indices": 51774,
+            "vertices": 9838,
+            "normalType": "Int16Array",
+            "uvType": "Uint16Array"
+          },
+          {
+            "name": "jacaranda_tree_leaves",
+            "indices": 5226192,
+            "vertices": 1978904,
+            "normalType": "Int16Array",
+            "uvType": "Uint16Array"
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "variant": "before",
+        "modelBytes": [
+          76874756
+        ],
+        "image": "390-before.png",
+        "sha256": "d9446c43660d7a90ee5096f0da2e5ac103afcda3315496586b55308412a04866",
+        "id": "resource-1765",
+        "metrics": [
+          {
+            "name": "jacaranda_tree_branches",
+            "indices": 716478,
+            "vertices": 301576,
+            "normalType": "Float32Array",
+            "uvType": "Float32Array"
+          },
+          {
+            "name": "jacaranda_tree_trunk",
+            "indices": 20706,
+            "vertices": 4222,
+            "normalType": "Float32Array",
+            "uvType": "Float32Array"
+          },
+          {
+            "name": "jacaranda_tree_leaves",
+            "indices": 3856473,
+            "vertices": 1522331,
+            "normalType": "Float32Array",
+            "uvType": "Float32Array"
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "variant": "packed",
+        "modelBytes": [
+          63456028
+        ],
+        "image": "390-packed.png",
+        "sha256": "1303d40026b0dc17ad3739cd48159b3a320312f95aaac653002f3596b756fd23",
+        "id": "resource-1765",
+        "metrics": [
+          {
+            "name": "jacaranda_tree_branches",
+            "indices": 716478,
+            "vertices": 301576,
+            "normalType": "Int16Array",
+            "uvType": "Float32Array"
+          },
+          {
+            "name": "jacaranda_tree_trunk",
+            "indices": 20706,
+            "vertices": 4222,
+            "normalType": "Int16Array",
+            "uvType": "Uint16Array"
+          },
+          {
+            "name": "jacaranda_tree_leaves",
+            "indices": 3856473,
+            "vertices": 1522331,
+            "normalType": "Int16Array",
+            "uvType": "Uint16Array"
+          }
+        ]
+      }
+    ],
+    "raw": "dist/inland-vertex-packing-2026-12-04/visual/report.json",
+    "rawSha256": "60a757d86d21d0f250ef1869d12620d5fb8009bdca36ee8efa61e9ac85145eab",
+    "psnrDb": {
+      "1280": 73.325496,
+      "390": 67.943751
+    }
+  },
+  "positionsAndIndicesByteExact": true,
+  "archiveSha256": "c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f",
+  "scope": "Fixed-camera near-tree scene tested with the v1 application and only model responses substituted. No new native release, sustained rendering or real-phone claim. Startup observations were single runs."
+}

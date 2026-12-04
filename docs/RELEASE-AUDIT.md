@@ -22,6 +22,12 @@ python3 -B tools/package_local.py --name tidelands-v1 \
 python3 -B tools/verify_local.py --name tidelands-v1
 ```
 
+## 内陆林木紧凑候选
+
+内陆林木两级细节均改用 16 位归一化法线和适用的树干、树叶纹理坐标，保留原始顶点位置、索引和树枝重复纹理坐标。运行时沿用现有 glTF 加载器。近景和中景分别少传输 17.13 MB 和 13.42 MB。同镜头、同一时刻实测 1280 宽近景和 390 宽中景，主树实际可见，渲染截图对比的 RGB PSNR 分别为 73.33 和 67.94 dB。[场景对照](inland-vertex-packing-2026-12-04/inland-desktop.jpg) · [几何与渲染证据](inland-vertex-packing-2026-12-04/evidence.json)
+
+压缩候选 `dist/tidelands-m5-2026-12-04-inland-packed.zip` 为 154,823,807 字节，相对已冻结首版小 16,132,362 字节。候选 SHA-256 为 `2ae9ee439a63fd6309c0450c7c20e9054faa8d72647361129789dbc41a70d7ce`。核对 ZIP 和 221 个运行文件，三种视口从独立解包启动、移动、保存、刷新和导出通过。1280 与 390 宽在历史档中实测采集、短程战斗和存档恢复，录得立体声游戏混音。完整同包主线和四岛验收另存于本地候选证据目录。[归档校验](tidelands-m5-2026-12-04-inland-packed-verification.json) · [独立启动](inland-vertex-packing-2026-12-04/independent-launch.json) · [林地复验](inland-vertex-packing-2026-12-04/forest-recheck.json)
+
 ## 横屏战斗提示版交付
 
 从已走到琥珀浅滩的原生旧档进入前包 `d183c4fa`，野猪和潮蟹同时靠近。844 × 390 横屏使用了桌面的居中受击提示，有 58 个受击取样盖住旅人的头部或上身投影。新包将横屏战斗提示移到快捷栏上方。相同旧档在 844 × 390 与 568 × 320 的实战中分别记录 201 和 197 个受击取样，遮挡均为 0。两端都以模拟触控攻击，击败数 3→4；蓄力弧与敌人栏一致，摇杆、攻击、暂停、地图按钮中心可命中。保存、刷新与游戏内完整导出通过。[844 横屏前后对照](landscape-feedback-2026-12-04/landscape-844.jpg) · [568 窄横屏](landscape-feedback-2026-12-04/landscape-568.jpg) · [逐帧验收摘要](landscape-feedback-2026-12-04/mixed-encounter.json)
