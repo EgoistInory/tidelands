@@ -67,7 +67,7 @@ export function cottageRoof(){
 }
 
 // The lamps are attached to existing structures and never participate in collisions.
-export function addSettlementLantern(parent,x,y,z,{color=0xffbc78,reach=16}={}){
+export function addSettlementLantern(parent,x,y,z,color=0xffbc78){
   const lantern=new THREE.Group();lantern.position.set(x,y,z);
   const frame=new THREE.MeshStandardMaterial({color:0x312e29,metalness:.3,roughness:.63});
   const glass=new THREE.MeshStandardMaterial({color:0xd8ad6e,roughness:.52,emissive:color,emissiveIntensity:0});
@@ -80,9 +80,10 @@ export function addSettlementLantern(parent,x,y,z,{color=0xffbc78,reach=16}={}){
   for(const dx of [-.15,.15])for(const dz of [-.15,.15])part(.025,.42,.025,dx,0,dz,frame);
   part(.05,.24,.05,0,.38,0,frame);
   mergeStaticParts(lantern);parent.add(lantern);
-  const light=new THREE.PointLight(color,0,reach,2);
-  light.position.set(0,-.1,.31);lantern.add(light);
-  return {glass,light};
+  return {root:lantern,glass,release(){
+    for(const mesh of lantern.children)mesh.geometry.dispose();
+    glass.dispose();frame.dispose();
+  }};
 }
 
 export function createCottage(anchor){

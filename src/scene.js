@@ -361,23 +361,39 @@ export class WorldView{
     updateFoliage(state.time,weather.windStrength);
     updateMeadow(state.time,weather.windStrength);
     this.woodlandDressing?.update(state,weather.windStrength);
-    let fire=null,fireDistance=30;
+    let fire=null,fireDistance=36;
     for(const b of state.buildings)if(b.type==='campfire'){const model=this.buildings.get(b.id);if(model)updateCampfire(model,state.time);const distance=Math.hypot(b.x-p.x,b.z-p.z);if(distance<fireDistance){fire=b;fireDistance=distance;}}
     const night=1-THREE.MathUtils.smoothstep(dayCycle(state.time).daylight,.04,.28);
     if(this.cottage){
       const {lantern,windowGlass}=this.cottage.userData;
       windowGlass.emissiveIntensity=.38*night;
       lantern.glass.emissiveIntensity=2.2*night;
-      lantern.light.intensity=24*night;
     }
-    if(this.fishingYard?.lantern){
-      const {lantern}=this.fishingYard;
-      lantern.glass.emissiveIntensity=1.65*night;
-      lantern.light.intensity=14*night;
+    if(this.fishingYard?.lantern)this.fishingYard.lantern.glass.emissiveIntensity=1.65*night;
+
+    // Landscape lighting keeps one point-light slot. A nearby player camp has priority.
+    if(fire&&fireDistance<30){
+      this.fireLight.color.setHex(0xffac52);
+      this.fireLight.distance=18+5*night;
+      this.fireLight.intensity=(20+7*night+Math.sin(state.time*9)*2+Math.sin(state.time*17))*(1-Math.min(1,Math.max(0,fireDistance-18)/12));
+      this.fireLight.position.set(fire.x,terrain(fire.x,fire.z)+1.8,fire.z);
+    }else{
+      this.fireLight.intensity=0;
+      if(this.cottage&&night>0){
+        const home=this.cottage.position;
+        const distance=Math.hypot(p.x-home.x,p.z-home.z);
+        const clearance=THREE.MathUtils.smoothstep(fireDistance,30,36);
+        const contribution=night*clearance*(1-THREE.MathUtils.smoothstep(distance,25,48));
+        if(contribution>0){
+          const {lantern}=this.cottage.userData;
+          this.fireLight.color.copy(lantern.glass.emissive);
+          this.fireLight.position.copy(home).add(lantern.root.position);
+          this.fireLight.position.y-=.1;this.fireLight.position.z+=.31;
+          this.fireLight.distance=17;
+          this.fireLight.intensity=24*contribution;
+        }
+      }
     }
-    this.fireLight.distance=18+5*night;
-    this.fireLight.intensity=fire?(20+7*night+Math.sin(state.time*9)*2+Math.sin(state.time*17))*(1-Math.min(1,Math.max(0,fireDistance-18)/12)):0;
-    if(fire)this.fireLight.position.set(fire.x,terrain(fire.x,fire.z)+1.8,fire.z);
     if(this.lighthouse){const {lantern,beacon}=this.lighthouse.userData;const lit=state.quest===6;beacon.visible=lit;beacon.rotation.y=state.time*.3;lantern.material.emissive.set(lit?0xffce72:0x000000);lantern.material.emissiveIntensity=lit?2:0;}
     this.updateIslanders(state,near,dt);
     for(const e of state.enemies){

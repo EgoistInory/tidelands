@@ -1,0 +1,47 @@
+{
+  "scope": "Isolated same-position and same-clock HDR comparison. Production meshes, assets and shaders from the exact checkout matching the one-light candidate. No saved data. GPU queries cover the full fixed-camera scene draw.",
+  "baselineArchiveSha256": "30c9a9cf9f05bacd95ed5c02d98fc7b04f72625c20a9c9be81a98843b8a69254",
+  "candidateArchiveSha256": "18b4eb5f79c979a586969e4d24feae245b16004c25aa59f1bc716dba831e4edf",
+  "candidateFiles": {
+    "src/cottage-surfaces.js": "7da2b5179074174e71580f86ca044ac12f398c2eba8c8d9894e5ac1ae8405a31",
+    "src/fishing-yard.js": "fcce0c45c38f9c4084c6b17b79c1ce27ab8338dfce2ddabdfb562d705bb25743",
+    "src/scene.js": "9dc0d49c8fec7c5f7704eb3040e34f0d4bd37da431a04089ec371844c2f9fcd3"
+  },
+  "pointLightsIncludingLighthouse": 2,
+  "oldCampRetainedPriority": true,
+  "fullFrameGpuP95": [
+    {
+      "width": 1280,
+      "label": "yard-timing",
+      "samples": 45,
+      "p95Ms": 12.3703,
+      "previousLightingP95Ms": 13.2161
+    },
+    {
+      "width": 1280,
+      "label": "forest-timing",
+      "samples": 45,
+      "p95Ms": 13.1723,
+      "previousLightingP95Ms": 14.1836
+    },
+    {
+      "width": 390,
+      "label": "yard-timing",
+      "samples": 45,
+      "p95Ms": 6.1955,
+      "previousLightingP95Ms": 6.5833
+    },
+    {
+      "width": 390,
+      "label": "forest-timing",
+      "samples": 45,
+      "p95Ms": 8.0148,
+      "previousLightingP95Ms": 8.3459
+    }
+  ],
+  "baselineRaw": "dist/settlement-light-budget-2026-12-04/study.json",
+  "baselineRawSha256": "a6665ef4fa72a12001b224bc58ff2aa7be99d1aa9821fbcdffff5fe80de95928",
+  "candidateRaw": "dist/settlement-light-budget-2026-12-04/verified/study.json",
+  "candidateRawSha256": "18c999ac019faf3f7d9f1c498b82299217e817825e1ffee54719925463180d8a",
+  "comparisonSha256": "214e9a774624fef3e9b9077aeb104c0191dd9eb10c9889ceac632df151c0f36c"
+}

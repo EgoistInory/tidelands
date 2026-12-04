@@ -88,7 +88,13 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-title-save
 
 夜间用小屋窗光和两盏附在原有结构上的程序化灯具标出门廊、踏步和修船院。灯光随日照消退，林缘保留当地环境光。桌面同镜头林缘帧逐像素一致，白昼三路发光强度均为零。修船院固定画面的 45 次完整 GPU 计时中，桌面 P95 从 12.36 增至 13.31 ms，模拟窄屏从 6.28 增至 6.50 ms。此处为同镜头对照，续测跨岛运行中的开销。[聚落画面对照，左为原版](settlement-night-2026-12-04/comparison.jpg) · [画面与计时数据](settlement-night-2026-12-04/study.json)
 
-候选 `dist/tidelands-m5-2026-12-04-settlement-night.zip` 的 SHA-256 为 `30c9a9cf9f05bacd95ed5c02d98fc7b04f72625c20a9c9be81a98843b8a69254`。桌面和模拟窄屏导入同一实际夜间档，走过门廊、草坡、修船院再返回。两端通过保存、刷新、游戏内导出及坏档拒绝。独立解包三种视口启动通过，484 项游戏测试和 7 项打包测试通过。主线、模拟双指和四岛长程回归正在串行采集。[定向实玩](settlement-night-2026-12-04/yard-route.json) · [独立启动](settlement-night-2026-12-04/independent-launch.json) · [归档校验](tidelands-m5-2026-12-04-settlement-night-verification.json)
+候选 `dist/tidelands-m5-2026-12-04-settlement-night.zip` 的 SHA-256 为 `30c9a9cf9f05bacd95ed5c02d98fc7b04f72625c20a9c9be81a98843b8a69254`。桌面和模拟窄屏导入同一实际夜间档，走过门廊、草坡、修船院再返回。两端通过保存、刷新、游戏内导出及坏档拒绝。独立解包三种视口启动通过，484 项游戏测试和 7 项打包测试通过。[定向实玩](settlement-night-2026-12-04/yard-route.json) · [独立启动](settlement-night-2026-12-04/independent-launch.json) · [归档校验](tidelands-m5-2026-12-04-settlement-night-verification.json)
+
+同包新档通关、结局探索、模拟双指和两端四岛实走通过。双灯包的桌面长跑 GPU P95 为 18.81 ms，存档保护维护版的记录为 17.56 ms。桌面最长帧间隔 219.9 ms，其中 219.0 ms 在前帧绘制，另有 43 个超过 50 ms 的间隔主要耗在回调外。继续采用存档保护维护版，并将新的聚落照明放入复用已有场景光源的候选。[双灯包长跑证据](settlement-night-2026-12-04/journey.json)
+
+共用光源候选保留程序化灯具和窗光。门廊复用已有场景光源，靠近玩家营火时优先照亮营火，灯塔仍使用独立光源。带营火的定镜验证通过。45 次同镜头 GPU 采样中，桌面修船院 P95 从 13.22 降到 12.37 ms，林缘从 14.18 降到 13.17 ms。模拟窄屏分别降到 6.20 与 8.01 ms。两个固定镜头样本仍须结合长跑判断。[共用光源画面](settlement-light-budget-2026-12-04/comparison.jpg) · [计时和营火优先证据](settlement-light-budget-2026-12-04/study.json)
+
+新候选 `dist/tidelands-m5-2026-12-04-settlement-light-budget.zip` 的 SHA-256 为 `18b4eb5f79c979a586969e4d24feae245b16004c25aa59f1bc716dba831e4edf`。真实旧档在桌面和模拟窄屏走完门廊、草坡与修船院往返，保存、刷新、导出与坏档拒绝通过。独立解包三种视口启动、484 项游戏测试和 7 项打包测试通过。从空白档与四岛长跑继续串行复验。[归档校验](tidelands-m5-2026-12-04-settlement-light-budget-verification.json) · [定向实玩](settlement-light-budget-2026-12-04/yard-route.json) · [独立启动](settlement-light-budget-2026-12-04/independent-launch.json)
 
 ## 横屏战斗提示版交付
 
