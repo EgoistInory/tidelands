@@ -56,13 +56,19 @@ python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-wardrobe-startu
 python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-wardrobe-startup
 ```
 
-## 触控开局与建造候选
+## 触控开局与建造维护版
 
-开局按可见动作提示交谈，紧凑视口隐藏键盘字母。建造中可点「取消建造」，桌面也可按 Esc。放置检查完成前与位置无效时停用确认。横屏放置说明位于快捷栏上方。候选 `dist/tidelands-m5-2026-12-04-touch-build.zip` 的 SHA-256 为 `579f351da0bc293b0ee3b7a5ca6d92148066e5befc797cb70e30f1f14c1c914d`。相对启动维护版只变更 HTML、样式及两个游戏模块。[归档校验](tidelands-m5-2026-12-04-touch-build-verification.json)
+开局按可见动作提示交谈，紧凑视口隐藏键盘字母。建造中可点「取消建造」，桌面也可按 Esc。放置检查完成前与位置无效时停用确认。横屏放置说明位于快捷栏上方。维护版 `dist/tidelands-m5-2026-12-04-touch-build.zip` 的 SHA-256 为 `579f351da0bc293b0ee3b7a5ca6d92148066e5befc797cb70e30f1f14c1c914d`。相对启动维护版只变更 HTML、样式及两个游戏模块。[归档校验](tidelands-m5-2026-12-04-touch-build-verification.json)
 
 模拟 390 × 844、844 × 390、568 × 320 均只用触控，从空白档到守灯人交谈并领取任务。三个触控视口与桌面导入同一高地旧档，在无效位置取消时材料和建筑保持，移到合法地面后成功放置营火，扣除 5 木材和 3 石料。暂停保存后刷新及游戏内导出通过，横屏放置提示与快捷栏无重叠。首轮刷新前恢复了游戏，导致离页自动保存时钟自然推进，重复试验时保持暂停。桌面另通过制作石斧、建造营火、采浆果及刷新校验。实体触控与听感仍待验收。[定向操作记录](touch-build-2026-12-04/interaction.json) · [独立启动](touch-build-2026-12-04/independent-launch.json)
 
-候选的完整主线和两端四岛实走正在串行回归，原始输出位于 `dist/touch-build-2026-12-04/`。
+同一包由空白档完成六步主线并在点灯后探索 17.41 米，模拟双指与坏档拒绝通过。桌面与模拟窄屏各实走四岛 601.726 和 600.847 秒，满生命返营，刷新与全量导出通过。最长帧间隔分别为 75.3 与 101.0 ms。由源码提交 `57cd18d` 可重建该包，冻结首版保留。[主线、触控和四岛记录](touch-build-2026-12-04/journey.json)
+
+```sh
+python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-touch-build \
+  --stage 'M5 touch build and onboarding controls'
+python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-touch-build
+```
 
 ## 横屏战斗提示版交付
 

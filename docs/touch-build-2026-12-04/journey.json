@@ -1,0 +1,156 @@
+{
+  "scope": "Local Chromium on this Mac. Desktop keyboard, simulated touch and browser telemetry.",
+  "runtimeSource": "57cd18d0f97efbfe9a265cc4ac271079710a1eee",
+  "archive": "tidelands-m5-2026-12-04-touch-build.zip",
+  "archiveSha256": "579f351da0bc293b0ee3b7a5ca6d92148066e5befc797cb70e30f1f14c1c914d",
+  "archiveBytes": 154824095,
+  "frozenV1Sha256": "c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f",
+  "frozenV1Bytes": 170956169,
+  "runtimeFilesVerified": 221,
+  "fresh": {
+    "raw": "dist/touch-build-2026-12-04/fresh/raw.json",
+    "rawSha256": "0fa4ffe87c6f5e92fe5ce1c474c8b119fafc01032a334b2982f40ebf0e0ee8c9",
+    "fromEmptyProfile": true,
+    "quest": 6,
+    "resourceCost": {
+      "wood": 12,
+      "stone": 8,
+      "crystal": 3
+    },
+    "postEndingMeters": 17.407,
+    "finalSaveSha256": "fcd4a648ca250ee6cafe91466f4e0c5edb062d3194d6fdde1a2e6607b229e1c1",
+    "liveExportSha256": "5b729e8c3905c44e10d0dbf62166444a111990e6cc3e7df58874d55d4f65823a",
+    "reloadExact": true,
+    "canonicalExportExact": true
+  },
+  "simulatedTouch": {
+    "raw": "dist/touch-build-2026-12-04/touch/report.json",
+    "rawSha256": "b265c7bb3e3f13df0c12f2d0d4ba5bd90a59939c7bca8d720c8873d87ded9389",
+    "sourceSaveSha256": "fcd4a648ca250ee6cafe91466f4e0c5edb062d3194d6fdde1a2e6607b229e1c1",
+    "width": 390,
+    "movementMeters": 2.453,
+    "cameraDegrees": 17.189,
+    "badSaveRejected": true,
+    "webglError": 0
+  },
+  "routes": [
+    {
+      "raw": "dist/touch-build-2026-12-04/four-islands-1920/raw.json",
+      "rawSha256": "2d598d599414da202d9e14496e18dd1da1766f0cc63be8e8adb148323b2885a5",
+      "summary": "dist/touch-build-2026-12-04/four-islands-1920/summary.json",
+      "summarySha256": "d9a2bef812c8118ec976d2e6229bfce731ddfa94e14bf7a443afd23d2188a619",
+      "width": 1920,
+      "dpr": 1,
+      "buffer": [
+        1920,
+        1080
+      ],
+      "displayedSeconds": 601.726,
+      "wallSeconds": 601.858,
+      "walked": 3258.563,
+      "intervalMs": {
+        "n": 35226,
+        "median": 16.7,
+        "p95": 19.3,
+        "p99": 22.3,
+        "max": 75.3
+      },
+      "gpuMs": {
+        "n": 4404,
+        "median": 13.943,
+        "p95": 17.423,
+        "p99": 19.655,
+        "max": 24.247
+      },
+      "framesSha256": "8f01ea210821d7afcd9c1df957b5e8884d1a2174a653b5e9d80958933d4bb279",
+      "frameProfileSha256": "1dc0461ed0e7bcf11eaae57e6b3b567fbb1dd699acf10345372afba5ec49444c",
+      "spikeCount": 11,
+      "outsideCallbackMajority": 10,
+      "longestFrame": {
+        "previousDraw": 6.8,
+        "previousAfterDraw": 0.1,
+        "outsideCallback": 67.8,
+        "currentBeforeDraw": 0.6
+      },
+      "phases": [
+        "00-settlement",
+        "01-forest-arrival",
+        "02-forest-gather",
+        "03-forest-combat",
+        "04-highland-foot",
+        "05-highland-lookout",
+        "06-highland-departure",
+        "07-shoal-landing",
+        "08-shoal-dune",
+        "08b-shoal-inner-rise",
+        "09-original-camp",
+        "10-final-rest"
+      ],
+      "finalHealth": 100,
+      "kills": 25,
+      "finalSaveSha256": "68d1aad535ea0a5ce0a7182600b110cb4ed44ee50e580c05eadc629522e8d913",
+      "exportSha256": "4e904a4ff2429eea28905663ef17d74f3e51e6a8e9825369aee8b6caa27c5d0a",
+      "reloadExact": true,
+      "canonicalExportExact": true
+    },
+    {
+      "raw": "dist/touch-build-2026-12-04/four-islands-390/raw.json",
+      "rawSha256": "cacf81812e10a5f0d0ee6adf8dce381ceb342ed8493c644f660907f7f866bf7c",
+      "summary": "dist/touch-build-2026-12-04/four-islands-390/summary.json",
+      "summarySha256": "28e91f3f511e5bb1e2b85fa99034af538de909b774ec55335fda37b80340a903",
+      "width": 390,
+      "dpr": 1.5,
+      "buffer": [
+        585,
+        1266
+      ],
+      "displayedSeconds": 600.847,
+      "wallSeconds": 601.023,
+      "walked": 3189.163,
+      "intervalMs": {
+        "n": 36016,
+        "median": 16.6,
+        "p95": 18.5,
+        "p99": 18.8,
+        "max": 101
+      },
+      "gpuMs": {
+        "n": 4502,
+        "median": 9.54,
+        "p95": 12.958,
+        "p99": 14.849,
+        "max": 16.57
+      },
+      "framesSha256": "ee5e1aeb7d6fa458aae29faffe9be19205f1bfd24bdae0050e1ccee6de6f2c25",
+      "frameProfileSha256": "d9fa7ee1b26bef7bb681087c9f9c8c68692a120b965844113b6af6dd39276ba3",
+      "spikeCount": 11,
+      "outsideCallbackMajority": 11,
+      "longestFrame": {
+        "previousDraw": 2.5,
+        "previousAfterDraw": 0,
+        "outsideCallback": 98.3,
+        "currentBeforeDraw": 0.2
+      },
+      "phases": [
+        "00-settlement",
+        "01-forest-arrival",
+        "02-forest-gather",
+        "03-forest-combat",
+        "04-highland-foot",
+        "05-highland-lookout",
+        "06-highland-departure",
+        "07-shoal-landing",
+        "08-shoal-dune",
+        "08b-shoal-inner-rise",
+        "09-original-camp",
+        "10-final-rest"
+      ],
+      "finalHealth": 100,
+      "kills": 25,
+      "finalSaveSha256": "025ecf48464820439c4bd4535e17377ea8bd5efbc63838ae88b635dec858433f",
+      "exportSha256": "b281e7d6e24053803bbd89f25f65ee48e9f7afe3dec530d5bdebad0b82698fa8",
+      "reloadExact": true,
+      "canonicalExportExact": true
+    }
+  ]
+}
