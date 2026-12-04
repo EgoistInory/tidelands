@@ -1,0 +1,100 @@
+{
+  "archive": "dist/tidelands-v1.zip",
+  "archiveSha256": "c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f",
+  "archiveBytes": 170956169,
+  "runtimeCommit": "61fad5de95618ae28468ea6562191d6563f0aa5e",
+  "desktopRestart": {
+    "archiveSha256": "c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f",
+    "restartVerified": true,
+    "importOnNewPort": true,
+    "issues": [],
+    "walkedMeters": 9.286199999999749,
+    "savedSha256": "73429c59692d33fb7114ec6167805c76d1b9c4f3314e6eb56c7d523c47b853b3",
+    "exportedSha256": "03fee5005628d88e1e69420b62b93580d92e390f8f308af34240892bc42d7b21",
+    "raw": "dist/shore-depth-2026-12-04/v1-restart/report.json",
+    "rawSha256": "0e2c4744940b7b0b806fc437675835d049fd9a8199756d6c9daf9b4ad973c077"
+  },
+  "narrowTimingRuns": [
+    {
+      "run": "four-islands-390",
+      "raw": "dist/shore-depth-2026-12-04/four-islands-390/raw.json",
+      "rawSha256": "81eb19c869305237ddc0e7d60cfc3b211c17b32fcb95804d72aeffadb1fd897e",
+      "framesSha256": "2ae7acd027650820aa2e2a0c05376ac6e407cf6f9e4cc0c770a22915d532d748",
+      "wallSeconds": 601.895,
+      "frameIntervals": 36045,
+      "intervalP95Ms": 18.4,
+      "peakIntervalMs": 411.8,
+      "peakPosition": [
+        137.45527969519077,
+        -47.001605750349846
+      ],
+      "peakOutsideCallbackMs": 407.4,
+      "nearbySites": {
+        "forest": {
+          "frameIntervalsWithin6m": 648,
+          "maxIntervalMs": 411.8
+        },
+        "highland": {
+          "frameIntervalsWithin6m": 5317,
+          "maxIntervalMs": 23.8
+        }
+      },
+      "returnHp": 100,
+      "reloadExact": true,
+      "nativeExportExact": true
+    },
+    {
+      "run": "four-islands-390-no-screenshot",
+      "raw": "dist/shore-depth-2026-12-04/four-islands-390-no-screenshot/raw.json",
+      "rawSha256": "caf4c756453b7af194271927495aa5284ba66bbd695d7d9e8dbaff66669d8101",
+      "framesSha256": "3d0aac9bc32baf0e8c0f2fff56acdb088bc51e2d04d75169d7f1aea96397c02f",
+      "wallSeconds": 622.625,
+      "frameIntervals": 34184,
+      "intervalP95Ms": 18.4,
+      "peakIntervalMs": 15050.8,
+      "peakPosition": [
+        -79.19738423029602,
+        -178.67645146417044
+      ],
+      "peakOutsideCallbackMs": 13590.6,
+      "nearbySites": {
+        "forest": {
+          "frameIntervalsWithin6m": 674,
+          "maxIntervalMs": 17.6
+        },
+        "highland": {
+          "frameIntervalsWithin6m": 3321,
+          "maxIntervalMs": 15050.8
+        }
+      },
+      "returnHp": 100,
+      "reloadExact": true,
+      "nativeExportExact": true
+    },
+    {
+      "run": "highland-stall-revisit",
+      "raw": "dist/shore-depth-2026-12-04/highland-stall-revisit/raw.json",
+      "rawSha256": "1f65b35e6d0df09e95b56ec81b738c7541b9d639fb2ba25bf2966a4a006f6d9e",
+      "framesSha256": "94c3b67d5182de6a0e7d0aeda91ff702b17ebec7d07d335415776425e553affd",
+      "wallSeconds": 133.43,
+      "frameIntervals": 8003,
+      "intervalP95Ms": 18.4,
+      "peakIntervalMs": 28.1,
+      "peakPosition": [
+        -79.01633325605248,
+        -102.46646543957631
+      ],
+      "peakOutsideCallbackMs": null,
+      "nearbySites": {
+        "highland": {
+          "frameIntervalsWithin6m": 3158,
+          "maxIntervalMs": 19.4
+        }
+      },
+      "returnHp": 100,
+      "reloadExact": true,
+      "nativeExportExact": true
+    }
+  ],
+  "scope": "Local v1 archive, Mac Chrome and simulated narrow viewport. The prior stalls did not recur near the corresponding points during the controlled follow-ups. The cause, real-device touch/audio, and full 3A quality are still open."
+}

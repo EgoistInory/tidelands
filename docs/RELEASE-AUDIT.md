@@ -2,19 +2,25 @@
 
 收尾以同一份本地包为基线。先复跑从新旅程到点亮灯塔、结局后探索、存档恢复和窄屏操作。只修阻断主线、恢复或显著影响画面、动作、声音与稳定性的缺口。零散道具、局部材质和非关键镜头细节集中记录。
 
-## 运行与复现
+## 首版交付
 
-当前交付并作为后续收尾基线的文件是 `dist/tidelands-m5-2026-12-04-shore-depth.zip`，SHA-256 为 `c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f`。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0`，打开终端显示的地址。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。继续旧旅程时，在游戏暂停菜单导入原先导出的存档。
+2026-12-04 冻结本地首版 `dist/tidelands-v1.zip`。它与已实跑的四岛岸线版逐字节一致，SHA-256 为 `c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f`。首版包含四岛探索、采集与营地建造、战斗、六步主线和结局后的自由探索。独立解包启动、从零通关、模拟双指、双端四岛长跑及存档恢复已通过。[同包验收](#四岛岸线水深版交付)
+
+解压进入 `tidelands-local`，运行 `python3 serve.py`，打开 `http://127.0.0.1:4190`。需要 Python 3 和支持 WebGL 2 的浏览器。终端按 `Ctrl+C` 退出。续玩时使用同一浏览器和同一地址。若 4190 已占用，可固定使用 `--port 4191`，更换地址前从暂停菜单导出，再在新地址导入。
+
+首版 ZIP 从独立解包目录开始新旅程，实际步行 9.29 米后保存。关闭浏览器和 Python 服务后，使用同一浏览器配置及端口重启，恢复原进度并实际导出。在另一个端口打开时，经游戏内界面导入该备份，角色、任务、库存、建筑、探索与击败数一致。[首版重启和迁移记录](shore-depth-2026-12-04/v1-runtime-checks.json)
+
+模拟窄屏无截图长跑完成返营和完整存档恢复。林地原 411.8 ms 长帧附近复验最大 17.6 ms，雾岬另录得一次 15.05 秒停顿，其中 13.59 秒在游戏回调外。原生高地档在该区另走 133.43 秒并返营，原位置附近最大帧间隔 19.4 ms，全程最大 28.1 ms。长尾成因、实体设备触控和听感、整体画面与动作精细度仍列入后续验收。[帧间隔与保存证据](shore-depth-2026-12-04/v1-runtime-checks.json)
+
+### 重建与核验
 
 若需重建同版本，在 `61fad5d` 的独立工作树运行下列命令。该提交的 221 个运行文件与包内逐一匹配。源代码和关键验收记录存入 Git，游戏包及完整原始输出保存在本地 `dist/`。
 
 ```sh
-python3 -B tools/package_local.py --name tidelands-m5-2026-12-04-shore-depth \
+python3 -B tools/package_local.py --name tidelands-v1 \
   --stage 'M5 shoreline depth alignment'
-python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-shore-depth
+python3 -B tools/verify_local.py --name tidelands-v1
 ```
-
-当前包已通过独立解包后的游戏运行、从零主线、结局后探索、桌面与模拟窄屏四岛长跑，以及存档恢复和模拟双指操作。设备播放、实体触控及完整品质仍待验。[当前包的验收](#四岛岸线水深版交付)
 
 ## 横屏战斗提示版交付
 
@@ -60,7 +66,7 @@ python3 -B tools/verify_local.py --name tidelands-m5-2026-12-04-shore-depth
 | 单帧绘制主线程最大耗时 | 57.8 ms | 24.0 ms |
 | JS 堆样本峰值 | 116.8 MB | 121.8 MB |
 
-超过 50 ms 的帧间隔分别为 9 和 13 个，其中 8 和 13 个主要耗在游戏帧回调外。模拟窄屏林地战斗附近的最长一次间隔为 411.8 ms，其中 407.4 ms 位于回调外。已启动无截图对照长跑。采用 `c2f838e0` 作为本地交付。真机触控、设备听感和完整 3A 待验。[桌面四岛记录](shore-depth-2026-12-04/four-islands-desktop.json) · [模拟窄屏四岛记录](shore-depth-2026-12-04/four-islands-narrow.json)
+超过 50 ms 的帧间隔分别为 9 和 13 个，其中 8 和 13 个主要耗在游戏帧回调外。模拟窄屏林地战斗附近的最长一次间隔为 411.8 ms，其中 407.4 ms 位于回调外。同包无截图复跑与高地定向复验记录在[首版交付](#首版交付)。[桌面四岛记录](shore-depth-2026-12-04/four-islands-desktop.json) · [模拟窄屏四岛记录](shore-depth-2026-12-04/four-islands-narrow.json)
 
 ## 前版冻结包交付复验
 

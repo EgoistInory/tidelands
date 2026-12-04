@@ -1,8 +1,8 @@
 # 潮生群岛 Tidelands
 
-正在开发的单人 3D 海岛开放世界。中文界面，本地运行；M1 自由探索、M2 生存与营地、M3 世界内容与成长、M4 本地交付已完成功能验收，证据见 docs/M1-ACCEPTANCE.md 至 docs/M4-ACCEPTANCE.md。最终 M5 品质验收仍在推进，见 AGENT_PROGRESS.md 和 ROADMAP.md。
+《潮生群岛》首版已交付。本地单人 3D 海岛探索游戏，包含四岛、六步主线、采集建造、战斗与结局后的自由探索。完整 M5 品质验收仍在推进，见 [开发进度](AGENT_PROGRESS.md)。
 
-当前可运行交付包是 `dist/tidelands-m5-2026-12-04-shore-depth.zip`，SHA-256 为 `c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f`。该包修正四岛近岸水深取样，已通过独立解压启动、从零主线、结局后探索、存档恢复及桌面和模拟窄屏各十分钟四岛实玩。解压进入 `tidelands-local`，运行 `python3 serve.py --port 0` 并打开终端显示的地址。按 `Ctrl+C` 停止。重建方法、核验记录和 M5 品质缺口见 [收尾验收](docs/RELEASE-AUDIT.md)。
+首版归档为 `dist/tidelands-v1.zip`，SHA-256 为 `c2f838e0c2d99b88bce8a2ea5fe07e5b067bed27922e5917866504b96b6fd18f`。解压进入 `tidelands-local`，运行 `python3 serve.py`，用支持 WebGL 2 的浏览器打开 `http://127.0.0.1:4190`。按 `Ctrl+C` 停止。端口被占用时可用 `python3 serve.py --port 4191`，之后续玩沿用同一端口和浏览器。更换端口或浏览器前，在暂停菜单导出存档，再在新地址导入。[首版验收与重建](docs/RELEASE-AUDIT.md#首版交付)
 
 2026-11-05 镜头历史检查点为 `dist/tidelands-m5-2026-11-05-camera-orbit-r2.zip`，SHA-256 为 `79c84f319f64b6cf5b06c9597cdf002ea95ca5c069b8b64f042cd0e032bc7e65`。两个实际镜头输入的固定焦点转角从 141.10°、97.32° 降为 8.90°、7.32°。当时的普通路径仍测到 94.24° 瞬转，原始失败留存于 `docs/CAMERA-ORBIT-CHECKPOINT.md`。
 
