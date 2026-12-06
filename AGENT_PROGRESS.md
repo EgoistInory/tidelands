@@ -9,6 +9,10 @@ next_action: 首版冻结于 c2f838e0，维护包为 18b4eb5f。2026-12-06 两�
 
 运行 `node --test tests/audio.test.js tests/audio-interruption.test.js tests/spatial-audio.test.js tests/world-contact-audio.test.js`：26/26 通过，覆盖开关/暂停清理、有限音源、岸线声场、生态循环、敌人方位以及高地、浅滩、聚落落脚接触。维护包内 `src/audio.js` 与当前源码 SHA-256 均为 `014446fc333affdc049c1aef1046ef1a22db9204dbf6c5d18d8a15fe8ee4cbf1`，确认回归对应同一声音实现。此项是代码路径回归，不代表扬声器实听或实体设备验收；首版归档及整体 3A 目标不变。
 
+## 2026-12-07 M5 动作与反馈代码复核
+
+运行 `node --test tests/body-motion.test.js tests/terrain-locomotion.test.js tests/combat-feedback.test.js`：8/8 通过，覆盖旅人/生物转身收势、高地上下坡冲刺支撑及命中/受伤提示并行。维护包内 `src/character.js`、`src/creature.js`、`src/main.js`、`src/game.js` 与 `src/world.js` 均与当前源码逐文件 SHA-256 一致。此项是对应交付源码的规则/动作状态回归，不替代实际连续画面审查；低多边形整体画面、重复植被和动作精细度仍是 M5 品质项。
+
 ## 2026-12-06 场景定向复核
 
 复读 Saltline 分析和最新环境交付记录后，对当前首版对应源码运行 `node --test tests/landscape.test.js tests/meadow.test.js tests/ecosystem.test.js tests/weather-wind.test.js tests/ground-surface.test.js tests/scene.test.js tests/sky.test.js tests/impact-feedback.test.js`：52/52 通过，覆盖地表贴图回退、植被布局/风动、四岛地貌、天空水面日夜衔接、场景资源回收和动作反馈。未发现会阻止首版交付的代码回归，本轮没有引入未经整场画面对照的材质或后期改动，也没有重跑已留存的主线与双端长路线收据。上述回归不替代当前渲染画面的整体构图评审；低多边形与空间层次列为 M5 后续品质项，完整 3A 目标继续开放。
