@@ -7,7 +7,7 @@ next_action: 首版冻结于 c2f838e0，维护包为 18b4eb5f。2026-12-06 两�
 
 ## 2026-12-07 M5 地表接触音复核
 
-运行 `node --test tests/world-contact-audio.test.js`：2/2 通过，覆盖高地转向/受阻/岸线切换时脚步与涉水声、落脚接触和碎石/岩面声面选择。维护包内 `src/audio.js` 与当前源码 SHA-256 均为 `014446fc333affdc049c1aef1046ef1a22db9204dbf6c5d18d8a15fe8ee4cbf1`，确认本次测试针对同一声音实现。此项是代码路径回归，不代表扬声器实听或实体设备验收；首版归档及整体 3A 目标不变。
+运行 `node --test tests/audio.test.js tests/audio-interruption.test.js tests/spatial-audio.test.js tests/world-contact-audio.test.js`：26/26 通过，覆盖开关/暂停清理、有限音源、岸线声场、生态循环、敌人方位以及高地、浅滩、聚落落脚接触。维护包内 `src/audio.js` 与当前源码 SHA-256 均为 `014446fc333affdc049c1aef1046ef1a22db9204dbf6c5d18d8a15fe8ee4cbf1`，确认回归对应同一声音实现。此项是代码路径回归，不代表扬声器实听或实体设备验收；首版归档及整体 3A 目标不变。
 
 ## 2026-12-06 场景定向复核
 
