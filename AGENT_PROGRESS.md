@@ -2,8 +2,21 @@
 
 更新时间：2026-12-13
 status: completed
-stage: v1.1_final_closure
-next_action: 项目已正式完成收尾封版（v1.1-final）。不再延续每小时无人值守循环（2048 已终止语义）。后续如需扩展，请基于当前干净的 v1.1-final 基线按独立需求迭代。
+stage: v1.2_web_lightweight_closure
+next_action: 项目已完成 P0（90% 包体瘦身至 15.0 MB 静态网页包）+ P1（GPU 密集风动草毯、海岸礁石与角色斗篷/发色统一）收尾封版。
+
+## 2026-12-13 v1.2 Web Lightweight Release（P0 + P1 收尾升级与实证）
+
+1. **P0｜90% 包体瘦身与静态网页可部署化（`src/main.js`、`src/foliage.js`、`tools/package_web.py`）**：
+   - 提升程序化树木树冠色彩与明暗层次（零外部贴图/几何开销），并将 `main.js` 默认切换为程序化树木快启路径（保留 `?trees=authored` 兼容参数），彻底规避启动期 206 MB 离线树木 `.bin` 下载。
+   - 新增 `tools/package_web.py`，生成可直接部署至静态托管服务的 `dist/tidelands-v1_2-web/`（23.1 MB）与 `dist/tidelands-v1_2-web.zip`（**15.0 MB / 15,740,726 字节**，较首版 155 MB 缩减 **89.8%**）。
+2. **P1｜GPU 密集风动草毯、海岸礁石与角色画风统一（`src/grass-carpet.js`、`src/coastal-reefs.js`、`src/authored-wardrobe.js`、`src/scene.js`）**：
+   - 新增单 Draw Call 围绕旅人的世界锁定 GPU 风动草毯（7 叶片弧形草簇、双面法线固定朝上消除背光发黑、阵风波浪、脚步拨草交互，自动避让土路/海滩/陡坡/地标与营地建筑）。
+   - 新增程序化海岸层理礁石群（1 Draw Call，复用既有 PBR 岩石材质）。
+   - 统一四角色温暖海岸配色与自然发色（消除主角原灰发违和感），为主角新增挂接于 `spine_03` 的赤陶色冒险披肩斗篷（`traveler-poncho`）。
+3. **实证验收**：
+   - 自动化验证：`npm test` **488/488** 通过（含新增 `tests/p0-p1-visuals.test.js`），`node tests/soak-rules.js` 与 `tools/test_local_delivery.py`（7/7）全绿。
+   - 独立 15 MB 网页包实机 Chromium WebGL 2 验证（桌面 `1280×800` + 移动 `390×844`）：冷启动 ~2.74s、重载 ~2.26s、**0 控制台报错**；实测草毯双面柔光、聚落土路避让、小屋炊烟、旅人斗篷/深棕发、守灯人交谈推进任务、保存刷新“继续旅程”恢复与移动端零重叠布局。实景截图归档至 `docs/v1.2-web/`。
 
 ## 2026-12-13 v1.1 Final 项目收尾封版与实证验收
 

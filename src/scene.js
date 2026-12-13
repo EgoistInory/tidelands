@@ -28,6 +28,8 @@ import {createMeadow,createFiberClump,updateMeadow,updateGroundCover,updateCampC
 import {createSky,updateSky,skyPalette,atmosphereGLSL} from './sky.js';
 import {createSceneFinish} from './scene-finish.js';
 import {createAmbientLife} from './ambient-life.js';
+import {createGrassCarpet} from './grass-carpet.js';
+import {createCoastalReefs} from './coastal-reefs.js';
 import {createCampBuilding} from './camp-architecture.js';
 import {createFlame,updateCampfire} from './campfire.js';
 import {createCrystalDeposit} from './crystal.js';
@@ -273,6 +275,8 @@ export class WorldView{
     this.yardCameraBoxes=FISHING_YARD.boxes.map(([a,b])=>new THREE.Box3(new THREE.Vector3(...a),new THREE.Vector3(...b)));
     this.sky=createSky();this.scene.add(this.sky);
     this.ambientLife=createAmbientLife(terrain,LANDMARKS);this.scene.add(this.ambientLife.root);
+    this.grassCarpet=createGrassCarpet(this.groundHeight??terrain);this.scene.add(this.grassCarpet.mesh);
+    this.coastalReefs=createCoastalReefs(this.groundHeight??terrain,this.rockSurface);this.scene.add(this.coastalReefs.mesh);
   }
   updateIslanders(state,near,dt){
     for(const [i,{object:o,model:g}]of this.islanders.entries()){
@@ -378,6 +382,7 @@ export class WorldView{
     this.woodlandDressing?.update(state,weather.windStrength);
     const cycle=dayCycle(state.time);
     this.ambientLife?.update(state.time,p,cycle.daylight,weather.windStrength,this.renderer?.getPixelRatio?.()??1);
+    this.grassCarpet?.update(state.time,p,weather.windStrength,state.buildings,this.fishingYard?.root.visible??true);
     let fire=null,fireDistance=36;
     for(const b of state.buildings)if(b.type==='campfire'){const model=this.buildings.get(b.id);if(model)updateCampfire(model,state.time);const distance=Math.hypot(b.x-p.x,b.z-p.z);if(distance<fireDistance){fire=b;fireDistance=distance;}}
     const night=1-THREE.MathUtils.smoothstep(dayCycle(state.time).daylight,.04,.28);

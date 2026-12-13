@@ -2,10 +2,10 @@ import * as THREE from '../vendor/three.module.min.js';
 import {createTextileMaterial} from './textile.js';
 
 export const WARDROBE_ROLES=Object.freeze({
-  traveler:{coat:0x9c5737,trousers:0x343e3b,scarf:0xd4c8a6,pack:0x5d4b38,sex:'male',hair:'Hair_SimpleParted',label:'旅人',cargo:'bedroll'},
-  keeper:{coat:0x947b42,trousers:0x3c4140,scarf:0x74634e,pack:0x504333,sex:'male',hair:'Hair_Buzzed',label:'守灯人 · 阿岚',cargo:'lantern'},
-  botanist:{coat:0x56755b,trousers:0x424d42,scarf:0xc4bc91,pack:0x6e563c,sex:'female',hair:'Hair_Buns',label:'药草师 · 林栖',cargo:'herbs'},
-  explorer:{coat:0x4c6879,trousers:0x343f4a,scarf:0xc5b693,pack:0x6b5141,sex:'male',hair:'Hair_Long',label:'航海家 · 远舟',cargo:'chart'},
+  traveler:{coat:0xc45d31,trousers:0x2e434d,scarf:0xe8d9b0,pack:0x6b4b32,hairColor:0x3b2a20,sex:'male',hair:'Hair_SimpleParted',label:'旅人',cargo:'bedroll'},
+  keeper:{coat:0xb08a42,trousers:0x364146,scarf:0x8a7659,pack:0x574634,hairColor:0x8e9396,sex:'male',hair:'Hair_Buzzed',label:'守灯人 · 阿岚',cargo:'lantern'},
+  botanist:{coat:0x4e7c59,trousers:0x3d4d44,scarf:0xd6cea0,pack:0x6e543a,hairColor:0x3a2c24,sex:'female',hair:'Hair_Buns',label:'药草师 · 林栖',cargo:'herbs'},
+  explorer:{coat:0x3e6c84,trousers:0x2d3c4a,scarf:0xd8c89e,pack:0x6b4e3c,hairColor:0x2d241f,sex:'male',hair:'Hair_Long',label:'航海家 · 远舟',cargo:'chart'},
 });
 const vector=new THREE.Vector3();
 function skinned(source,geometry,material,name){
@@ -146,6 +146,32 @@ export function dressAuthoredAvatar(avatar,role='traveler'){
   belt.updateMatrix();belt.geometry.applyMatrix4(belt.matrix);group.add(skinned(body,transferSkin(belt.geometry,body),leatherMaterial,'waist-belt'));
   const scarf=rigid(new THREE.TorusGeometry(.089,.034,10,36),createTextileMaterial(style.scarf),'neck-scarf',0,height*.855,-.017);scarf.rotation.x=Math.PI/2;
   fixedToBone(avatar,'spine_03',scarf);
+  if(role==='traveler'){
+    // Sculpted coastal adventurer shoulder poncho echoing concept art silhouette.
+    const segs=28,rings=[[.845,.135,.125,-.015],[.78,.285,.215,-.03],[.68,.335,.245,-.055],[.58,.365,.265,-.085]];
+    const pv=[],puv=[],pi=[];
+    for(let r=0;r<rings.length;r++)for(let c=0;c<=segs;c++){
+      const [ry,rx,rz,oz]=rings[r],a=c/segs*Math.PI*2;
+      // Draped open front V-notch and flowing longer back cape hem.
+      const backDrop=Math.max(0,-Math.cos(a))*.095*(r/(rings.length-1));
+      const wave=Math.sin(a*7+r*.9)*.014*(r/(rings.length-1));
+      const scale=height/1.8;
+      pv.push(Math.sin(a)*(rx+wave)*scale,(ry-backDrop)*height,(oz+Math.cos(a)*(rz+wave))*scale);
+      puv.push(c/segs*2.4,r/(rings.length-1)*1.6);
+      if(r<rings.length-1&&c<segs){
+        const idx=r*(segs+1)+c;
+        // Leave a small front opening above the chest so arms & front stride stay crisp.
+        if(!(r>=2&&(c<=1||c>=segs-1)))pi.push(idx,idx+segs+1,idx+1,idx+1,idx+segs+1,idx+segs+2);
+      }
+    }
+    const ponchoGeo=new THREE.BufferGeometry();
+    ponchoGeo.setAttribute('position',new THREE.Float32BufferAttribute(pv,3));
+    ponchoGeo.setAttribute('uv',new THREE.Float32BufferAttribute(puv,2));
+    ponchoGeo.setIndex(pi);ponchoGeo.computeVertexNormals();
+    const ponchoMat=createTextileMaterial(0xd66832,{side:THREE.DoubleSide,roughness:.92});
+    const poncho=new THREE.Mesh(ponchoGeo,ponchoMat);poncho.name='traveler-poncho';
+    fixedToBone(avatar,'spine_03',poncho);
+  }
   const pack=new THREE.Group();pack.name='travel-pack';pack.position.set(0,height*.70,-.30);pack.add(rigid(new THREE.BoxGeometry(.30,.35,.15,3,4,2),leatherMaterial,'pack-body',0,0,0));
   pack.add(rigid(new THREE.BoxGeometry(.32,.10,.17),createTextileMaterial(style.pack),'pack-flap',0,.14,-.01));
   for(const x of [-.105,.105]){pack.add(rigid(new THREE.BoxGeometry(.035,.32,.015),leatherMaterial,'pack-binding',x,0,-.085),rigid(new THREE.BoxGeometry(.05,.04,.02),metal,'pack-buckle',x,-.06,-.10));}
@@ -165,5 +191,7 @@ export function attachAuthorHair(avatar,hairScene,role){
   hairScene.updateMatrixWorld(true);
   const geometry=mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);const femaleSource=style.hair==='Hair_Buns'||style.hair==='Hair_Long';
   geometry.translate(0,anchor.y-(femaleSource?1.549600005756255:1.5997999685933693),anchor.z-(femaleSource?-.010899782225668054:-.017399985977202482));
-  const hair=new THREE.Mesh(geometry,mesh.material);hair.name=style.hair;fixedToBone(avatar,'Head',hair);return hair;
+  const hairMat=mesh.material?.clone?mesh.material.clone():mesh.material;
+  if(hairMat?.color&&style.hairColor!=null)hairMat.color.setHex(style.hairColor);
+  const hair=new THREE.Mesh(geometry,hairMat);hair.name=style.hair;fixedToBone(avatar,'Head',hair);return hair;
 }
