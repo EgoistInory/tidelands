@@ -4,15 +4,16 @@ import {dayCycle,weatherAt} from './world.js';
 export function skyPalette(time,cloudiness=0){
   const {daylight}=dayCycle(time),light=(daylight-.04)/.96;
   const twilight=4*light*(1-light);
-  const horizon=new THREE.Color(0x101a28).lerp(new THREE.Color(0xb8d4d5),Math.sqrt(light));
-  horizon.lerp(new THREE.Color(0xc6997c),twilight*.5);
-  const zenith=new THREE.Color(0x050c1d).lerp(new THREE.Color(0x558eb5),light);
-  const cloud=new THREE.Color(0x182535).lerp(new THREE.Color(0xf0efe5),light);
-  cloud.lerp(new THREE.Color(0xd9ac8b),twilight*.4);
+  const horizon=new THREE.Color(0x0c1726).lerp(new THREE.Color(0xa6dbe2),Math.sqrt(light));
+  horizon.lerp(new THREE.Color(0xe69862),twilight*.54);
+  const zenith=new THREE.Color(0x040b1c).lerp(new THREE.Color(0x327ec4),light);
+  zenith.lerp(new THREE.Color(0x465e8a),twilight*.28);
+  const cloud=new THREE.Color(0x142132).lerp(new THREE.Color(0xfaf6eb),light);
+  cloud.lerp(new THREE.Color(0xf2b580),twilight*.48);
   const weatherLight=.04+light*.96;
-  horizon.lerp(new THREE.Color(0x9ea9b0).multiplyScalar(weatherLight),cloudiness*.85);
-  zenith.lerp(new THREE.Color(0x85949f).multiplyScalar(weatherLight),cloudiness*.85);
-  cloud.lerp(new THREE.Color(0xc8cdd0).multiplyScalar(weatherLight),cloudiness*.85);
+  horizon.lerp(new THREE.Color(0x8899a4).multiplyScalar(weatherLight),cloudiness*.86);
+  zenith.lerp(new THREE.Color(0x6e8292).multiplyScalar(weatherLight),cloudiness*.86);
+  cloud.lerp(new THREE.Color(0xbcc4ca).multiplyScalar(weatherLight),cloudiness*.86);
   return {horizon,zenith,cloud,light};
 }
 
@@ -24,15 +25,34 @@ export const atmosphereGLSL=`
       float layers(vec2 p){float n=0.0,a=.55;for(int i=0;i<4;i++){n+=noise(p)*a;p=p*2.07+vec2(13.1,7.7);a*=.5;}return n;}
       vec3 sampleAtmosphere(vec3 direction,vec2 origin,float time,vec3 horizon,vec3 zenith,vec3 cloud,float light,float cloudiness,float sunlight){
         vec3 d=normalize(direction);float elevation=max(d.y,0.0);
-        vec3 color=mix(horizon,zenith,pow(elevation,.45));
-        // A distant cloud sheet: soft density edges and shaded bases, without opaque faceted puffs.
-        vec2 p=d.xz/max(d.y,.025)*1.6+origin*.018+vec2(time*.003,time*.001);
-        float density=layers(p),coverage=smoothstep(mix(.43,.16,cloudiness),mix(.68,.43,cloudiness),density)*smoothstep(.015,.12,d.y);
-        float baseShade=mix(.62,1.0,smoothstep(.46,.77,density));
-        color=mix(color,cloud*baseShade,coverage*.92);
+        float twilight=4.0*light*(1.0-light);
+        vec3 color=mix(horizon,zenith,pow(elevation,.48));
+        // Subtle Mie scattering glow toward the sun and warm coastal horizon band.
         vec3 sunDirection=normalize(vec3(-70.0,100.0,40.0));
-        float glow=pow(max(dot(d,sunDirection),0.0),32.0)*light*sunlight*(1.0-coverage)*.12;
-        color+=vec3(1.0,.83,.60)*glow;
+        float sunDot=max(dot(d,sunDirection),0.0);
+        float horizonGlow=pow(1.0-elevation,5.0)*(.18+.28*twilight)*(1.0-cloudiness*.7)*light;
+        color+=mix(vec3(.88,.96,1.0),vec3(1.0,.68,.42),twilight)*horizonGlow*.22;
+        float mie=pow(sunDot,10.0)*.18+pow(sunDot,64.0)*.42;
+        float sunDisc=smoothstep(.9986,.9996,sunDot)*1.8;
+        // Subtle starfield in clear night sky.
+        float nightMask=(1.0-smoothstep(.02,.22,light))*(1.0-cloudiness*.85)*smoothstep(.08,.35,elevation);
+        if(nightMask>0.001){
+          vec2 starCell=floor(d.xz/max(d.y,.15)*42.0);
+          float s=hash(starCell);
+          float twinkle=.65+.35*sin(time*2.2+s*47.0);
+          color+=vec3(.78,.86,1.0)*step(.992,s)*twinkle*nightMask*.55;
+        }
+        // Layered coastal cumulus sheet with sun-facing silver/gold rim lighting.
+        vec2 p=d.xz/max(d.y,.032)*1.45+origin*.016+vec2(time*.0032,time*.0012);
+        float density=layers(p);
+        float litDensity=layers(p-sunDirection.xz*.16);
+        float coverage=smoothstep(mix(.44,.15,cloudiness),mix(.71,.42,cloudiness),density)*smoothstep(.012,.11,d.y);
+        float silver=clamp((density-litDensity)*2.4+.55,0.0,1.0);
+        vec3 cloudBase=mix(horizon*.72,cloud*.80,smoothstep(.45,.76,density));
+        vec3 cloudLit=mix(cloudBase,cloud*(1.08+.22*silver),smoothstep(.28,.85,silver));
+        cloudLit+=mix(vec3(1.0,.92,.76),vec3(1.0,.66,.38),twilight)*pow(sunDot,6.0)*silver*light*sunlight*.28;
+        color+=mix(vec3(1.0,.89,.68),vec3(1.0,.66,.36),twilight)*(mie+sunDisc)*light*sunlight*(1.0-coverage*.85);
+        color=mix(color,cloudLit,coverage*.94);
         return color;
       }
 `;

@@ -168,7 +168,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     if(!renderLost){closePanel();updateUI();toast('存档已导入。');}
   });
   $('load-status').textContent='正在准备群岛…';
-  $('start-button').onclick=()=>{if(!prepared||renderLost)return;started=true;audio.setActive(true);void unlockAudio();$('start-screen').hidden=true;$('hud').hidden=false;$('world').focus();last=performance.now();updateUI();toast(state.quest?`欢迎回来。当前目标：${QUESTS[state.quest].title}`:'欢迎来到群岛。向守灯人走去，靠近后选择交谈。',7000);};
+  $('start-button').onclick=()=>{if(!prepared||renderLost)return;started=true;view.titleMode=false;const ph=Math.max(terrain(state.player.x,state.player.z),-.45);view.camera.position.set(state.player.x+Math.sin(view.yaw)*view.distance,ph+2.4+Math.tan(view.pitch)*view.distance,state.player.z+Math.cos(view.yaw)*view.distance);view.cameraRoute={reset:true};audio.setActive(true);void unlockAudio();$('start-screen').hidden=true;$('hud').hidden=false;$('world').focus();last=performance.now();updateUI();toast(state.quest?`欢迎回来。当前目标：${QUESTS[state.quest].title}`:'欢迎来到群岛。向守灯人走去，靠近后选择交谈。',7000);};
   $('map-button').onclick=()=>openPanel('map');$('minimap').onclick=()=>openPanel('map');$('pause-button').onclick=()=>openPanel('pause');$('bag-button').onclick=()=>openPanel('bag');$('craft-button').onclick=()=>openPanel('craft');$('panel-close').onclick=closePanel;
   panel.addEventListener('cancel',event=>{event.preventDefault();closePanel();});
   function strike(){
@@ -182,6 +182,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     if(first)audio.effect('hit',{enemyType:state.enemies.find(e=>e.id===first.id)?.type,...worldSoundCue(state.player,first,cameraYaw())});
     for(const cue of impacts)view.impacts.spawn(cue);
     const defeated=r.hits.filter(id=>state.enemies.find(e=>e.id===id)?.hp<=0).length;
+    if(r.hits.length)view.triggerTrauma?.(defeated?.55:.34);
     combatFeedback(r.hits.length?'hit':'miss',defeated?`击败 ${defeated} 个目标`:r.hits.length?`命中 ${r.hits.length} 个目标`:'未命中 · 面向目标并靠近再攻击');
     view.sync(state);updateUI();
   }
@@ -211,7 +212,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     look:(dx,dy)=>{const turn=-dx*.006;view.yaw+=turn;movementHeading.turn(turn);view.pitch=Math.max(.08,Math.min(1.15,view.pitch-dy*.004));},
     zoom:delta=>{view.distance=Math.max(12,Math.min(45,view.distance+delta*.02));}
   });
-  window.addEventListener('resize',()=>view.resize());window.addEventListener('pagehide',event=>{preparation.abort();if(started)save();if(!event.persisted){view.inland?.release();view.coastal?.release();view.authoredCast?.release();view.woodlandDressing?.release();view.fishingYard?.release();view.impacts.dispose();view.windupCue.dispose();view.finish?.dispose();}});
+  window.addEventListener('resize',()=>view.resize());window.addEventListener('pagehide',event=>{preparation.abort();if(started)save();if(!event.persisted){view.inland?.release();view.coastal?.release();view.authoredCast?.release();view.woodlandDressing?.release();view.fishingYard?.release();view.ambientLife?.dispose();view.impacts.dispose();view.windupCue.dispose();view.finish?.dispose();}});
   window.addEventListener('pageshow',event=>{
     if(event.persisted&&!prepared&&!renderLost){
       $('load-status').textContent='准备已中断。重新加载可继续。';$('start-button').textContent='重新加载';
@@ -232,6 +233,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     const reload=document.createElement('button');reload.textContent='刷新页面';reload.onclick=()=>location.reload();body.append(backup,reload);
     if(!panel.open)panel.showModal();backup.focus();
   });
+  view.titleMode=true;
   view.sync(state);near=nearest(state,world.objects);
   const startHeight=Math.max(terrain(state.player.x,state.player.z),-.45);
   view.camera.position.set(state.player.x+Math.sin(view.yaw)*view.distance,startHeight+2.4+Math.tan(view.pitch)*view.distance,state.player.z+Math.cos(view.yaw)*view.distance);
@@ -263,10 +265,10 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     console.error(error);$('load-status').textContent='画面准备失败。请刷新页面重试。';
     $('start-button').textContent='重新加载';$('start-button').disabled=false;$('start-button').onclick=()=>location.reload();
   });
-  function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);let moving=false;
-    if(started&&!paused){let x=stick.x,z=stick.z;for(const k of keys)if(movement[k]){x+=movement[k][0];z+=movement[k][1];}movementHeading.end(stickActive||keyboardMoving());moving=Math.hypot(x,z)>.08;const running=keys.has('shift')&&moving;const v=relative(x,z);movePlayer(state,world.objects,v.x,v.z,dt,running);const feedback={},message=tick(state,dt,running,feedback,world.objects);
+  function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);let moving=false;let running=false;
+    if(started&&!paused){let x=stick.x,z=stick.z;for(const k of keys)if(movement[k]){x+=movement[k][0];z+=movement[k][1];}movementHeading.end(stickActive||keyboardMoving());moving=Math.hypot(x,z)>.08;running=keys.has('shift')&&moving;const v=relative(x,z);movePlayer(state,world.objects,v.x,v.z,dt,running);const feedback={},message=tick(state,dt,running,feedback,world.objects);
       if(feedback.enemyWindups?.length){for(const enemy of feedback.enemyWindups)audio.effect('enemy-windup',{enemyType:enemy.type,...worldSoundCue(state.player,state.enemies.find(e=>e.id===enemy.id),cameraYaw())});updateUI();}
-      if(feedback.damage>0){view.hurtAt=state.time;audio.effect('hurt');combatFeedback('hurt',feedback.respawned?'倒下了 · 已返回营地':`受到伤害 −${Math.ceil(feedback.damage)}`);updateUI();}
+      if(feedback.damage>0){view.hurtAt=state.time;view.triggerTrauma?.(feedback.respawned?.85:.6);audio.effect('hurt');combatFeedback('hurt',feedback.respawned?'倒下了 · 已返回营地':`受到伤害 −${Math.ceil(feedback.damage)}`);updateUI();}
       if(feedback.respawned){
         cancelAttack();cancelGather();keys.clear();movementHeading.end();resetPointers();moving=false;buildType=null;placement=null;view.setPreview(null);
         view.gatherAt=-100;view.player.userData.lastPosition=null;
@@ -285,7 +287,7 @@ export function boot({initialState=null,storageKey='tidelands-save-v1'}={}){
     if(!renderLost&&prepared&&!importing){
       const windup=closestEnemyWindup(state);
       if(started&&!paused&&warnedEnemy!==(windup?.enemy??null))updateEnemyStatus(windup);
-      view.draw(state,near,placement,moving,dt,windup);
+      view.draw(state,near,placement,moving,dt,windup,running);
       if(started&&!paused){
         const {footfallCount,swimming}=view.player.userData;
         audio.update(state.player,state.time,terrain(state.player.x,state.player.z),footfallCount,{buildings:state.buildings,cameraYaw:cameraYaw(),swimming});

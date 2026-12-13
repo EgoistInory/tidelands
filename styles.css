@@ -81,3 +81,16 @@
   .interaction:has(#placement-tip:not([hidden])){top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 68px)}
   #placement-tip{margin:6px 0 0;padding:5px 8px;font-size:12px}
 }
+/* Flagship title & HUD visual finish without changing responsive geometry or touch bounds. */
+.start-screen{background:linear-gradient(102deg,#0c2624ee 0%,#10332eb8 42%,#153b3538 74%,transparent 100%)}
+.start-content{position:relative}
+.start-content .wordmark{display:inline-flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #e6c78466;letter-spacing:7px;font-weight:600;text-shadow:0 2px 12px #07191688}
+.start-content h2{letter-spacing:4px;text-shadow:0 8px 34px #061816a8}
+.start-content p{text-shadow:0 2px 14px #06181690}
+.start-content button.gold{border-radius:999px;padding:15px 34px;font-weight:700;letter-spacing:1.5px;box-shadow:0 10px 30px #061a1888,inset 0 1px 0 #fff8dc99;transition:transform .16s ease,background .18s,box-shadow .18s}
+.start-content button.gold:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 36px #061a18a8,0 0 22px #e6c78440,inset 0 1px 0 #fff9e5cc}
+.start-content button.gold:active:not(:disabled){transform:translateY(0)}
+.glass{border-color:#d6dcb852;box-shadow:0 8px 24px #081c1a40,inset 0 1px 0 #f6f1d91a}
+.hotbar button{transition:transform .14s ease,border-color .16s,background .18s,box-shadow .18s}
+.hotbar button.selected{box-shadow:0 0 0 2px #1b3e2bb3,0 6px 18px #e6c78436;transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.start-content button.gold,.hotbar button{transition:none!important;transform:none!important}}
